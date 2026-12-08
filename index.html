@@ -2304,8 +2304,8 @@ function runDemoNight(step){
       { x: 10.62, z: -5.05 },
       { x: 10.62, z: -5.88 }
     ], { teleportFirst: true, speed: 0.56, onArrive: () => { if(activeDemoId === 'night') runDemoNight(2); } });
-    // Camera cleanly INSIDE Phòng Ông Bà (ZERO WallAltarBack obstruction!) framing bed, Bà Nội & WC 02!
-    flyOrbit([10.45, 2.25, -3.70], [10.65, 1.0, -5.95], 800);
+    // Open-top cutaway 45° camera directly over Phòng Ông Bà (ZERO wall occlusion — frames Bed, Ông Nội, Bà Nội walking & WC 02!)
+    flyOrbit([12.35, 5.85, -3.55], [10.65, 0.85, -5.75], 800);
     setMockup('🌙 02:15 Đêm Tối Thật · Bà Nội Thức Dậy · 1/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot"></div><div class="mk-step-dot"></div></div>
       <div class="mk-narration"><b>Bước 1 · Không gian 02:15 đêm tối thực tế:</b> Phòng Ông Bà tắt hết đèn, Điều hòa chạy êm 27°C. Hãy nhìn <b>Bà Nội bước dậy từ giường tiến về phía cửa WC 02</b>...</div>
