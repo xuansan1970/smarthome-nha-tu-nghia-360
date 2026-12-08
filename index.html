@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Nhà Ông Bà Nội · Tư Nghĩa — Mô Phỏng Smarthome 3D 360° Chuẩn CAD 1:1</title>
+<meta name="description" content="Trải nghiệm 3D 360° siêu nét 5K chuẩn tỷ lệ bản vẽ 6717 Studio × Smarthome LUMI 2026 — Nhà Ông Bà Nội, Tư Nghĩa." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B54B27'/%3E%3Cpath d='M7 15.5L16 8l9 7.5M9.5 14.5V24h13v-9.5M13.5 24v-5.5h5V24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #F3F0EA;
+  --panel: #FFFFFF;
+  --panel-soft: #FAF8F4;
+  --stage-bg: #E5DFD5;
+  --ink: #1C1917;
+  --ink-2: #57534E;
+  --ink-3: #8A8178;
+  --line: #E6E0D6;
+  --line-strong: #D4CCC0;
+  --terra: #B54B27;
+  --terra-soft: #FBF0EB;
+  --gold: #C28A3C;
+  --danger: #C53030;
+  --danger-bg: #FEF2F2;
+  --shadow: 0 12px 36px rgba(28, 25, 23, 0.10);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== FLUID UNIVERSAL LAYOUT SHELL ==================== */
+.app-shell {
+  display: grid;
+  grid-template-columns: clamp(320px, 24.5vw, 392px) minmax(0, 1fr);
+  grid-template-rows: 58px minmax(0, 1fr);
+  height: 100dvh; width: 100%;
+}
+
+/* TOP BAR */
+.topbar {
+  grid-column: 1 / -1;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 0 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  z-index: 30; min-width: 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--terra); color: #fff;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.brand-text { min-width: 0; }
+.brand-title {
+  font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brand-sub {
+  font-size: 11px; color: var(--ink-3); font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.btn {
+  border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  transition: all 0.16s ease; min-height: 36px;
+}
+.btn:hover { border-color: var(--ink); background: var(--panel-soft); }
+.btn.primary { background: var(--terra); border-color: var(--terra); color: #fff; }
+.btn.primary:hover { filter: brightness(1.07); }
+.btn.active-music { background: #1C1917; border-color: #1C1917; color: #F5E6D3; }
+.btn.subtle-warn { background: var(--danger-bg); border-color: #F5C2C2; color: var(--danger); }
+
+/* ==================== LEFT EDITORIAL PANEL ==================== */
+.left-panel {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  overflow: hidden; min-height: 0; z-index: 20;
+}
+.panel-scroll {
+  flex: 1; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 13px;
+  scrollbar-width: thin;
+}
+.panel-foot {
+  padding: 10px 16px; border-top: 1px solid var(--line);
+  background: var(--panel-soft);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: var(--ink-2);
+}
+
+.room-eyebrow {
+  font-size: 11px; font-weight: 700; color: var(--terra);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.scale-pill {
+  font-size: 10.5px; font-weight: 700; color: var(--ink-2);
+  background: var(--bg); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 999px;
+}
+.room-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 6px; line-height: 1.25; }
+.room-summary { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); margin: 0; }
+
+.sec-label {
+  font-size: 11px; font-weight: 800; color: var(--ink-3);
+  margin: 4px 0 2px; display: flex; justify-content: space-between; align-items: center;
+}
+.dev-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.dev-row {
+  width: 100%; border: 1px solid var(--line); background: var(--panel-soft);
+  border-radius: 13px; padding: 9px 11px; cursor: pointer;
+  display: flex; align-items: center; gap: 11px; text-align: left;
+  font-family: inherit; transition: all 0.16s ease; min-height: 62px;
+}
+.dev-row:hover { border-color: var(--terra); background: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(28,25,23,0.06); }
+.dev-thumb {
+  width: 50px; height: 50px; border-radius: 10px;
+  background: #fff; border: 1px solid var(--line);
+  display: grid; place-items: center; padding: 4px; flex-shrink: 0; overflow: hidden;
+}
+.dev-thumb img { width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+.dev-row-meta { min-width: 0; flex: 1; }
+.dev-row-name { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.dev-row-role { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+.dev-row-price { font-size: 11px; font-weight: 800; color: var(--terra); white-space: nowrap; }
+
+.back-link {
+  border: 0; background: transparent; padding: 4px 0; cursor: pointer;
+  font-family: inherit; font-size: 12px; font-weight: 700; color: var(--ink-2);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.back-link:hover { color: var(--terra); }
+
+.prod-stage {
+  background: linear-gradient(180deg, #F7F4EE 0%, #FFFFFF 100%);
+  border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 14px 13px; text-align: center;
+}
+.prod-stage img {
+  max-width: min(240px, 85%); max-height: 148px; width: auto; height: auto;
+  object-fit: contain; filter: drop-shadow(0 10px 18px rgba(28,25,23,0.14));
+  display: block; margin: 0 auto 10px;
+}
+.prod-name { font-size: 16px; font-weight: 800; margin: 0; line-height: 1.25; }
+.prod-sub { font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-top: 3px; }
+.prod-pills { display: flex; justify-content: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.mini-pill {
+  font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+}
+.mini-pill.price { background: var(--terra-soft); color: var(--terra); border-color: #EED0C4; }
+
+.info-block {
+  background: var(--panel-soft); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 12px;
+  font-size: 12.5px; line-height: 1.52; color: var(--ink-2);
+}
+.info-block b { color: var(--ink); font-weight: 700; display: block; margin-bottom: 2px; font-size: 11.5px; }
+.info-block.warn { background: var(--danger-bg); border-color: #F6C6C6; color: #8A2121; }
+.info-block.warn b { color: #7F1D1D; }
+
+.link-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.link-chip {
+  border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
+  font-family: inherit; font-size: 11.5px; font-weight: 700;
+  padding: 6px 11px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+}
+.link-chip:hover { border-color: var(--terra); color: var(--terra); background: var(--terra-soft); }
+.link-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); }
+
+.film-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.film-btn {
+  width: 100%; border: 1px solid var(--line); background: #fff;
+  border-radius: 11px; padding: 9px 11px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: inherit; text-align: left; transition: all 0.16s; min-height: 48px;
+}
+.film-btn:hover { border-color: var(--terra); background: var(--terra-soft); }
+.film-btn.playing { background: #1C1917; border-color: #1C1917; color: #fff; }
+.film-btn-t { font-size: 12.5px; font-weight: 700; }
+.film-btn-s { font-size: 11px; opacity: 0.72; margin-top: 1px; }
+
+/* ==================== RIGHT TRUE 5K 360° WEBGL + FHD TURNTABLE STAGE ==================== */
+.stage-col {
+  position: relative;
+  background: #231F1B;
+  overflow: hidden; min-width: 0; min-height: 0;
+  user-select: none;
+}
+
+#panoCanvasWrap {
+  position: absolute; inset: 0; z-index: 1;
+  cursor: grab; touch-action: none;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.42s ease;
+}
+#panoCanvasWrap.active { opacity: 1; pointer-events: auto; }
+#panoCanvasWrap:active { cursor: grabbing; }
+#panoCanvasWrap canvas { display: block; width: 100% !important; height: 100% !important; }
+
+/* Loading indicator for 5K panorama stream */
+.pano-loader {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 15; background: rgba(24, 22, 20, 0.84); backdrop-filter: blur(10px);
+  color: #FAF8F4; border: 1px solid rgba(255,255,255,0.16);
+  padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  display: none; align-items: center; gap: 8px; pointer-events: none;
+}
+.pano-loader.show { display: inline-flex; }
+.spin-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.28); border-top-color: #F5B895;
+  animation: spin360 0.7s linear infinite;
+}
+@keyframes spin360 { to { transform: rotate(360deg); } }
+
+#turntableWrap {
+  position: absolute; inset: 0; z-index: 2;
+  background: radial-gradient(circle at 50% 42%, #F3EFE8 0%, #DFD8CC 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 58px 18px 80px;
+  cursor: grab; touch-action: none;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.42s ease;
+}
+#turntableWrap.active { opacity: 1; pointer-events: auto; }
+#turntableWrap:active { cursor: grabbing; }
+
+.tt-frame {
+  position: relative; display: inline-block; line-height: 0;
+  border-radius: 18px; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(28, 25, 23, 0.22), 0 2px 8px rgba(28, 25, 23, 0.08);
+  background: #2A2520;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 100%; max-height: 100%;
+}
+.tt-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 200px);
+  width: auto; height: auto;
+  pointer-events: none; user-select: none;
+}
+
+.overlay-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 6;
+}
+.markers-layer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 8; overflow: hidden;
+}
+
+/* NON-COVERING ARCHITECTURAL CORNER-BRACKET RETICLES */
+.dev-reticle {
+  position: absolute; transform: translate(-50%, -50%);
+  pointer-events: auto; cursor: pointer;
+  border-radius: 9px;
+  transition: opacity 0.28s ease, box-shadow 0.25s ease;
+}
+.dev-reticle::before {
+  content: ""; position: absolute; inset: 0; border-radius: 9px;
+  border: 1.8px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.34), 0 0 14px rgba(255, 255, 255, 0.28);
+  transition: all 0.22s ease;
+}
+.dev-reticle:hover::before, .dev-reticle.focused::before {
+  border-color: #FFFFFF; border-width: 2.3px;
+  box-shadow: 0 0 0 2px rgba(181, 75, 39, 0.92), 0 0 26px rgba(255, 224, 178, 0.85);
+}
+.dev-reticle.linked::before {
+  border-color: #FDE68A; border-style: dashed; border-width: 2px;
+  box-shadow: 0 0 18px rgba(253, 230, 138, 0.65);
+}
+.dev-reticle.dimmed { opacity: 0.14; }
+.dev-reticle.dimmed .ret-tag { opacity: 0; }
+
+.ret-tag {
+  position: absolute; left: 50%; top: calc(100% + 7px); transform: translateX(-50%);
+  background: rgba(24, 22, 20, 0.86); backdrop-filter: blur(8px);
+  color: #FAF8F4; border: 1px solid rgba(255,255,255,0.22);
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; line-height: 1.25; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.28); transition: all 0.2s;
+}
+.ret-tag.top { top: auto; bottom: calc(100% + 7px); }
+.dev-reticle.focused .ret-tag { background: var(--terra); border-color: #fff; color: #fff; transform: translateX(-50%) scale(1.06); opacity: 1 !important; }
+.dev-reticle.linked .ret-tag { background: #2B2622; border-color: #FDE68A; color: #FEF3C7; opacity: 1 !important; }
+.dev-reticle.tt-clean .ret-tag { opacity: 0; pointer-events: none; }
+.dev-reticle.tt-clean:hover .ret-tag { opacity: 1; }
+
+/* 3D MATTERPORT DOORWAY PORTALS */
+.portal-pill {
+  position: absolute; transform: translate(-50%, -50%);
+  pointer-events: auto; cursor: pointer;
+  background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+  color: var(--ink); border: 1px solid rgba(28,25,23,0.16);
+  padding: 6px 13px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 800; line-height: 1.25; white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(28,25,23,0.22);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: background 0.18s, color 0.18s, opacity 0.25s; z-index: 9;
+}
+.portal-pill:hover { background: var(--terra); color: #fff; border-color: var(--terra); }
+.portal-pill.vip { color: var(--danger); border-color: rgba(197,48,48,0.40); }
+.portal-pill.vip:hover { background: var(--danger); color: #fff; }
+
+/* STAGE FLOATING CONTROLS */
+.stage-tools {
+  position: absolute; top: 14px; left: 16px; z-index: 16;
+  display: flex; gap: 6px; flex-wrap: wrap; max-width: 62%;
+}
+.stage-nav-right {
+  position: absolute; top: 14px; right: 16px; z-index: 16;
+  display: flex; align-items: center; gap: 6px;
+}
+.tool-pill {
+  border: 1px solid rgba(28,25,23,0.14); background: rgba(255,255,255,0.90);
+  backdrop-filter: blur(10px); color: var(--ink-2);
+  font-family: inherit; font-size: 11.5px; font-weight: 700;
+  padding: 6px 11px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(28,25,23,0.12); transition: all 0.15s;
+  min-height: 34px;
+}
+.tool-pill:hover { color: var(--ink); background: #fff; }
+.tool-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+.compass-badge {
+  background: rgba(24,22,20,0.82); backdrop-filter: blur(10px);
+  color: #FAF8F4; border: 1px solid rgba(255,255,255,0.16);
+  font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.drag-hint {
+  position: absolute; left: 50%; top: 56px; transform: translateX(-50%); z-index: 14;
+  background: rgba(24,22,20,0.80); backdrop-filter: blur(10px);
+  color: #FAF8F4; border: 1px solid rgba(255,255,255,0.18);
+  padding: 6px 14px; border-radius: 999px; max-width: calc(100% - 28px);
+  font-size: 11.5px; font-weight: 600; text-align: center; pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.drag-hint.fade { opacity: 0; }
+
+/* PHONE ALERT TOAST */
+.phone-toast {
+  position: absolute; top: 58px; right: 18px; z-index: 18;
+  width: min(312px, calc(100% - 32px));
+  background: rgba(24, 22, 20, 0.92); backdrop-filter: blur(16px);
+  color: #fff; border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px; padding: 12px 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.38);
+  display: flex; align-items: flex-start; gap: 10px;
+  transform: translateY(-18px); opacity: 0; pointer-events: none;
+  transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.phone-toast.show { transform: translateY(0); opacity: 1; }
+.pt-ico {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--terra); display: grid; place-items: center;
+  font-size: 17px; flex-shrink: 0;
+}
+.pt-app { font-size: 10.5px; font-weight: 700; color: #D6CFC7; }
+.pt-msg { font-size: 12.5px; font-weight: 700; line-height: 1.38; margin-top: 2px; }
+
+/* CINEMA SUBTITLE BAR */
+.cinema-bar {
+  position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%) translateY(14px);
+  z-index: 18; width: min(650px, calc(100% - 24px));
+  background: rgba(24, 22, 20, 0.90); backdrop-filter: blur(16px);
+  color: #FAF8F4; border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 16px; padding: 12px 15px;
+  box-shadow: 0 18px 46px rgba(0,0,0,0.34);
+  opacity: 0; pointer-events: none; transition: all 0.35s ease;
+}
+.cinema-bar.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.cb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+.cb-step { font-size: 11px; font-weight: 800; color: #F5B895; }
+.cb-ctrl { display: flex; gap: 5px; flex-wrap: wrap; }
+.cb-btn {
+  border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+  color: #fff; font-family: inherit; font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; cursor: pointer;
+}
+.cb-btn:hover { background: rgba(255,255,255,0.22); }
+.cb-text { font-size: 13px; font-weight: 600; line-height: 1.48; margin: 0 0 9px; }
+.cb-track { height: 3px; background: rgba(255,255,255,0.18); border-radius: 99px; overflow: hidden; }
+.cb-fill { height: 100%; width: 0%; background: #F5B895; transition: width 0.25s linear; }
+
+/* BOTTOM 360° ROOM DOCK */
+.room-dock {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  z-index: 19; max-width: calc(100% - 20px);
+  background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 5px 6px; box-shadow: 0 10px 30px rgba(28,25,23,0.16);
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.room-dock::-webkit-scrollbar { display: none; }
+.dock-btn {
+  border: 0; background: transparent; color: var(--ink-2);
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  padding: 7px 11px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap; transition: all 0.16s; min-height: 34px;
+}
+.dock-btn:hover { background: var(--bg); color: var(--ink); }
+.dock-btn.active { background: var(--ink); color: #fff; }
+.dock-btn.vip { color: var(--danger); }
+.dock-btn.vip.active { background: var(--danger); color: #fff; }
+.dock-sep { width: 1px; height: 18px; background: var(--line-strong); margin: 0 2px; flex-shrink: 0; }
+
+/* MODAL */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(20, 18, 16, 0.54); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  opacity: 0; pointer-events: none; transition: opacity 0.22s;
+}
+.modal-bg.open { opacity: 1; pointer-events: auto; }
+.modal-box {
+  width: min(680px, 100%); max-height: 86dvh; overflow-y: auto;
+  background: #fff; border-radius: 20px; box-shadow: 0 24px 70px rgba(0,0,0,0.34);
+}
+.modal-head {
+  padding: 16px 20px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  position: sticky; top: 0; background: #fff; z-index: 2;
+}
+.modal-body { padding: 16px 20px calc(22px + var(--safe-b)); display: flex; flex-direction: column; gap: 14px; }
+.rep-card {
+  background: var(--panel-soft); border: 1px solid var(--line);
+  border-radius: 12px; padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2);
+}
+.rep-card ul { margin: 6px 0 0; padding-left: 18px; }
+.rep-card li { margin-bottom: 5px; }
+.flag-row {
+  border-left: 3.5px solid var(--danger); background: #FFF9F9;
+  padding: 9px 12px; border-radius: 0 10px 10px 0; margin-bottom: 8px;
+  font-size: 12.5px; line-height: 1.48; color: var(--ink-2);
+}
+.flag-row b { color: #8A2121; }
+
+.copy-toast {
+  position: fixed; bottom: calc(24px + var(--safe-b)); left: 50%; transform: translateX(-50%) translateY(16px);
+  z-index: 90; background: #1C1917; color: #FAF8F4;
+  padding: 9px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28); max-width: calc(100vw - 32px); text-align: center;
+  opacity: 0; pointer-events: none; transition: all 0.28s ease;
+}
+.copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==================== UNIVERSAL MULTI-SCREEN RESPONSIVE BREAKPOINTS ==================== */
+
+/* 1. Compact Laptop (1100px - 1340px) & iPad Landscape (900px - 1099px) */
+@media (max-width: 1280px) {
+  .app-shell { grid-template-columns: 312px minmax(0, 1fr); }
+  .brand-sub { display: none; }
+  .dock-btn { font-size: 11.5px; padding: 6px 9px; }
+}
+@media (max-width: 1099px) and (min-width: 901px) {
+  .app-shell { grid-template-columns: 292px minmax(0, 1fr); }
+  .panel-scroll { padding: 13px; }
+  .room-title { font-size: 16.5px; }
+  .hide-md { display: none; }
+}
+
+/* 2. iPad Portrait (640px - 900px), Galaxy Z Fold, & All Smartphones (<= 900px) */
+@media (max-width: 900px) {
+  html, body { height: auto; overflow-y: auto; overflow-x: hidden; }
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 54px auto auto;
+    height: auto; min-height: 100dvh;
+  }
+  .topbar { position: sticky; top: 0; padding: 0 12px; gap: 6px; }
+  .brand-title { font-size: 13.5px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+  .btn { font-size: 11.5px; padding: 6px 10px; min-height: 36px; }
+  .hide-sm { display: none; }
+
+  .stage-col { order: 1; height: 58dvh; min-height: 380px; max-height: 620px; }
+  .left-panel { order: 2; border-right: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .panel-scroll { overflow: visible; padding: 16px 14px calc(24px + var(--safe-b)); }
+  .panel-foot { padding: 12px 14px calc(12px + var(--safe-b)); }
+
+  #turntableWrap { padding: 52px 10px 64px; }
+  .tt-frame img { max-height: calc(58dvh - 120px); }
+  .stage-tools { top: 10px; left: 10px; max-width: 68%; }
+  .stage-nav-right { top: 10px; right: 10px; }
+  .tool-pill { font-size: 11px; padding: 5px 10px; min-height: 34px; }
+  .compass-badge { display: none; }
+  .drag-hint { top: 48px; font-size: 10.5px; padding: 5px 11px; }
+  .cinema-bar { bottom: 62px; padding: 10px 12px; }
+  .cb-text { font-size: 12px; }
+  .room-dock { bottom: 8px; max-width: calc(100% - 14px); }
+  .dock-btn { font-size: 11.5px; padding: 6px 10px; min-height: 34px; }
+  .ret-tag { font-size: 10px; padding: 3px 8px; }
+  .portal-pill { font-size: 11px; padding: 6px 11px; }
+}
+
+/* 3. iPad Portrait & Galaxy Z Fold Unfolded (640px - 900px): Clean 2-Column Editorial Card Grid! */
+@media (min-width: 640px) and (max-width: 900px) {
+  .stage-col { height: 56dvh; min-height: 440px; }
+  .dev-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+
+/* 4. Small Phones (iPhone SE / Android 320px - 400px) */
+@media (max-width: 400px) {
+  .topbar { padding: 0 8px; }
+  .brand-title { font-size: 12.5px; }
+  .btn { font-size: 10.5px; padding: 5px 8px; gap: 3px; }
+  .stage-col { height: 56dvh; min-height: 350px; }
+  .tool-pill { font-size: 10px; padding: 4px 8px; min-height: 32px; }
+  .dock-btn { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">Nhà Ông Bà Nội · Tư Nghĩa 360°</div>
+        <div class="brand-sub">Chuẩn bản vẽ 6717 Studio (13,5×12m · Đỉnh mái 10,1m) × Smarthome LUMI 2026</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn primary" id="btnPlayTour">▶ Tour<span class="hide-sm"> 360°</span></button>
+      <button class="btn" id="btnMusic" title="Bật / Tắt nhạc dạo nhẹ nhàng">🎵<span class="hide-sm hide-md"> Nhạc chill</span></button>
+      <button class="btn" id="btnShare" title="Copy link gửi gia đình">🔗<span class="hide-sm hide-md"> Gửi link</span></button>
+      <button class="btn subtle-warn" id="btnReport">📋<span class="hide-sm"> Zalo &amp; PHC</span></button>
+    </div>
+  </header>
+
+  <aside class="left-panel">
+    <div class="panel-scroll" id="leftPanelBody"></div>
+    <div class="panel-foot">
+      <span>Tổng gói PHC: <b>180,7 triệu</b></span>
+      <button class="back-link" onclick="openReport()">5 điểm cần chốt →</button>
+    </div>
+  </aside>
+
+  <main class="stage-col" id="stageCol">
+    <div class="stage-tools">
+      <button class="tool-pill active" id="btnToggleFrames">⬚ Khung định vị</button>
+      <button class="tool-pill" id="btnAutoSpin">↻ Tự xoay</button>
+      <button class="tool-pill" id="btnClearFocus" style="display:none">✕ Bỏ chọn</button>
+    </div>
+
+    <div class="stage-nav-right">
+      <span class="compass-badge" id="compassBadge">5K 360° · 0°</span>
+      <button class="tool-pill" id="btnZoomIn" title="Phóng to">＋</button>
+      <button class="tool-pill" id="btnZoomOut" title="Thu nhỏ">－</button>
+      <button class="tool-pill" id="btnResetView" title="Đặt lại góc nhìn">↺</button>
+    </div>
+
+    <div class="drag-hint" id="dragHint">↻ Kéo xoay 360° mọi hướng · Chụm 2 ngón hoặc cuộn chuột để phóng to siêu nét 5K</div>
+    <div class="pano-loader" id="panoLoader"><span class="spin-dot"></span>Đang tải không gian 360° siêu nét 5K…</div>
+
+    <div class="phone-toast" id="phoneToast">
+      <div class="pt-ico" id="ptIco">🚨</div>
+      <div>
+        <div class="pt-app" id="ptApp">LUMI LIFE+ · ĐIỆN THOẠI CON CHÁU</div>
+        <div class="pt-msg" id="ptMsg"></div>
+      </div>
+    </div>
+
+    <!-- LAYER 1: 5K ULTRA-SHARP 360°×180° WEBGL SPHERICAL PANORAMA -->
+    <div id="panoCanvasWrap">
+      <svg class="overlay-svg" id="panoSvg"></svg>
+      <div class="markers-layer" id="panoMarkers"></div>
+    </div>
+
+    <!-- LAYER 2: FULL-HD 360° RAY-TRACED WHOLE-HOUSE TURNTABLE -->
+    <div id="turntableWrap" class="active">
+      <div class="tt-frame" id="ttFrame">
+        <img id="ttImg" alt="Mô hình 3D 360° Nhà Ông Bà Nội chuẩn bản vẽ 6717 Studio" />
+        <svg class="overlay-svg" id="ttSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+        <div class="markers-layer" id="ttMarkers"></div>
+      </div>
+    </div>
+
+    <div class="cinema-bar" id="cinemaBar">
+      <div class="cb-head">
+        <span class="cb-step" id="cbStep">CHẶNG 1 / 7</span>
+        <div class="cb-ctrl">
+          <button class="cb-btn" id="cbPrev">← Trước</button>
+          <button class="cb-btn" id="cbPause">⏸ Tạm dừng</button>
+          <button class="cb-btn" id="cbNext">Tiếp →</button>
+          <button class="cb-btn" onclick="stopCinema()">✕ Đóng</button>
+        </div>
+      </div>
+      <p class="cb-text" id="cbText"></p>
+      <div class="cb-track"><div class="cb-fill" id="cbFill"></div></div>
+    </div>
+
+    <nav class="room-dock" id="roomDock" aria-label="Chọn không gian 360 độ">
+      <button class="dock-btn active" data-view="cutaway_360">3D Bóc Mái</button>
+      <button class="dock-btn" data-view="exterior_360">Toàn Nhà</button>
+      <span class="dock-sep"></span>
+      <button class="dock-btn" data-view="pano_gate">Cổng &amp; Sân</button>
+      <button class="dock-btn" data-view="pano_living">Phòng Khách</button>
+      <button class="dock-btn vip" data-view="pano_ongba">★ Phòng Ông Bà</button>
+      <button class="dock-btn" data-view="pano_kitchen">Bếp &amp; Kho AI</button>
+      <button class="dock-btn" data-view="pano_stairs">Cầu Thang L1</button>
+      <button class="dock-btn" data-view="pano_master">Master Gác Xép</button>
+      <button class="dock-btn" data-view="pano_night">🌙 Ban Đêm</button>
+    </nav>
+  </main>
+</div>
+
+<!-- ZALO CONTEXT & 5 PHC AUDIT MODAL -->
+<div class="modal-bg" id="reportModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div style="font-size:15.5px;font-weight:800;">📋 Tóm Tắt Group Zalo &amp; 5 Điểm Chốt Nhà Thầu PHC</div>
+        <div style="font-size:11.5px;color:var(--ink-3);">Tổng hợp từ 2 nhóm Zalo Tư Nghĩa + 2 báo giá 180,7 triệu</div>
+      </div>
+      <button class="btn" onclick="closeReport()">✕ Đóng</button>
+    </div>
+    <div class="modal-body">
+      <div class="rep-card">
+        <b>1. Bối cảnh nhóm "NHÀ THẦU ĐIỆN THÔNG MINH NHÀ TƯ NGHĨA"</b>
+        <ul>
+          <li><b>Hợp đồng &amp; tiền cọc đã chạy:</b> Chị Thủy kế toán (intBOX) ký 2 bản HĐ (1 nội bộ + 1 xuất công ty intBOX) và đã gửi <b>UNC chuyển tạm ứng</b> cho anh Lê Quốc Văn (TGĐ PHC).</li>
+          <li><b>Nhiệm vụ Ba giao anh San (07/12):</b> Kiểm tra chất lượng &amp; công năng thiết bị, trao đổi với <b>Bác Thạch Trị</b> (giám sát tại Quảng Ngãi) để làm việc lại với anh Văn.</li>
+          <li><b>Cập nhật xây dựng ngày 29/11 (giao nhà 15/01/2027):</b> Bác Trị &amp; anh Lê Vinh (nội thất) đã chốt <b>dời Màn hình Wallpad 10.1" + công tắc ra mặt ngoài Tủ Sách góc Phòng Khách – Phòng Thờ</b> để né sofa và giấu kín dây vào tủ.</li>
+          <li><b>Lưu ý của Ba (22/11):</b> Toàn bộ thiết bị gắn trần (WiFi Ruijie, Camera Dome, Radar) phải <b>ốp sát trần tối đa</b> để giữ trần cao thoáng.</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:800;margin-bottom:8px;">2. 5 điểm cần báo Bác Trị chốt lại với PHC trước khi lắp</div>
+        <div class="flag-row"><b>🚨 Nút SOS Ông Bà (4,5 tr):</b> PHC dùng cảm biến cửa pin 1 năm chế vào hộp SOS, có 1 bộ trong <b>WC 02 ẩm</b>. Yêu cầu hộp kín nước chuẩn IP, cam kết hú còi + gọi app con cháu và <b>test thực tế khi nghiệm thu</b>.</div>
+        <div class="flag-row"><b>⚖️ Motor cổng DEA LIVI6 (23,44 tr):</b> Báo giá ghi nhầm chịu 900kg, thực tế LIVI6 chỉ chịu <b>600kg</b> (LIVI9 mới 900kg). Phải cân cánh cổng sắt-gỗ 5m thật trước khi lắp.</div>
+        <div class="flag-row"><b>🔄 Đúng đời 2026 &amp; sửa sai mã công tắc:</b> Yêu cầu giao đúng <b>AI Hub LM-AI/3.1</b> và <b>Wallpad LM-WP/2.0</b> (cùng giá 2026). Chốt lại mục II.4 dòng 3 (ghi 3 nút nhưng tính giá 2 nút 1,998tr) và mục II.1 dòng 2 (công tắc 1 nút ghi nhầm mã LM-S2N/S).</div>
+        <div class="flag-row"><b>📷 6 Camera WiFi H8c (8,1 tr):</b> Nhà đã đi sẵn 450m cáp Cat6 — hỏi PHC xác nhận 6 cam này ghi về NVR &amp; AI Hub ổn định không, hoặc đổi sang Cam PoE có dây.</div>
+        <div class="flag-row"><b>💰 Giá niêm yết 100% &amp; phần chờ mở rộng:</b> PHC báo 0% chiết khấu LUMI; Ruijie RAP2200(E) ghi nhầm 10/100M (chốt đúng bản Gigabit). Lưu ý <b>Loa, Ampli, Motor rèm &amp; Đèn</b> mới có dây chờ, chưa có thiết bị.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="copy-toast" id="copyToast">✓ Đã copy đường link — gửi ngay vào nhóm Zalo gia đình!</div>
+
+<script src="assets/three.min.js"></script>
+
+<script>
+const MANIFEST = {"panos": {"pano_living": {"name": "Phòng Khách & Bàn Ăn", "init_lon": 32, "init_lat": -4, "devices": [{"key": "wallpad", "lon": 126.29, "lat": -1.64}, {"key": "switch_luto", "lon": -45.0, "lat": -5.33}, {"key": "cam_dome_living", "lon": -48.18, "lat": 43.74}, {"key": "ir_hub_living", "lon": 26.67, "lat": -12.87}, {"key": "radar_living", "lon": 32.74, "lat": 56.03}, {"key": "smart_lock", "lon": 173.99, "lat": -13.12}, {"key": "cable_loa", "lon": -90.0, "lat": 28.14}], "portals": [{"label": "★ Sang Phòng Ông Bà", "target": "pano_ongba", "lon": 75.96, "lat": -9.18, "vip": true}, {"label": "Ra Cổng & Sân Trước", "target": "pano_gate", "lon": 175.03, "lat": -9.83, "vip": false}, {"label": "Sang Bếp & Kho AI Hub", "target": "pano_kitchen", "lon": -47.2, "lat": -6.2, "vip": false}, {"label": "Lên Cầu Thang Lầu 1", "target": "pano_stairs", "lon": -23.2, "lat": 7.48, "vip": false}]}, "pano_ongba": {"name": "★ Phòng Ngủ Ông Bà & WC 02", "init_lon": 88, "init_lat": -8, "devices": [{"key": "sos_bed", "lon": 57.8, "lat": -11.5}, {"key": "sos_wc", "lon": -30.24, "lat": -9.67}, {"key": "switch_ongba", "lon": 118.51, "lat": -11.23}, {"key": "ir_hub_ongba", "lon": 52.03, "lat": -24.5}, {"key": "wifi_ap1", "lon": -153.43, "lat": 65.73}], "portals": [{"label": "← Quay lại Phòng Khách", "target": "pano_living", "lon": -124.99, "lat": -7.47, "vip": false}]}, "pano_gate": {"name": "Cổng Trượt & Sân Trước", "init_lon": 8, "init_lat": 4, "devices": [{"key": "basip", "lon": 47.53, "lat": -5.49}, {"key": "motor_dea", "lon": -33.11, "lat": -17.59}, {"key": "cam_h8c", "lon": -27.95, "lat": 7.04}, {"key": "garden_auto", "lon": 66.96, "lat": -8.59}], "portals": [{"label": "Đi vào Phòng Khách →", "target": "pano_living", "lon": 26.27, "lat": -1.47, "vip": false}, {"label": "🌙 Xem Ban Đêm AI", "target": "pano_night", "lon": 60.42, "lat": -2.45, "vip": false}]}, "pano_kitchen": {"name": "Khu Bếp, Kho AI Hub & Cửa D1", "init_lon": 6, "init_lat": -5, "devices": [{"key": "ai_hub", "lon": 4.69, "lat": -0.62}, {"key": "nvr", "lon": 4.76, "lat": -12.03}, {"key": "switch_luto", "lon": 167.2, "lat": -7.32}, {"key": "radar_kitchen", "lon": -115.02, "lat": 56.17}, {"key": "smart_lock", "lon": 155.78, "lat": -3.94}, {"key": "cable_loa", "lon": -160.02, "lat": 26.16}], "portals": [{"label": "Sang Phòng Khách →", "target": "pano_living", "lon": 153.85, "lat": -5.59, "vip": false}, {"label": "Lên Cầu Thang Lầu 1", "target": "pano_stairs", "lon": 47.6, "lat": 10.9, "vip": false}]}, "pano_stairs": {"name": "Cầu Thang Thông Tầng & Hành Lang Lầu 1", "init_lon": 42, "init_lat": 4, "devices": [{"key": "wifi_ap2", "lon": 50.19, "lat": 78.22}, {"key": "radar_stairs", "lon": 92.83, "lat": 28.54}, {"key": "cam_dome_stairs", "lon": 85.76, "lat": 69.08}, {"key": "switch_stairs", "lon": 103.77, "lat": -7.86}], "portals": [{"label": "Vào Phòng Master & Gác Xép →", "target": "pano_master", "lon": 97.77, "lat": -7.69, "vip": false}, {"label": "↓ Xuống Phòng Khách", "target": "pano_living", "lon": -40.1, "lat": -17.85, "vip": false}]}, "pano_master": {"name": "Phòng Master (PN 01) & Gác Xép Gỗ", "init_lon": 8, "init_lat": 2, "devices": [{"key": "switch_master", "lon": -1.96, "lat": -11.42}], "portals": [{"label": "← Ra Hành Lang Cầu Thang", "target": "pano_stairs", "lon": -52.03, "lat": -6.58, "vip": false}]}, "pano_night": {"name": "Ngoại Thất Ban Đêm & An Ninh AI", "init_lon": 8, "init_lat": 4, "devices": [{"key": "basip", "lon": 47.53, "lat": -5.49}, {"key": "motor_dea", "lon": -33.11, "lat": -17.59}, {"key": "cam_h8c", "lon": -27.95, "lat": 7.04}, {"key": "garden_auto", "lon": 66.96, "lat": -8.59}], "portals": [{"label": "☀️ Quay lại Ban Ngày", "target": "pano_gate", "lon": 5.03, "lat": -4.63, "vip": false}, {"label": "Đi vào Phòng Khách →", "target": "pano_living", "lon": 26.27, "lat": -1.47, "vip": false}]}}, "turntable_ext": ["turntable_ext/ext_00.jpg", "turntable_ext/ext_01.jpg", "turntable_ext/ext_02.jpg", "turntable_ext/ext_03.jpg", "turntable_ext/ext_04.jpg", "turntable_ext/ext_05.jpg", "turntable_ext/ext_06.jpg", "turntable_ext/ext_07.jpg", "turntable_ext/ext_08.jpg", "turntable_ext/ext_09.jpg", "turntable_ext/ext_10.jpg", "turntable_ext/ext_11.jpg", "turntable_ext/ext_12.jpg", "turntable_ext/ext_13.jpg", "turntable_ext/ext_14.jpg", "turntable_ext/ext_15.jpg", "turntable_ext/ext_16.jpg", "turntable_ext/ext_17.jpg", "turntable_ext/ext_18.jpg", "turntable_ext/ext_19.jpg", "turntable_ext/ext_20.jpg", "turntable_ext/ext_21.jpg", "turntable_ext/ext_22.jpg", "turntable_ext/ext_23.jpg"], "turntable_cut": ["turntable_cut/cut_00.jpg", "turntable_cut/cut_01.jpg", "turntable_cut/cut_02.jpg", "turntable_cut/cut_03.jpg", "turntable_cut/cut_04.jpg", "turntable_cut/cut_05.jpg", "turntable_cut/cut_06.jpg", "turntable_cut/cut_07.jpg", "turntable_cut/cut_08.jpg", "turntable_cut/cut_09.jpg", "turntable_cut/cut_10.jpg", "turntable_cut/cut_11.jpg", "turntable_cut/cut_12.jpg", "turntable_cut/cut_13.jpg", "turntable_cut/cut_14.jpg", "turntable_cut/cut_15.jpg", "turntable_cut/cut_16.jpg", "turntable_cut/cut_17.jpg", "turntable_cut/cut_18.jpg", "turntable_cut/cut_19.jpg", "turntable_cut/cut_20.jpg", "turntable_cut/cut_21.jpg", "turntable_cut/cut_22.jpg", "turntable_cut/cut_23.jpg"], "turntable_ext_pts": [{"p_living": [54.47, 60.27], "p_master": [70.23, 26.45], "p_stairs": [56.25, 35.3], "basip": [65.26, 94.95], "cam_h8c": [19.23, 70.82], "garden_auto": [84.13, 82.9]}, {"p_gate": [42.84, 95.9], "p_living": [52.98, 60.96], "p_master": [71.89, 28.81], "p_stairs": [54.04, 35.97], "cam_h8c": [15.38, 64.24], "garden_auto": [80.47, 90.79]}, {"p_gate": [31.38, 92.52], "p_living": [51.26, 61.36], "p_master": [72.15, 31.4], "p_stairs": [51.48, 36.34], "motor_dea": [18.13, 95.2], "cam_h8c": [14.59, 57.71]}, {"p_gate": [22.44, 86.72], "p_living": [49.43, 61.42], "p_master": [70.78, 34.06], "p_stairs": [48.8, 36.35], "basip": [28.74, 92.34], "motor_dea": [13.55, 86.54], "cam_h8c": [16.31, 51.76]}, {"p_gate": [16.78, 79.54], "p_living": [47.65, 61.15], "p_master": [67.64, 36.54], "p_stairs": [46.22, 36.03], "basip": [20.25, 85.96], "motor_dea": [12.35, 77.88], "cam_h8c": [19.92, 46.66]}, {"p_gate": [14.41, 71.99], "p_living": [46.06, 60.56], "p_master": [62.82, 38.59], "p_stairs": [43.96, 35.39], "basip": [15.2, 78.41], "motor_dea": [13.92, 69.96], "cam_h8c": [24.86, 42.54]}, {"p_gate": [14.89, 64.82], "p_living": [44.77, 59.72], "p_master": [56.67, 39.94], "p_stairs": [42.19, 34.5], "basip": [13.48, 70.68], "motor_dea": [17.54, 63.16], "cam_h8c": [30.7, 39.4]}, {"p_gate": [17.59, 58.49], "p_living": [43.88, 58.68], "p_master": [49.77, 40.4], "p_stairs": [41.03, 33.44], "basip": [14.54, 63.49], "motor_dea": [22.62, 57.64], "cam_h8c": [37.12, 37.22], "garden_auto": [21.41, 93.23]}, {"p_gate": [21.91, 53.21], "p_living": [43.43, 57.54], "p_master": [42.9, 39.88], "p_stairs": [40.54, 32.3], "basip": [17.73, 57.24], "motor_dea": [28.66, 53.41], "cam_h8c": [43.87, 35.97], "garden_auto": [16.71, 85.49]}, {"p_gate": [27.36, 49.05], "p_living": [43.44, 56.37], "p_master": [36.81, 38.48], "p_stairs": [40.7, 31.16], "basip": [22.44, 52.1], "motor_dea": [35.31, 50.43], "cam_h8c": [50.76, 35.62], "garden_auto": [15.12, 77.58]}, {"p_gate": [33.54, 46.0], "p_living": [43.89, 55.27], "p_master": [32.1, 36.39], "p_stairs": [41.47, 30.1], "basip": [28.19, 48.11], "motor_dea": [42.32, 48.64], "cam_h8c": [57.64, 36.16], "garden_auto": [16.16, 70.19]}, {"p_gate": [40.17, 44.03], "p_living": [44.73, 54.29], "p_master": [29.08, 33.88], "p_stairs": [42.76, 29.18], "basip": [34.6, 45.24], "motor_dea": [49.5, 47.99], "cam_h8c": [64.33, 37.62], "garden_auto": [19.23, 63.75]}, {"p_gate": [47.04, 43.09], "p_living": [45.89, 53.49], "p_master": [27.81, 31.23], "p_stairs": [44.49, 28.45], "basip": [41.41, 43.46], "motor_dea": [56.7, 48.48], "cam_h8c": [70.64, 40.0], "garden_auto": [23.76, 58.45]}, {"p_gate": [53.98, 43.16], "p_living": [47.31, 52.91], "p_master": [28.18, 28.65], "p_stairs": [46.52, 27.94], "basip": [48.42, 42.72], "motor_dea": [63.74, 50.11], "cam_h8c": [76.32, 43.36], "garden_auto": [29.31, 54.33]}, {"p_gate": [60.83, 44.25], "p_living": [48.88, 52.59], "p_master": [29.93, 26.31], "p_stairs": [48.73, 27.67], "basip": [55.47, 43.0], "motor_dea": [70.46, 52.93], "cam_h8c": [81.01, 47.7], "garden_auto": [35.51, 51.38]}, {"p_gate": [67.41, 46.38], "p_living": [50.51, 52.54], "p_master": [32.78, 24.31], "p_stairs": [51.02, 27.66], "basip": [62.39, 44.31], "motor_dea": [76.6, 56.99], "cam_h8c": [84.25, 53.0], "garden_auto": [42.1, 49.56]}, {"p_gate": [73.5, 49.59], "p_living": [52.11, 52.76], "p_master": [36.46, 22.73], "p_stairs": [53.25, 27.9], "basip": [69.01, 46.69], "motor_dea": [81.83, 62.33], "cam_h8c": [85.47, 59.11], "garden_auto": [48.89, 48.84]}, {"p_gate": [78.81, 53.92], "p_living": [53.6, 53.24], "p_master": [40.73, 21.6], "p_stairs": [55.31, 28.38], "basip": [75.09, 50.17], "motor_dea": [85.69, 68.95], "cam_h8c": [84.05, 65.7], "garden_auto": [55.7, 49.21]}, {"p_gate": [82.93, 59.36], "p_living": [54.86, 53.96], "p_master": [45.36, 20.91], "p_stairs": [57.07, 29.09], "basip": [80.32, 54.8], "motor_dea": [87.58, 76.74], "cam_h8c": [79.47, 72.2], "garden_auto": [62.38, 50.66]}, {"p_gate": [85.34, 65.83], "p_living": [55.84, 54.88], "p_master": [50.16, 20.7], "p_stairs": [58.42, 29.99], "basip": [84.26, 60.56], "motor_dea": [86.8, 85.33], "cam_h8c": [71.59, 77.78], "garden_auto": [68.74, 53.24]}, {"p_gate": [85.43, 73.09], "p_living": [56.44, 55.94], "p_master": [54.96, 20.95], "p_stairs": [59.25, 31.04], "basip": [86.35, 67.37], "motor_dea": [82.72, 94.04], "cam_h8c": [60.89, 81.5], "garden_auto": [74.53, 56.98]}, {"p_gate": [82.6, 80.64], "p_living": [56.62, 57.1], "p_master": [59.57, 21.66], "p_stairs": [59.48, 32.17], "basip": [85.95, 74.92], "cam_h8c": [48.63, 82.61], "garden_auto": [79.43, 61.9]}, {"p_gate": [76.44, 87.69], "p_living": [56.35, 58.26], "p_master": [63.8, 22.82], "p_stairs": [59.05, 33.32], "basip": [82.44, 82.66], "cam_h8c": [36.57, 80.88], "garden_auto": [83.04, 67.98]}, {"p_gate": [67.06, 93.19], "p_living": [55.62, 59.34], "p_master": [67.44, 24.43], "p_stairs": [57.96, 34.39], "basip": [75.46, 89.71], "cam_h8c": [26.41, 76.68], "garden_auto": [84.8, 75.09]}], "turntable_cut_pts": [{"p_living": [50.57, 48.42], "p_ongba": [68.9, 39.85], "p_kitchen": [26.44, 43.52], "wallpad": [61.1, 49.44], "sos_bed": [70.43, 34.76], "sos_wc": [57.58, 37.01], "ai_hub": [30.35, 31.66], "smart_lock": [55.76, 58.57], "switch_luto": [37.68, 45.6], "ir_hub_living": [50.07, 41.36]}, {"p_living": [50.63, 48.57], "p_ongba": [71.46, 44.75], "p_kitchen": [29.54, 38.24], "wallpad": [60.25, 52.21], "sos_bed": [74.81, 40.02], "sos_wc": [60.82, 39.16], "ai_hub": [35.56, 27.96], "smart_lock": [53.22, 59.81], "switch_luto": [39.09, 42.74], "ir_hub_living": [52.37, 41.66]}, {"p_living": [50.65, 48.74], "p_ongba": [72.76, 50.34], "p_kitchen": [33.63, 34.0], "wallpad": [58.62, 54.71], "sos_bed": [77.99, 46.47], "sos_wc": [63.51, 42.07], "ai_hub": [41.3, 25.51], "smart_lock": [50.41, 60.32], "switch_luto": [41.13, 40.35], "ir_hub_living": [54.54, 42.49]}, {"p_living": [50.62, 48.9], "p_ongba": [72.54, 56.33], "p_kitchen": [38.44, 30.89], "wallpad": [56.31, 56.72], "sos_bed": [79.58, 53.9], "sos_wc": [65.45, 45.63], "ai_hub": [47.34, 24.33], "smart_lock": [47.57, 60.04], "switch_luto": [43.66, 38.55], "ir_hub_living": [56.45, 43.83], "motor_dea": [7.63, 86.81]}, {"p_living": [50.55, 49.05], "p_ongba": [70.6, 62.3], "p_kitchen": [43.7, 28.95], "wallpad": [53.47, 58.06], "sos_bed": [79.15, 61.93], "sos_wc": [66.46, 49.67], "ai_hub": [53.47, 24.42], "smart_lock": [44.93, 59.0], "switch_luto": [46.53, 37.4], "ir_hub_living": [57.99, 45.62], "basip": [13.32, 90.16], "motor_dea": [5.65, 73.04]}, {"p_living": [50.44, 49.18], "p_ongba": [66.89, 67.7], "p_kitchen": [49.19, 28.19], "wallpad": [50.33, 58.58], "sos_bed": [76.38, 69.98], "sos_wc": [66.38, 53.96], "ai_hub": [59.48, 25.76], "smart_lock": [42.7, 57.3], "switch_luto": [49.57, 36.95], "ir_hub_living": [59.04, 47.76], "basip": [7.44, 77.26], "motor_dea": [7.07, 60.35]}, {"p_living": [50.31, 49.27], "p_ongba": [61.57, 71.94], "p_kitchen": [54.72, 28.61], "wallpad": [47.17, 58.23], "sos_bed": [71.13, 77.24], "sos_wc": [65.09, 58.22], "ai_hub": [65.17, 28.38], "smart_lock": [41.06, 55.1], "switch_luto": [52.64, 37.21], "ir_hub_living": [59.52, 50.13], "basip": [5.67, 64.26], "motor_dea": [11.04, 49.42]}, {"p_living": [50.15, 49.33], "p_ongba": [55.06, 74.47], "p_kitchen": [60.07, 30.21], "wallpad": [44.24, 57.06], "sos_bed": [63.64, 82.78], "sos_wc": [62.6, 62.07], "ai_hub": [70.29, 32.25], "smart_lock": [40.1, 52.6], "switch_luto": [55.57, 38.16], "ir_hub_living": [59.35, 52.59], "basip": [7.26, 52.33], "motor_dea": [16.77, 40.49]}, {"p_living": [49.98, 49.35], "p_ongba": [48.01, 74.95], "p_kitchen": [65.03, 32.98], "wallpad": [41.8, 55.17], "sos_bed": [54.56, 85.75], "sos_wc": [59.03, 65.16], "ai_hub": [74.54, 37.35], "smart_lock": [39.85, 49.99], "switch_luto": [58.21, 39.79], "ir_hub_living": [58.51, 54.96], "basip": [11.33, 42.07], "motor_dea": [23.69, 33.6]}, {"p_living": [49.81, 49.32], "p_ongba": [41.18, 73.29], "p_kitchen": [69.36, 36.9], "wallpad": [40.03, 52.76], "sos_bed": [44.91, 85.67], "sos_wc": [54.63, 67.14], "ai_hub": [77.59, 43.57], "smart_lock": [40.29, 47.45], "switch_luto": [60.4, 42.02], "ir_hub_living": [57.03, 57.06], "basip": [17.15, 33.73], "motor_dea": [31.35, 28.66]}, {"p_living": [49.65, 49.25], "p_ongba": [35.27, 69.74], "p_kitchen": [72.78, 41.88], "wallpad": [39.01, 50.02], "sos_bed": [35.89, 82.53], "sos_wc": [49.79, 67.79], "ai_hub": [79.05, 50.71], "smart_lock": [41.35, 45.15], "switch_luto": [62.0, 44.76], "ir_hub_living": [55.01, 58.71], "basip": [24.11, 27.3], "motor_dea": [39.45, 25.56]}, {"p_living": [49.52, 49.15], "p_ongba": [30.82, 64.78], "p_kitchen": [74.98, 47.79], "wallpad": [38.79, 47.19], "sos_bed": [28.51, 76.87], "sos_wc": [44.97, 67.02], "ai_hub": [78.51, 58.4], "smart_lock": [42.94, 43.22], "switch_luto": [62.86, 47.87], "ir_hub_living": [52.57, 59.76], "basip": [31.8, 22.72], "motor_dea": [47.76, 24.23]}, {"p_living": [49.43, 49.01], "p_ongba": [28.1, 58.99], "p_kitchen": [75.63, 54.37], "wallpad": [39.33, 44.46], "sos_bed": [23.4, 69.55], "sos_wc": [40.62, 64.93], "ai_hub": [75.67, 66.05], "smart_lock": [44.93, 41.74], "switch_luto": [62.86, 51.18], "ir_hub_living": [49.92, 60.1], "basip": [39.91, 19.89], "motor_dea": [56.12, 24.64]}, {"p_living": [49.37, 48.86], "p_ongba": [27.14, 52.95], "p_kitchen": [74.42, 61.22], "wallpad": [40.54, 42.0], "sos_bed": [20.77, 61.48], "sos_wc": [37.13, 61.76], "ai_hub": [70.42, 72.9], "smart_lock": [47.21, 40.8], "switch_luto": [61.95, 54.45], "ir_hub_living": [47.28, 59.72], "basip": [48.23, 18.72], "motor_dea": [64.36, 26.78]}, {"p_living": [49.35, 48.69], "p_ongba": [27.8, 47.13], "p_kitchen": [71.19, 67.76], "wallpad": [42.32, 39.94], "sos_bed": [20.46, 53.46], "sos_wc": [34.75, 57.86], "ai_hub": [63.01, 78.08], "smart_lock": [49.65, 40.43], "switch_luto": [60.12, 57.43], "ir_hub_living": [44.87, 58.63], "basip": [56.58, 19.19], "motor_dea": [72.29, 30.72]}, {"p_living": [49.38, 48.53], "p_ongba": [29.84, 41.9], "p_kitchen": [65.97, 73.33], "wallpad": [44.54, 38.39], "sos_bed": [22.14, 46.08], "sos_wc": [33.57, 53.59], "ai_hub": [54.09, 80.79], "smart_lock": [52.1, 40.63], "switch_luto": [57.47, 59.85], "ir_hub_living": [42.87, 56.95], "basip": [64.8, 21.31], "motor_dea": [79.64, 36.56]}, {"p_living": [49.45, 48.38], "p_ongba": [32.98, 37.49], "p_kitchen": [59.08, 77.2], "wallpad": [47.05, 37.4], "sos_bed": [25.4, 39.69], "sos_wc": [33.58, 49.31], "ai_hub": [44.67, 80.59], "smart_lock": [54.43, 41.42], "switch_luto": [54.18, 61.48], "ir_hub_living": [41.43, 54.83], "basip": [72.7, 25.14], "motor_dea": [86.07, 44.39]}, {"p_living": [49.56, 48.26], "p_ongba": [36.95, 34.04], "p_kitchen": [51.18, 78.81], "wallpad": [49.72, 37.03], "sos_bed": [29.84, 34.5], "sos_wc": [34.68, 45.3], "ai_hub": [35.9, 77.51], "smart_lock": [56.52, 42.74], "switch_luto": [50.52, 62.15], "ir_hub_living": [40.63, 52.45], "basip": [80.01, 30.77], "motor_dea": [91.07, 54.26]}, {"p_living": [49.7, 48.16], "p_ongba": [41.49, 31.63], "p_kitchen": [43.15, 77.92], "wallpad": [52.41, 37.27], "sos_bed": [35.12, 30.6], "sos_wc": [36.69, 41.79], "ai_hub": [28.74, 72.07], "smart_lock": [58.24, 44.55], "switch_luto": [46.81, 61.77], "ir_hub_living": [40.49, 50.0], "basip": [86.38, 38.3], "motor_dea": [93.96, 66.07]}, {"p_living": [49.85, 48.1], "p_ongba": [46.38, 30.3], "p_kitchen": [35.89, 74.66], "wallpad": [54.96, 38.13], "sos_bed": [40.94, 28.01], "sos_wc": [39.44, 38.95], "ai_hub": [23.81, 65.06], "smart_lock": [59.47, 46.76], "switch_luto": [43.39, 60.4], "ir_hub_living": [41.0, 47.63], "basip": [91.27, 47.75], "motor_dea": [93.91, 79.38]}, {"p_living": [50.02, 48.09], "p_ongba": [51.41, 30.06], "p_kitchen": [30.13, 69.52], "wallpad": [57.25, 39.57], "sos_bed": [47.06, 26.73], "sos_wc": [42.73, 36.86], "ai_hub": [21.29, 57.36], "smart_lock": [60.09, 49.24], "switch_luto": [40.54, 58.17], "ir_hub_living": [42.09, 45.51], "basip": [94.02, 59.03], "motor_dea": [90.07, 93.25]}, {"p_living": [50.19, 48.12], "p_ongba": [56.39, 30.91], "p_kitchen": [26.3, 63.18], "wallpad": [59.13, 41.53], "sos_bed": [53.28, 26.77], "sos_wc": [46.36, 35.61], "ai_hub": [21.04, 49.72], "smart_lock": [60.05, 51.85], "switch_luto": [38.47, 55.32], "ir_hub_living": [43.65, 43.74], "basip": [93.77, 71.68]}, {"p_living": [50.34, 48.18], "p_ongba": [61.11, 32.85], "p_kitchen": [24.52, 56.36], "wallpad": [60.48, 43.92], "sos_bed": [59.4, 28.12], "sos_wc": [50.17, 35.21], "ai_hub": [22.73, 42.68], "smart_lock": [59.29, 54.41], "switch_luto": [37.3, 52.1], "ir_hub_living": [45.58, 42.43], "basip": [89.71, 84.81]}, {"p_living": [50.47, 48.29], "p_ongba": [65.36, 35.85], "p_kitchen": [24.66, 49.65], "wallpad": [61.16, 46.61], "sos_bed": [65.19, 30.78], "sos_wc": [53.96, 35.68], "ai_hub": [25.96, 36.6], "smart_lock": [57.83, 56.71], "switch_luto": [37.05, 48.78], "ir_hub_living": [47.76, 41.62]}]};
+const PANO_URLS = {"pano_living": "assets/pano_living.jpg", "pano_ongba": "assets/pano_ongba.jpg", "pano_gate": "assets/pano_gate.jpg", "pano_kitchen": "assets/pano_kitchen.jpg", "pano_stairs": "assets/pano_stairs.jpg", "pano_master": "assets/pano_master.jpg", "pano_night": "assets/pano_night.jpg"};
+const TT_EXT_URLS = ["assets/turntable_ext/ext_00.jpg", "assets/turntable_ext/ext_01.jpg", "assets/turntable_ext/ext_02.jpg", "assets/turntable_ext/ext_03.jpg", "assets/turntable_ext/ext_04.jpg", "assets/turntable_ext/ext_05.jpg", "assets/turntable_ext/ext_06.jpg", "assets/turntable_ext/ext_07.jpg", "assets/turntable_ext/ext_08.jpg", "assets/turntable_ext/ext_09.jpg", "assets/turntable_ext/ext_10.jpg", "assets/turntable_ext/ext_11.jpg", "assets/turntable_ext/ext_12.jpg", "assets/turntable_ext/ext_13.jpg", "assets/turntable_ext/ext_14.jpg", "assets/turntable_ext/ext_15.jpg", "assets/turntable_ext/ext_16.jpg", "assets/turntable_ext/ext_17.jpg", "assets/turntable_ext/ext_18.jpg", "assets/turntable_ext/ext_19.jpg", "assets/turntable_ext/ext_20.jpg", "assets/turntable_ext/ext_21.jpg", "assets/turntable_ext/ext_22.jpg", "assets/turntable_ext/ext_23.jpg"];
+const TT_CUT_URLS = ["assets/turntable_cut/cut_00.jpg", "assets/turntable_cut/cut_01.jpg", "assets/turntable_cut/cut_02.jpg", "assets/turntable_cut/cut_03.jpg", "assets/turntable_cut/cut_04.jpg", "assets/turntable_cut/cut_05.jpg", "assets/turntable_cut/cut_06.jpg", "assets/turntable_cut/cut_07.jpg", "assets/turntable_cut/cut_08.jpg", "assets/turntable_cut/cut_09.jpg", "assets/turntable_cut/cut_10.jpg", "assets/turntable_cut/cut_11.jpg", "assets/turntable_cut/cut_12.jpg", "assets/turntable_cut/cut_13.jpg", "assets/turntable_cut/cut_14.jpg", "assets/turntable_cut/cut_15.jpg", "assets/turntable_cut/cut_16.jpg", "assets/turntable_cut/cut_17.jpg", "assets/turntable_cut/cut_18.jpg", "assets/turntable_cut/cut_19.jpg", "assets/turntable_cut/cut_20.jpg", "assets/turntable_cut/cut_21.jpg", "assets/turntable_cut/cut_22.jpg", "assets/turntable_cut/cut_23.jpg"];
+const PROD_IMG = {"ai_hub": "assets/products/ai_hub.png", "nvr": "assets/products/nvr.png", "motor_dea": "assets/products/motor_dea.png", "basip": "assets/products/basip.png", "wallpad": "assets/products/wallpad.png", "smart_lock": "assets/products/smart_lock.png", "switch_4": "assets/products/switch_4.png", "radar": "assets/products/radar.png", "sos_dsb": "assets/products/sos_dsb.png", "cam_h8c": "assets/products/cam_h8c.png", "cam_dome": "assets/products/cam_dome.png", "wifi_ap": "assets/products/wifi_ap.png", "ir_hub": "assets/products/ir_hub.png", "cable_loa": "assets/products/cable_loa.png"};
+
+const DEV_ALIAS = {
+  switch_ongba: "switch_luto",
+  switch_master: "switch_luto",
+  switch_stairs: "switch_luto",
+  ir_hub_living: "ir_hub",
+  ir_hub_ongba: "ir_hub",
+  cam_dome_living: "cam_dome",
+  cam_dome_stairs: "cam_dome",
+  wifi_ap1: "wifi_ap",
+  wifi_ap2: "wifi_ap",
+  radar_living: "radar",
+  radar_stairs: "radar",
+  radar_kitchen: "radar",
+  nvr: "ai_hub"
+};
+const INSTANCE_LABELS = {
+  nvr: "Đầu ghi NVR 16K",
+  wifi_ap1: "WiFi Ruijie AP #1",
+  wifi_ap2: "WiFi Ruijie AP #2",
+  switch_ongba: "Công tắc Luto Đầu giường",
+  switch_master: "Công tắc Luto Master",
+  switch_stairs: "Công tắc Luto Lầu 1",
+  ir_hub_living: "IR Điều hòa / TV",
+  ir_hub_ongba: "IR Phòng Ông Bà",
+  cam_dome_living: "Cam Dome Khách",
+  cam_dome_stairs: "Cam Dome Lầu 1",
+  radar_living: "Radar Âm trần Khách",
+  radar_stairs: "Radar Cầu thang L1",
+  radar_kitchen: "Radar Khu Bếp"
+};
+function canonDev(rawKey) { return DEV_ALIAS[rawKey] || rawKey; }
+
+const DEVICES = {
+  wallpad: {
+    name: "Màn Hình Trung Tâm Wallpad 10.1\"",
+    short: "Wallpad 10.1\"",
+    model: "LUMI LM-WP/2.0 · 241 × 173 × 11 mm",
+    price: "13,50 tr", qty: "1 cái", proto: "PoE / WiFi",
+    img: "wallpad",
+    where: "Gắn âm mặt ngoài Tủ Sách gỗ góc Phòng Khách – Phòng Thờ (cao 1,48m theo quyết định Bác Trị ngày 29/11 để né sofa & giấu kín dây vào tủ).",
+    how: "Như chiếc iPad gắn tường cỡ lớn cho ông bà: thấy hình khách bấm chuông ngoài cổng, chạm 1 nút trượt mở cổng, tắt đèn cả nhà hoặc nhận báo động SOS.",
+    warn: "Chốt PHC giao đúng phiên bản mới 2026 (LM-WP/2.0), cùng giá niêm yết.",
+    links: ["basip", "motor_dea", "ai_hub", "sos_bed", "switch_luto"],
+    film: "visitor", homeView: "pano_living"
+  },
+  sos_bed: {
+    name: "Nút Khẩn Cấp SOS #1 · Phòng Ông Bà",
+    short: "SOS #1 Đầu giường",
+    model: "LM-DSB + Hộp 86 × 86 mm · Cao 1,02m",
+    price: "2,25 tr", qty: "1/2 bộ", proto: "BLE Mesh (Pin)",
+    img: "sos_dsb",
+    where: "Tường gỗ nan đầu giường Phòng Ngủ Ông Bà (trục 4 tầng Trệt), ngay tầm với tay khi nằm nghỉ.",
+    how: "Ông bà nhấn 1 nút đỏ → báo tức thì về Bộ não AI Hub (kể cả mất WiFi) → Wallpad hú báo động, bật sáng toàn bộ đèn và gọi ngay điện thoại con cháu qua SIM 4G.",
+    warn: "QUAN TRỌNG: PHC dùng cảm biến cửa pin 1 năm chế vào hộp SOS → bắt buộc test thực tế khi nghiệm thu & đặt lịch thay pin định kỳ.",
+    links: ["sos_wc", "ai_hub", "wallpad", "switch_luto"],
+    film: "sos", homeView: "pano_ongba"
+  },
+  sos_wc: {
+    name: "Nút Khẩn Cấp SOS #2 · Trong WC 02",
+    short: "SOS #2 WC 02",
+    model: "LM-DSB + Hộp chống ẩm 86 × 86 mm",
+    price: "2,25 tr", qty: "1/2 bộ", proto: "BLE Mesh (Pin)",
+    img: "sos_dsb",
+    where: "Gắn tầm tay cao 1,08m bên trong nhà vệ sinh kính riêng WC 02 của Ông Bà (giữa Phòng Khách & Phòng Ông Bà).",
+    how: "Phòng trường hợp ông bà chóng mặt hay trượt ngã khi đi vệ sinh: bấm 1 chạm báo động ngay ra Wallpad phòng khách & điện thoại con cháu.",
+    warn: "Khu vực ẩm ướt: yêu cầu PHC lắp hộp kín nước chuẩn IP & nghiệm thu bấm thử có chuông + thông báo app.",
+    links: ["sos_bed", "ai_hub", "wallpad"],
+    film: "sos", homeView: "pano_ongba"
+  },
+  ai_hub: {
+    name: "Bộ Não AI Camera Hub 3.1 + Đầu Ghi NVR",
+    short: "AI Hub + NVR (Kho)",
+    model: "LM-AI/3.1 (206×125×48mm) + NVR 16K + HDD 2TB + SIM 4G",
+    price: "21,44 tr", qty: "1 cụm", proto: "LAN + SIM 4G + BLE",
+    img: "ai_hub",
+    where: "Đặt gọn trên kệ tủ kỹ thuật trong phòng Kho cạnh Bếp & Cầu thang (trục A, tầng Trệt).",
+    how: "Bộ não điều phối toàn bộ công tắc, cảm biến, nút SOS & phân tích AI cho 8 camera (phân biệt người thật vs chó mèo). Có SIM 4G dự phòng nên mất mạng vẫn báo động.",
+    warn: "Yêu cầu giao đúng đời 2026 LM-AI/3.1 (cùng giá) và xác minh rõ mã hậu tố đầu ghi Hikvision NVR (báo giá 2,9tr thấp bất thường so với 4,99tr thị trường).",
+    links: ["wallpad", "sos_bed", "cam_dome", "cam_h8c", "switch_luto"],
+    film: "intruder", homeView: "pano_kitchen"
+  },
+  motor_dea: {
+    name: "Motor Cổng Trượt DEA Italia",
+    short: "Motor Cổng DEA",
+    model: "DEA LIVI6/24 · 310×220×360 mm · 5m ray thép",
+    price: "23,44 tr", qty: "1 bộ", proto: "BLE + Remote",
+    img: "motor_dea",
+    where: "Gắn chân trụ trái phía trong cánh cổng trượt sắt-gỗ 5m mặt tiền xéo theo đường nhựa.",
+    how: "Đóng/mở cổng êm ái qua Wallpad, điện thoại, quẹt thẻ từ trên chuông BasIP hoặc remote; tự dừng khi gặp người/xe và có chìa cơ mở tay khi cúp điện.",
+    warn: "CẦN CÂN CỔNG THẬT: Bản LIVI6 chỉ chịu tối đa 600kg (báo giá PHC ghi nhầm 900kg; muốn 900kg phải lên LIVI9).",
+    links: ["basip", "wallpad", "ai_hub"],
+    film: "visitor", homeView: "pano_gate"
+  },
+  basip: {
+    name: "Chuông Cửa Camera BasIP",
+    short: "Chuông BasIP",
+    model: "BasIP AV-06M · 99 × 190 × 22 mm · 2MP · IP65",
+    price: "8,50 tr", qty: "1 bộ", proto: "Cáp PoE / SIP",
+    img: "basip",
+    where: "Gắn âm mặt ngoài trụ cổng bên phải ở độ cao 1,40m vừa tầm đứng.",
+    how: "Khách nhấn chuông gọi video trực tiếp vào màn hình Wallpad phòng khách & điện thoại; gia chủ về chỉ cần quẹt thẻ từ lên chuông là cổng tự trượt mở.",
+    links: ["wallpad", "motor_dea", "ai_hub"],
+    film: "visitor", homeView: "pano_gate"
+  },
+  smart_lock: {
+    name: "Khóa Vân Tay Cửa Chính Lumi",
+    short: "Khóa Vân Tay D1",
+    model: "LM-W1/B · 75 × 380 mm · 6 cách mở · 100 vân tay",
+    price: "8,36 tr", qty: "1 bộ", proto: "BLE Mesh",
+    img: "smart_lock",
+    where: "Gắn trên cánh cửa gỗ-kính chính D1 lối từ Hiên Trước bước vào Phòng Khách (trục C, cao 1,06m).",
+    how: "Mở bằng vân tay, thẻ từ, mã PIN, App hoặc chìa cơ. Mở cửa vào nhà buổi tối là hệ thống tự chạy kịch bản 'Về nhà' bật đèn ấm phòng khách.",
+    links: ["ai_hub", "switch_luto", "wallpad"],
+    film: "tour", homeView: "pano_living"
+  },
+  switch_luto: {
+    name: "15 Công Tắc Cảm Ứng Kính Phẳng Luto",
+    short: "Công tắc Luto",
+    model: "123 × 78 × 32,5 mm · 9×4 nút · 4×3 nút · Cổng · Còi",
+    price: "29,89 tr", qty: "15 cái", proto: "BLE Mesh",
+    img: "switch_4",
+    where: "Đồng bộ Phòng Khách, Ăn, Bếp, Thờ, Phòng Ông Bà & 4 Phòng Ngủ Lầu 1.",
+    how: "Mặt kính cường lực viền champagne/vàng có vòng đèn LED xanh dịu dễ thấy ban đêm. Chạm 1 nút tắt đèn cả nhà, tự bật đèn mái 18h00 hàng ngày. Mất WiFi vẫn bấm tay bình thường.",
+    warn: "Sửa 2 lỗi báo giá BG02: mục II.4 dòng 3 (ghi 3 nút nhưng tính giá 2 nút 1,998tr) và II.1 dòng 2 (1 nút ghi nhầm mã LM-S2N/S).",
+    links: ["ai_hub", "wallpad", "radar", "sos_bed"],
+    film: "nightwc", homeView: "pano_living"
+  },
+  radar: {
+    name: "5 Cảm Biến Hiện Diện Radar + PIR",
+    short: "Cảm biến Radar",
+    model: "LUMI LM-PCB · Ø70 × 27 mm · Nguồn 220V",
+    price: "7,97 tr", qty: "5 bộ", proto: "BLE / 220V",
+    img: "radar",
+    where: "Ốp sát trần tại Phòng Khách/Cầu thang, Sảnh WC Ông Bà, Bếp & Hành lang Lầu 1.",
+    how: "Tự động bật đèn dẫn lối êm dịu khi ông bà thức dậy đi vệ sinh hoặc đi cầu thang ban đêm, chống trượt ngã. Dùng nguồn 220V âm trần nên không bao giờ hết pin.",
+    links: ["switch_luto", "ai_hub"],
+    film: "nightwc", homeView: "pano_stairs"
+  },
+  cam_dome: {
+    name: "4 Camera IP Dome Hikvision (PoE)",
+    short: "Cam Dome PoE",
+    model: "DS-2CD1123G2-LIU · Ø121 × 98 mm · 2MP · IP67",
+    price: "5,40 tr", qty: "4 cái", proto: "Cáp PoE",
+    img: "cam_dome",
+    where: "Ốp sát trần tại Hiên trước, Cửa chính, Giữa Khách–Ăn và Hành lang Lầu 1.",
+    how: "Đi dây mạng PoE trực tiếp cực kỳ ổn định, ghi hình liên tục 24/7 về Đầu ghi NVR và cấp luồng cho AI Hub phân tích an ninh.",
+    links: ["ai_hub", "cam_h8c", "wallpad"],
+    film: "intruder", homeView: "pano_living"
+  },
+  cam_h8c: {
+    name: "6 Camera Ngoài Trời Xoay 360°",
+    short: "6 Cam 360° H8c",
+    model: "EZVIZ H8c 4MP · Có màu ban đêm · Đèn chớp",
+    price: "8,10 tr", qty: "6 cái", proto: "WiFi / LAN",
+    img: "cam_h8c",
+    where: "Quanh chu vi ngoài trời: Cổng trước, Sân xe trái, Sân hông, Vườn sau Ông Bà & Ban công L1.",
+    how: "Xoay 360° bám theo chuyển động, ghi hình có màu ban đêm, đàm thoại 2 chiều và tự nháy đèn/còi răn đe người lạ xâm nhập.",
+    warn: "Nhà đã kéo 450m cáp Cat6 FTP — hỏi PHC xác nhận 6 cam WiFi này ghép NVR/AI Hub ổn định không, hoặc cân nhắc đổi Cam PoE có dây.",
+    links: ["ai_hub", "cam_dome", "wifi_ap"],
+    film: "intruder", homeView: "pano_gate"
+  },
+  wifi_ap: {
+    name: "2 Bộ Phát WiFi Ốp Trần Ruijie Mesh",
+    short: "WiFi Ruijie AP",
+    model: "RG-RAP2200(E) · 194 × 194 × 35 mm · AC1300",
+    price: "3,60 tr", qty: "2 bộ", proto: "PoE Gigabit",
+    img: "wifi_ap",
+    where: "Ốp sát trần: 1 bộ hành lang giữa Khách–Ông Bà (Trệt) · 1 bộ trần dốc sảnh Lầu 1.",
+    how: "Phủ sóng WiFi mượt khắp 2 tầng, tự chuyển vùng (Roaming) không rớt Zalo video khi đi lên cầu thang; cấp sóng khỏe cho IR Hub & Camera.",
+    warn: "Xác nhận giao đúng bản (E) 2 cổng Gigabit (báo giá đang ghi nhầm 10/100M và đơn giá 1,8tr cao hơn thị trường ~1,5tr).",
+    links: ["ai_hub", "ir_hub", "cam_h8c"],
+    film: "tour", homeView: "pano_stairs"
+  },
+  ir_hub: {
+    name: "2 Bộ Điều Khiển Hồng Ngoại 360° (IR)",
+    short: "IR Điều hòa/TV",
+    model: "LUMI LM-IRB/IRW · Ø70 × 21 mm · 400 mã remote",
+    price: "3,56 tr", qty: "2 cái", proto: "WiFi → IR 360°",
+    img: "ir_hub",
+    where: "1 bộ đặt trên kệ TV Phòng Khách · 1 bộ đặt trên tab đầu giường Phòng Ông Bà.",
+    how: "Thay sạch remote Điều hòa, Tivi, Quạt trần. Con cháu ở TP.HCM có thể mở điện thoại chỉnh sẵn điều hòa 27°C cho ông bà trước giờ đi ngủ.",
+    links: ["wifi_ap", "ai_hub", "switch_luto"],
+    film: "nightwc", homeView: "pano_ongba"
+  },
+  garden_auto: {
+    name: "Hệ Thống Tưới Sân Vườn Tự Động",
+    short: "Tưới tự động 24V",
+    model: "2 Van điện từ đồng 24V + Hẹn giờ Luto",
+    price: "4,04 tr", qty: "2 nhánh", proto: "BLE / 24V an toàn",
+    img: "switch_4",
+    where: "Nhánh 1: Hàng rào xanh & hồ cá Koi sân trước · Nhánh 2: Sân vườn sau phòng Ông Bà.",
+    how: "Tự động mở nước tưới cây đúng giờ sáng/chiều mỗi ngày bằng điện áp 24V an toàn tuyệt đối chống giật ngoài trời — ông bà không cần kéo vòi tưới.",
+    links: ["ai_hub", "switch_luto"],
+    film: "tour", homeView: "pano_gate"
+  },
+  cable_loa: {
+    name: "Hạ Tầng Chờ Loa Âm Trần & Motor Rèm",
+    short: "Chờ Loa & Rèm",
+    model: "180m Cáp loa Alantek Mỹ + Nguồn chờ hộp rèm",
+    price: "3,24 tr", qty: "Đi chờ sẵn", proto: "Âm trần / 220V",
+    img: "cable_loa",
+    where: "Cáp loa đi âm trần Khách–Ăn–Hiên; nguồn chờ rèm đặt sẵn ngay hộp rèm cửa kính lớn Phòng Khách.",
+    how: "Đi dây âm tường từ giai đoạn thô để khi dọn vào ở muốn gắn loa nghe nhạc đa vùng hay motor rèm tự động chỉ việc lắp, không đục phá trần tường.",
+    warn: "Gói 180,7 triệu mới đi dây chờ — chưa bao gồm Loa, Ampli và Motor rèm.",
+    links: ["ai_hub", "wallpad"],
+    film: "tour", homeView: "pano_living"
+  }
+};
+
+const VIEW_META = {
+  cutaway_360: {
+    type: "turntable", tt: "cut",
+    title: "3D Bóc Mái Tầng Trệt · Chuẩn CAD 1:1",
+    eyebrow: "Hệ trục 1–4 (13,5m) × A–D (12m) · Full HD",
+    summary: "Dựng đúng milimet theo bản vẽ 6717 Studio: Phòng Ăn kính cong bên trái, Phòng Khách thông tầng giữa, Phòng Ông Bà + WC 02 & Sân Sau bên phải, Phòng Thờ phía trước. Kéo ngang xoay 360° hoặc nhấp nhãn phòng để bước vào trong."
+  },
+  exterior_360: {
+    type: "turntable", tt: "ext",
+    title: "Toàn Cảnh Nhà Tư Nghĩa · Xoay 360°",
+    eyebrow: "Mái ngói cong 2 lớp · Đỉnh mái +10,1m",
+    summary: "Đúng tỷ lệ mặt cắt KT-133A (Lầu 1 +4,20m, Gác lửng +6,60m, Đỉnh mái +10,10m, Mái xiên dưới 25° ôm ban công cong Lầu 1). Xoay 360° xem vòng bảo vệ cổng trượt DEA, Chuông BasIP & 6 Camera H8c."
+  },
+  pano_gate: {
+    type: "pano",
+    title: "Cổng Trượt & Sân Trước · 5K 360°",
+    eyebrow: "Không gian 5K · Tỷ lệ thực 1:1",
+    summary: "Đứng ngay trước cổng trượt sắt-gỗ xéo theo đường nhựa đang hé mở: phóng to siêu nét thấy rõ Chuông Camera BasIP (trụ phải), Motor DEA LIVI6 nắp vàng (trụ trái), Camera EZVIZ H8c và hồ cá Koi."
+  },
+  pano_living: {
+    type: "pano",
+    title: "Phòng Khách Thông Tầng & Bàn Ăn · 5K 360°",
+    eyebrow: "Không gian 5K · Tỷ lệ thực 1:1",
+    summary: "Quay 360°×180° quanh không gian thông tầng cao 10m: Tủ sách góc Phòng Thờ gắn Màn hình Wallpad 10.1\", Khóa vân tay cửa chính D1, Kệ TV + Bộ IR, Công tắc Luto 4 nút trên cột trục 2–B, Cam Dome & Radar trần."
+  },
+  pano_ongba: {
+    type: "pano",
+    title: "★ Phòng Ngủ Ông Bà & WC 02 · 5K 360°",
+    eyebrow: "Ưu tiên an toàn số 1 · 5K 360°",
+    summary: "Đúng thiết kế concept 6717 Studio: vách gỗ nan óc chó đầu giường trục 4, bục cửa sổ gỗ sồi nhìn ra Sân Sau bên trái, ghế massage bên phải, WC 02 kính phía sau. Zoom sát thấy rõ từng chữ SOS đỏ, Công tắc Luto & Bộ IR."
+  },
+  pano_kitchen: {
+    type: "pano",
+    title: "Khu Bếp, Kho AI Hub & Cầu Thang · 5K 360°",
+    eyebrow: "Tủ não trung tâm · 5K 360°",
+    summary: "Đứng giữa hành lang Bếp – Kho trục A nhìn thẳng vào kệ tủ kỹ thuật mở chứa AI Camera Hub 3.1 (3 anten) & Đầu ghi Hikvision NVR 16K, quay trái xem Đảo bếp & Cảm biến Radar trần, quay phải thấy cầu thang chữ L."
+  },
+  pano_stairs: {
+    type: "pano",
+    title: "Cầu Thang Thông Tầng & Lầu 1 · 5K 360°",
+    eyebrow: "Cao độ +4,20m · Đèn đi đêm tự động",
+    summary: "Đứng bên lan can gỗ sồi uốn cong nhìn xuống thông tầng và đèn lồng giấy Nhật treo dưới trần mái dốc +10,1m: ngước lên xem WiFi ốp trần Ruijie AP #2 & Cam Dome PoE, quay sang tường xem Radar & Công tắc Luto."
+  },
+  pano_master: {
+    type: "pano",
+    title: "Phòng Master (PN 01) & Gác Xép · 5K 360°",
+    eyebrow: "Gác Xép cong +6,60m · 5K 360°",
+    summary: "Quay 360° quanh Phòng Master trục 3–4 với Gác Xép 01 gỗ óc chó uốn cong treo trên cao độ +6,60m, trần mái dốc ốp đèn hắt ấm và Công tắc kính Luto đầu giường tắt đèn cả phòng 1 chạm."
+  },
+  pano_night: {
+    type: "pano",
+    title: "🌙 Ngoại Thất Ban Đêm & AI · 5K 360°",
+    eyebrow: "Hoàng hôn 18h & An ninh AI 23h",
+    summary: "18:00 hàng ngày đèn mái ngói cong 2 lớp & trụ cổng tự bật sáng ấm áp. Sau 23:00 AI Camera Hub kích hoạt vùng canh trộm sân trước, phân biệt người thật vs chó mèo."
+  }
+};
+
+const PORTAL_TARGETS_TT = {
+  p_gate:    { label: "Ra Cổng & Sân 360° →", target: "pano_gate" },
+  p_living:  { label: "Vào Phòng Khách 360° →", target: "pano_living" },
+  p_ongba:   { label: "★ Vào Phòng Ông Bà 360° →", target: "pano_ongba", vip: true },
+  p_kitchen: { label: "Vào Bếp & Kho AI 360° →", target: "pano_kitchen" },
+  p_stairs:  { label: "Lên Cầu Thang L1 360° →", target: "pano_stairs" },
+  p_master:  { label: "Vào Master Gác Xép 360° →", target: "pano_master" }
+};
+
+const FILMS = {
+  tour: {
+    title: "Tour Toàn Nhà 360° (Tự động)",
+    sub: "Xoay toàn nhà chuẩn CAD rồi bước vào từng phòng",
+    steps: [
+      { view: "cutaway_360", spinTo: 3, focus: null, dur: 5200, text: "Chào mừng đến Nhà Ông Bà Nội (Tư Nghĩa). Mô hình dựng đúng từng milimet theo bản vẽ 6717 Studio (13,5m × 12m, đỉnh mái 10,1m) tích hợp thiết bị Smarthome LUMI 2026 tỷ lệ 1:1." },
+      { view: "pano_gate", focus: "basip", dur: 5500, text: "Chặng 1 · Cổng mặt tiền 360°: Khách nhấn Chuông Camera BasIP trên trụ cổng phải (hoặc ông bà quẹt thẻ từ) → gọi video vào nhà & trượt mở cổng DEA LIVI6." },
+      { view: "pano_living", focus: "wallpad", dur: 5600, text: "Chặng 2 · Phòng Khách thông tầng 360°: Màn hình Wallpad 10.1\" gắn mặt ngoài Tủ Sách góc Phòng Thờ (đã chốt ngày 29/11) giúp ông bà thấy mặt khách, mở cổng & tắt đèn 1 chạm." },
+      { view: "pano_ongba", focus: "sos_bed", dur: 6200, text: "Chặng 3 · ★ Phòng Ngủ Ông Bà 360°: Gắn 2 Nút SOS khẩn cấp ngay đầu giường gỗ óc chó & trong WC 02 kính. Nhấn 1 chạm là hú Wallpad, bật hết đèn & gọi con cháu qua SIM 4G!", toast: ["🚨", "LUMI LIFE+ · KHẨN CẤP", "Ông Bà vừa nhấn Nút SOS tại Phòng Ngủ! Đã bật sáng toàn nhà."] },
+      { view: "pano_kitchen", focus: "ai_hub", dur: 5400, text: "Chặng 4 · Kho Kỹ Thuật & Bếp 360°: Bộ não AI Camera Hub 3.1 (3 anten) + Đầu ghi NVR 16K giấu gọn trong Kho trục A, xử lý 10 camera & toàn bộ thiết bị không lệ thuộc WiFi." },
+      { view: "pano_stairs", focus: "radar_stairs", dur: 5200, text: "Chặng 5 · Cầu Thang Thông Tầng & Lầu 1 360°: Cảm biến Radar 220V tự sáng đèn ban đêm chống trượt ngã; WiFi ốp trần Ruijie AP #2 phủ đều 4 phòng ngủ Lầu 1." },
+      { view: "pano_night", focus: "cam_h8c", dur: 5400, text: "Chặng 6 · Ban Đêm AI 360°: 18:00 đèn mái ngói cong tự bật ấm áp; sau 23:00 AI Camera canh trộm chu vi. Anh có thể tự xoay 360° & phóng to 5K bất kỳ thiết bị nào!" }
+    ]
+  },
+  sos: {
+    title: "🚨 Cơ chế Nút SOS Ông Bà",
+    sub: "3 bước bảo vệ ông bà 24/7 (kể cả mất WiFi)",
+    steps: [
+      { view: "pano_ongba", focus: "sos_bed", dur: 5400, text: "Bước 1: Khi ông bà cần hỗ trợ lúc đang nghỉ (hoặc trong WC 02), chỉ cần nhấn 1 chạm vào Nút Đỏ SOS gắn ngay trên vách gỗ đầu giường." },
+      { view: "pano_kitchen", focus: "ai_hub", dur: 5400, text: "Bước 2: Tín hiệu sóng BLE Mesh bay thẳng về Bộ não AI Hub 3.1 trong Kho trục A — xử lý nội bộ trong 0,2 giây, không phụ thuộc mạng WiFi." },
+      { view: "pano_living", focus: "wallpad", dur: 5800, text: "Bước 3: Wallpad phòng khách hú còi báo động, toàn bộ đèn Luto bật sáng rực & AI Hub dùng SIM 4G nhắn khẩn về điện thoại anh San và Ba!", toast: ["🚨", "CẢNH BÁO SOS · NHÀ TƯ NGHĨA", "Nút khẩn cấp Phòng Ông Bà vừa được kích hoạt lúc 22:15!"] }
+    ]
+  },
+  visitor: {
+    title: "🔔 Khách Bấm Chuông & Mở Cổng",
+    sub: "Không cần đi ra nắng mưa mở cửa",
+    steps: [
+      { view: "pano_gate", focus: "basip", dur: 5200, text: "Bước 1: Khách bấm nút trên Chuông Camera BasIP AV-06M gắn tại trụ cổng phải. Camera 2MP lập tức truyền hình ảnh & giọng nói vào nhà." },
+      { view: "pano_living", focus: "wallpad", dur: 5600, text: "Bước 2: Màn hình Wallpad 10.1\" trong Phòng Khách đổ chuông, hiện rõ mặt khách (và báo đồng thời về điện thoại nếu cả nhà đi vắng).", toast: ["🔔", "CHUÔNG CỬA BASIP · CỔNG CHÍNH", "Có khách đang bấm chuông ngoài cổng — Chạm để nói chuyện & mở cổng"] },
+      { view: "pano_gate", focus: "motor_dea", dur: 5200, text: "Bước 3: Ông bà chạm 1 nút trên Wallpad → Motor DEA LIVI6 kéo cánh cổng trượt mở êm ái, tự dừng an toàn khi có người hoặc xe đi qua." }
+    ]
+  },
+  nightwc: {
+    title: "🌙 Tự Động Chiếu Sáng Ban Đêm",
+    sub: "Chống trượt ngã cho người lớn tuổi",
+    steps: [
+      { view: "pano_ongba", focus: "ir_hub_ongba", dur: 5200, text: "Bước 1: Trước giờ ngủ, con cháu mở app chỉnh sẵn Điều hòa 27°C qua Bộ IR đặt trên tab giường, bấm 1 chạm tắt đèn chính & giữ ánh sáng ngủ dịu." },
+      { view: "pano_stairs", focus: "radar_stairs", dur: 5400, text: "Bước 2: Nửa đêm có người bước ra hành lang hoặc cầu thang, Cảm biến Radar 220V phát hiện ngay mà không cần mò công tắc trong bóng tối." },
+      { view: "pano_living", focus: "switch_luto", dur: 5000, text: "Bước 3: Cụm công tắc cảm ứng kính Luto tự bật đèn dẫn lối êm dịu và tự động tắt tiết kiệm điện khi mọi người quay về phòng." }
+    ]
+  },
+  intruder: {
+    title: "🛡️ AI Chống Trộm Ban Đêm",
+    sub: "Phân biệt người thật vs chó mèo",
+    steps: [
+      { view: "pano_night", focus: "cam_h8c", dur: 5400, text: "Bước 1: 18:00 đèn mái ngói & trụ rào tự bật. Sau 23:00 hệ thống kích hoạt An ninh AI quét toàn bộ sân trước & hàng rào (bỏ qua chó mèo không báo giả)." },
+      { view: "pano_living", focus: "cam_dome_living", dur: 5200, text: "Bước 2: 4 Camera Dome PoE + 6 Camera 360° truyền hình sắc nét 24/7 về Đầu ghi NVR và Bộ não AI Hub phân tích trong chưa tới 1 giây." },
+      { view: "pano_kitchen", focus: "ai_hub", dur: 5600, text: "Bước 3: Nếu phát hiện người leo rào trái phép → Còi 100dB hú vang, đèn sân bật rực sáng & AI Hub gửi ngay video cảnh báo về điện thoại qua SIM 4G!", toast: ["🛡️", "AI CAMERA HUB 3.1 · CẢNH BÁO", "Phát hiện người tại Sân Trước! Đã kích hoạt đèn sân & còi 100dB."] }
+    ]
+  }
+};
+
+/* =========================================================
+   CHILL AMBIENT LO-FI RHODES SYNTH (OFFLINE WEB AUDIO)
+   ========================================================= */
+const chillAudio = {
+  ctx: null, master: null, filter: null, playing: false, timer: null, step: 0,
+  chords: [
+    [261.63, 329.63, 392.00, 493.88, 587.33],
+    [220.00, 261.63, 329.63, 392.00, 493.88],
+    [174.61, 220.00, 261.63, 329.63, 392.00],
+    [196.00, 246.94, 293.66, 329.63, 440.00]
+  ],
+  toggle(forceState) {
+    const next = typeof forceState === "boolean" ? forceState : !this.playing;
+    if (next === this.playing) return;
+    if (next) this.start(); else this.stop();
+  },
+  start() {
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = 0.0001;
+        this.filter = this.ctx.createBiquadFilter();
+        this.filter.type = "lowpass";
+        this.filter.frequency.value = 1120;
+        this.filter.connect(this.master);
+        this.master.connect(this.ctx.destination);
+      }
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      this.master.gain.cancelScheduledValues(this.ctx.currentTime);
+      this.master.gain.linearRampToValueAtTime(0.14, this.ctx.currentTime + 1.2);
+      this.playing = true;
+      this.playChord();
+      this.timer = setInterval(() => this.playChord(), 3800);
+      this.updateBtn();
+    } catch (e) {}
+  },
+  playChord() {
+    if (!this.playing || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const notes = this.chords[this.step % this.chords.length];
+    this.step++;
+    notes.forEach((freq, idx) => {
+      const t0 = now + idx * 0.14;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = idx === 0 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(idx === 0 ? 0.24 : 0.12, t0 + 0.18);
+      g.gain.exponentialRampToValueAtTime(0.0008, t0 + 3.6);
+      osc.connect(g); g.connect(this.filter);
+      osc.start(t0); osc.stop(t0 + 3.7);
+    });
+  },
+  stop() {
+    this.playing = false;
+    clearInterval(this.timer);
+    if (this.ctx && this.master) {
+      this.master.gain.cancelScheduledValues(this.ctx.currentTime);
+      this.master.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 0.5);
+    }
+    this.updateBtn();
+  },
+  updateBtn() {
+    const b = document.getElementById("btnMusic");
+    b.classList.toggle("active-music", this.playing);
+    b.innerHTML = this.playing ? '🔊<span class="hide-sm hide-md"> Đang phát</span>' : '🎵<span class="hide-sm hide-md"> Nhạc chill</span>';
+  }
+};
+
+/* =========================================================
+   GLOBAL STATE
+   ========================================================= */
+const state = {
+  view: "cutaway_360",
+  focusedRaw: null,
+  showFrames: true,
+  autoSpin: false,
+  lon: 32, lat: -4, fov: 70,
+  targetLon: 32, targetLat: -4, targetFov: 70,
+  ttFrame: 0, ttZoom: 1.0, ttTargetFrame: 0,
+  filmId: null, filmStep: 0, filmPaused: false, filmTimer: null,
+  interacted: false
+};
+
+function markInteracted() {
+  if (!state.interacted) {
+    state.interacted = true;
+    document.getElementById("dragHint").classList.add("fade");
+  }
+}
+
+/* =========================================================
+   1. THREE.JS 5K ULTRA-SHARP 360°×180° SPHERICAL ENGINE
+      + WEBGL2 MIPMAPS + MAX ANISOTROPY + SMART GPU MEMORY CAP (iOS SAFE!)
+   ========================================================= */
+const panoWrap = document.getElementById("panoCanvasWrap");
+const panoSvg  = document.getElementById("panoSvg");
+const panoMarkersEl = document.getElementById("panoMarkers");
+const panoLoaderEl  = document.getElementById("panoLoader");
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+renderer.outputEncoding = THREE.sRGBEncoding;
+panoWrap.insertBefore(renderer.domElement, panoSvg);
+
+const maxAniso = renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4;
+const isWebGL2 = !!(renderer.capabilities && renderer.capabilities.isWebGL2);
+
+const threeScene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(70, 16 / 9, 1, 1200);
+const sphereGeo = new THREE.SphereGeometry(500, 96, 48);
+sphereGeo.scale(-1, 1, 1);
+const sphereMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
+threeScene.add(sphereMesh);
+
+const texLoader = new THREE.TextureLoader();
+const texCache = new Map(); // LRU cache max 2 heavy 5K textures in VRAM so iPhones & iPads never crash!
+
+function loadPanoTexture(panoId) {
+  if (texCache.has(panoId)) {
+    const tex = texCache.get(panoId);
+    texCache.delete(panoId);
+    texCache.set(panoId, tex);
+    sphereMat.map = tex;
+    sphereMat.needsUpdate = true;
+    panoLoaderEl.classList.remove("show");
+    return;
+  }
+  panoLoaderEl.classList.add("show");
+  texLoader.load(PANO_URLS[panoId], tex => {
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = Math.min(16, maxAniso);
+    if (isWebGL2) {
+      tex.generateMipmaps = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+    } else {
+      tex.generateMipmaps = false;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+    }
+    tex.needsUpdate = true;
+    // Evict oldest if > 2 textures in VRAM (safe on iPhone/iPad!)
+    while (texCache.size >= 2) {
+      const oldestKey = texCache.keys().next().value;
+      if (oldestKey !== panoId) {
+        const oldTex = texCache.get(oldestKey);
+        texCache.delete(oldestKey);
+        if (oldTex && oldTex !== sphereMat.map) oldTex.dispose();
+      } else break;
+    }
+    texCache.set(panoId, tex);
+    if (state.view === panoId) {
+      sphereMat.map = tex;
+      sphereMat.needsUpdate = true;
+      panoLoaderEl.classList.remove("show");
+    }
+  });
+}
+
+function lonLatToVec3(lonDeg, latDeg, R = 480) {
+  const phi = Math.PI + THREE.MathUtils.degToRad(lonDeg);
+  const theta = THREE.MathUtils.degToRad(90 - latDeg);
+  return new THREE.Vector3(
+    R * Math.cos(phi) * Math.sin(theta),
+    R * Math.cos(theta),
+    R * Math.sin(phi) * Math.sin(theta)
+  );
+}
+
+function shortestLonTarget(cur, dest) {
+  let diff = ((dest - cur + 540) % 360) - 180;
+  return cur + diff;
+}
+
+function resizeThree() {
+  const w = panoWrap.clientWidth || 800;
+  const h = panoWrap.clientHeight || 500;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  panoSvg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+}
+window.addEventListener("resize", resizeThree);
+if (window.ResizeObserver) new ResizeObserver(resizeThree).observe(panoWrap);
+resizeThree();
+
+let activePanoDevNodes = [];
+let activePanoPortalNodes = [];
+
+function rebuildPanoDOM(panoId) {
+  panoMarkersEl.innerHTML = "";
+  activePanoDevNodes = [];
+  activePanoPortalNodes = [];
+  const pData = MANIFEST.panos[panoId];
+  if (!pData) return;
+
+  pData.devices.forEach(d => {
+    const cid = canonDev(d.key);
+    const info = DEVICES[cid];
+    if (!info) return;
+    const el = document.createElement("div");
+    el.className = "dev-reticle";
+    const label = INSTANCE_LABELS[d.key] || info.short;
+    const tagTop = d.lat < -10 ? "top" : "";
+    el.innerHTML = `<span class="ret-tag ${tagTop}">${label}</span>`;
+    el.addEventListener("click", ev => {
+      ev.stopPropagation();
+      markInteracted();
+      focusDevice(d.key);
+    });
+    panoMarkersEl.appendChild(el);
+    activePanoDevNodes.push({ el, raw: d.key, cid, lon: d.lon, lat: d.lat });
+  });
+
+  pData.portals.forEach(pt => {
+    const btn = document.createElement("button");
+    btn.className = "portal-pill" + (pt.vip ? " vip" : "");
+    btn.textContent = pt.label;
+    btn.addEventListener("click", ev => {
+      ev.stopPropagation();
+      markInteracted();
+      setView(pt.target);
+    });
+    panoMarkersEl.appendChild(btn);
+    activePanoPortalNodes.push({ el: btn, lon: pt.lon, lat: pt.lat });
+  });
+}
+
+// Multi-Touch (1-finger 360° orbit + 2-finger pinch-to-zoom!) + Mouse Drag on 360° Sphere
+const panoPointers = new Map();
+let panoDrag = null;
+let panoPinchStart = null;
+
+panoWrap.addEventListener("pointerdown", e => {
+  if (e.target.closest(".dev-reticle, .portal-pill")) return;
+  markInteracted();
+  state.autoSpin = false;
+  document.getElementById("btnAutoSpin").classList.remove("active");
+  panoWrap.setPointerCapture(e.pointerId);
+  panoPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (panoPointers.size === 1) {
+    panoDrag = { x: e.clientX, y: e.clientY, lon: state.targetLon, lat: state.targetLat };
+    panoPinchStart = null;
+  } else if (panoPointers.size === 2) {
+    const pts = Array.from(panoPointers.values());
+    panoPinchStart = { dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y), fov: state.targetFov };
+    panoDrag = null;
+  }
+});
+panoWrap.addEventListener("pointermove", e => {
+  if (!panoPointers.has(e.pointerId)) return;
+  panoPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+  if (panoPointers.size === 2 && panoPinchStart) {
+    const pts = Array.from(panoPointers.values());
+    const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    if (d > 10 && panoPinchStart.dist > 10) {
+      const ratio = panoPinchStart.dist / d;
+      state.targetFov = Math.max(26, Math.min(92, panoPinchStart.fov * ratio));
+    }
+    return;
+  }
+  if (panoDrag && panoPointers.size === 1) {
+    const sens = state.fov / 340;
+    state.targetLon = panoDrag.lon - (e.clientX - panoDrag.x) * sens;
+    state.targetLat = Math.max(-72, Math.min(72, panoDrag.lat + (e.clientY - panoDrag.y) * sens));
+  }
+});
+function endPanoPointer(e) {
+  panoPointers.delete(e.pointerId);
+  if (panoPointers.size < 2) panoPinchStart = null;
+  if (panoPointers.size === 0) panoDrag = null;
+}
+panoWrap.addEventListener("pointerup", endPanoPointer);
+panoWrap.addEventListener("pointercancel", endPanoPointer);
+panoWrap.addEventListener("wheel", e => {
+  e.preventDefault();
+  markInteracted();
+  state.targetFov = Math.max(26, Math.min(92, state.targetFov + e.deltaY * 0.042));
+}, { passive: false });
+
+/* =========================================================
+   2. FULL-HD 360° RAY-TRACED TURNTABLE ENGINE + PINCH ZOOM
+   ========================================================= */
+const ttWrap = document.getElementById("turntableWrap");
+const ttFrameEl = document.getElementById("ttFrame");
+const ttImgEl = document.getElementById("ttImg");
+const ttSvg = document.getElementById("ttSvg");
+const ttMarkersEl = document.getElementById("ttMarkers");
+
+const ttPreload = { ext: [], cut: [] };
+function preloadTurntables() {
+  TT_CUT_URLS.forEach((src, i) => { const im = new Image(); im.src = src; ttPreload.cut[i] = im; });
+  setTimeout(() => {
+    TT_EXT_URLS.forEach((src, i) => { const im = new Image(); im.src = src; ttPreload.ext[i] = im; });
+  }, 1200);
+}
+
+function renderTurntableFrame() {
+  const vm = VIEW_META[state.view];
+  if (!vm || vm.type !== "turntable") return;
+  const isCut = vm.tt === "cut";
+  const urls = isCut ? TT_CUT_URLS : TT_EXT_URLS;
+  const ptsArr = isCut ? MANIFEST.turntable_cut_pts : MANIFEST.turntable_ext_pts;
+  const idx = ((Math.round(state.ttFrame) % urls.length) + urls.length) % urls.length;
+  const src = urls[idx];
+  if (ttImgEl.dataset.cur !== src) {
+    ttImgEl.src = src;
+    ttImgEl.dataset.cur = src;
+  }
+  const deg = Math.round((idx / urls.length) * 360);
+  document.getElementById("compassBadge").textContent = `FHD 360° · ${deg}°`;
+  ttFrameEl.style.transform = `scale(${state.ttZoom.toFixed(3)})`;
+
+  const pts = ptsArr[idx] || {};
+  const focusCid = state.focusedRaw ? canonDev(state.focusedRaw) : null;
+  const focusLinks = focusCid && DEVICES[focusCid] ? DEVICES[focusCid].links : [];
+
+  ttMarkersEl.innerHTML = "";
+  const spotlightCenters = [];
+  let focusPt = null;
+  const linkedPts = [];
+
+  Object.entries(pts).forEach(([k, xy]) => {
+    const [xPct, yPct] = xy;
+    if (k.startsWith("p_")) {
+      if (focusCid) return;
+      const pMeta = PORTAL_TARGETS_TT[k];
+      if (!pMeta) return;
+      const b = document.createElement("button");
+      b.className = "portal-pill" + (pMeta.vip ? " vip" : "");
+      b.style.left = xPct + "%";
+      b.style.top  = yPct + "%";
+      b.textContent = pMeta.label;
+      b.addEventListener("click", ev => {
+        ev.stopPropagation();
+        markInteracted();
+        setView(pMeta.target);
+      });
+      ttMarkersEl.appendChild(b);
+      return;
+    }
+
+    if (!state.showFrames && !focusCid) return;
+    const cid = canonDev(k);
+    const info = DEVICES[cid];
+    if (!info) return;
+
+    const isFocused = focusCid && cid === focusCid;
+    const isLinked  = focusCid && !isFocused && focusLinks.includes(cid);
+    const isDimmed  = focusCid && !isFocused && !isLinked;
+
+    const el = document.createElement("div");
+    el.className = "dev-reticle" + (isFocused ? " focused" : isLinked ? " linked" : isDimmed ? " dimmed" : " tt-clean");
+    el.style.left = xPct + "%";
+    el.style.top  = yPct + "%";
+    el.style.width = isFocused ? "54px" : "30px";
+    el.style.height = isFocused ? "54px" : "30px";
+    el.innerHTML = `<span class="ret-tag ${yPct > 65 ? 'top' : ''}">${INSTANCE_LABELS[k] || info.short}</span>`;
+    el.addEventListener("click", ev => {
+      ev.stopPropagation();
+      markInteracted();
+      focusDevice(k);
+    });
+    ttMarkersEl.appendChild(el);
+
+    const sx = xPct * 10, sy = yPct * 10;
+    if (isFocused) { focusPt = { x: sx, y: sy }; spotlightCenters.push({ x: sx, y: sy, r: 62 }); }
+    else if (isLinked) { linkedPts.push({ x: sx, y: sy }); spotlightCenters.push({ x: sx, y: sy, r: 44 }); }
+  });
+
+  if (!focusCid || !spotlightCenters.length) {
+    ttSvg.innerHTML = "";
+  } else {
+    let holes = spotlightCenters.map(c => `<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="black" />`).join("");
+    let lines = "";
+    if (focusPt && linkedPts.length) {
+      linkedPts.forEach(lp => {
+        const mx = (focusPt.x + lp.x) / 2;
+        const my = (focusPt.y + lp.y) / 2 - 42;
+        const d = `M ${focusPt.x} ${focusPt.y} Q ${mx} ${my} ${lp.x} ${lp.y}`;
+        lines += `<path d="${d}" fill="none" stroke="rgba(253,230,138,0.88)" stroke-width="2.2" stroke-dasharray="6 6" stroke-linecap="round"/>`;
+        lines += `<circle r="4.5" fill="#FDE68A"><animateMotion dur="2.1s" repeatCount="indefinite" path="${d}"/></circle>`;
+      });
+    }
+    ttSvg.innerHTML = `
+      <defs><mask id="ttSpotMask"><rect width="1000" height="1000" fill="white" />${holes}</mask></defs>
+      <rect width="1000" height="1000" fill="rgba(16,14,12,0.58)" mask="url(#ttSpotMask)" />
+      ${lines}
+    `;
+  }
+}
+
+// Multi-touch (drag spin + 2-finger pinch zoom) on Turntable!
+const ttPointers = new Map();
+let ttDrag = null;
+let ttPinch = null;
+ttWrap.addEventListener("pointerdown", e => {
+  if (e.target.closest(".dev-reticle, .portal-pill")) return;
+  markInteracted();
+  state.autoSpin = false;
+  document.getElementById("btnAutoSpin").classList.remove("active");
+  ttWrap.setPointerCapture(e.pointerId);
+  ttPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ttPointers.size === 1) {
+    ttDrag = { x: e.clientX, startF: state.ttTargetFrame };
+    ttPinch = null;
+  } else if (ttPointers.size === 2) {
+    const pts = Array.from(ttPointers.values());
+    ttPinch = { dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y), zoom: state.ttZoom };
+    ttDrag = null;
+  }
+});
+ttWrap.addEventListener("pointermove", e => {
+  if (!ttPointers.has(e.pointerId)) return;
+  ttPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ttPointers.size === 2 && ttPinch) {
+    const pts = Array.from(ttPointers.values());
+    const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    if (d > 10 && ttPinch.dist > 10) {
+      state.ttZoom = Math.max(1.0, Math.min(2.1, ttPinch.zoom * (d / ttPinch.dist)));
+      renderTurntableFrame();
+    }
+    return;
+  }
+  if (ttDrag && ttPointers.size === 1) {
+    state.ttTargetFrame = ttDrag.startF + (e.clientX - ttDrag.x) / 22;
+  }
+});
+function endTtPointer(e) {
+  ttPointers.delete(e.pointerId);
+  if (ttPointers.size < 2) ttPinch = null;
+  if (ttPointers.size === 0) ttDrag = null;
+}
+ttWrap.addEventListener("pointerup", endTtPointer);
+ttWrap.addEventListener("pointercancel", endTtPointer);
+ttWrap.addEventListener("wheel", e => {
+  e.preventDefault();
+  markInteracted();
+  state.ttZoom = Math.max(1.0, Math.min(2.1, state.ttZoom - e.deltaY * 0.0014));
+  renderTurntableFrame();
+}, { passive: false });
+
+/* =========================================================
+   3. 60-FPS RENDER LOOP
+   ========================================================= */
+let lastSpinT = performance.now();
+function animateLoop(now) {
+  requestAnimationFrame(animateLoop);
+  const dt = Math.min(0.05, (now - lastSpinT) / 1000);
+  lastSpinT = now;
+
+  const vm = VIEW_META[state.view];
+  if (!vm) return;
+
+  if (vm.type === "turntable") {
+    if (state.autoSpin && !ttDrag) state.ttTargetFrame += dt * 2.4;
+    const prevR = Math.round(state.ttFrame);
+    state.ttFrame += (state.ttTargetFrame - state.ttFrame) * 0.22;
+    if (Math.round(state.ttFrame) !== prevR) renderTurntableFrame();
+    return;
+  }
+
+  if (state.autoSpin && !panoDrag) state.targetLon += dt * 9.5;
+  state.lon += (state.targetLon - state.lon) * 0.11;
+  state.lat += (state.targetLat - state.lat) * 0.11;
+  state.fov += (state.targetFov - state.fov) * 0.11;
+
+  if (Math.abs(camera.fov - state.fov) > 0.03) {
+    camera.fov = state.fov;
+    camera.updateProjectionMatrix();
+  }
+  camera.lookAt(lonLatToVec3(state.lon, state.lat, 500));
+  renderer.render(threeScene, camera);
+
+  const hdg = ((Math.round(state.lon) % 360) + 360) % 360;
+  document.getElementById("compassBadge").textContent = `5K 360° · ${hdg}°`;
+
+  const w = panoWrap.clientWidth || 800;
+  const h = panoWrap.clientHeight || 500;
+  const camDir = new THREE.Vector3();
+  camera.getWorldDirection(camDir);
+
+  const focusCid = state.focusedRaw ? canonDev(state.focusedRaw) : null;
+  const focusLinks = focusCid && DEVICES[focusCid] ? DEVICES[focusCid].links : [];
+
+  const spotHoles = [];
+  let focusScreen = null;
+  const linkedScreens = [];
+  const scaleFactor = 70 / Math.max(26, state.fov);
+
+  activePanoDevNodes.forEach(node => {
+    const v3 = lonLatToVec3(node.lon, node.lat, 480);
+    const dot = v3.clone().normalize().dot(camDir);
+    const visible = dot > 0.12 && (state.showFrames || !!focusCid);
+    if (!visible) { node.el.style.display = "none"; return; }
+    const ndc = v3.clone().project(camera);
+    const sx = (ndc.x * 0.5 + 0.5) * w;
+    const sy = (-ndc.y * 0.5 + 0.5) * h;
+    if (sx < -60 || sx > w + 60 || sy < -60 || sy > h + 60) { node.el.style.display = "none"; return; }
+
+    const isFocused = focusCid && (node.raw === state.focusedRaw || node.cid === focusCid);
+    const isLinked  = focusCid && !isFocused && focusLinks.includes(node.cid);
+    const isDimmed  = focusCid && !isFocused && !isLinked;
+
+    const baseSz = isFocused ? 60 : 42;
+    const sz = Math.round(Math.min(130, baseSz * scaleFactor));
+    node.el.style.display = "block";
+    node.el.style.left = sx.toFixed(1) + "px";
+    node.el.style.top  = sy.toFixed(1) + "px";
+    node.el.style.width = sz + "px";
+    node.el.style.height = sz + "px";
+    node.el.className = "dev-reticle" + (isFocused ? " focused" : isLinked ? " linked" : isDimmed ? " dimmed" : "");
+
+    if (isFocused) {
+      focusScreen = { x: sx, y: sy };
+      spotHoles.push({ x: sx, y: sy, r: Math.max(58, sz * 0.88) });
+    } else if (isLinked) {
+      linkedScreens.push({ x: sx, y: sy });
+      spotHoles.push({ x: sx, y: sy, r: Math.max(42, sz * 0.74) });
+    }
+  });
+
+  activePanoPortalNodes.forEach(p => {
+    if (focusCid) { p.el.style.display = "none"; return; }
+    const v3 = lonLatToVec3(p.lon, p.lat, 480);
+    if (v3.clone().normalize().dot(camDir) <= 0.15) { p.el.style.display = "none"; return; }
+    const ndc = v3.clone().project(camera);
+    const sx = (ndc.x * 0.5 + 0.5) * w;
+    const sy = (-ndc.y * 0.5 + 0.5) * h;
+    if (sx < -80 || sx > w + 80 || sy < -60 || sy > h + 60) { p.el.style.display = "none"; return; }
+    p.el.style.display = "inline-flex";
+    p.el.style.left = sx.toFixed(1) + "px";
+    p.el.style.top  = sy.toFixed(1) + "px";
+  });
+
+  if (!focusCid) {
+    if (panoSvg.innerHTML !== "") panoSvg.innerHTML = "";
+  } else {
+    const holes = spotHoles.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${c.r.toFixed(1)}" fill="black"/>`).join("");
+    let lines = "";
+    if (focusScreen && linkedScreens.length) {
+      linkedScreens.forEach(lp => {
+        const mx = (focusScreen.x + lp.x) / 2;
+        const my = (focusScreen.y + lp.y) / 2 - 48;
+        const d = `M ${focusScreen.x.toFixed(1)} ${focusScreen.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${lp.x.toFixed(1)} ${lp.y.toFixed(1)}`;
+        lines += `<path d="${d}" fill="none" stroke="rgba(253,230,138,0.88)" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>`;
+      });
+    }
+    panoSvg.innerHTML = `
+      <defs><mask id="panoSpotMask"><rect width="${w}" height="${h}" fill="white" />${holes}</mask></defs>
+      <rect width="${w}" height="${h}" fill="rgba(16,14,12,0.56)" mask="url(#panoSpotMask)" />
+      ${lines}
+    `;
+  }
+}
+
+/* =========================================================
+   4. LEFT EDITORIAL PANEL
+   ========================================================= */
+function getDevicesInView(viewId) {
+  const vm = VIEW_META[viewId];
+  if (!vm) return [];
+  if (vm.type === "pano") return (MANIFEST.panos[viewId]?.devices || []).map(d => d.key);
+  const arr = vm.tt === "cut" ? MANIFEST.turntable_cut_pts : MANIFEST.turntable_ext_pts;
+  const seen = new Set();
+  arr.forEach(framePts => Object.keys(framePts || {}).forEach(k => { if (!k.startsWith("p_")) seen.add(k); }));
+  return Array.from(seen);
+}
+
+function renderLeftPanel() {
+  const host = document.getElementById("leftPanelBody");
+  const vm = VIEW_META[state.view];
+
+  if (state.focusedRaw) {
+    const cid = canonDev(state.focusedRaw);
+    const d = DEVICES[cid];
+    if (d) {
+      const linkChips = d.links.map(lk => {
+        const ld = DEVICES[lk];
+        if (!ld) return "";
+        return `<button class="link-chip" onclick="jumpToDevice('${lk}')"><span class="dot"></span>${ld.short}</button>`;
+      }).join("");
+
+      const filmBtn = d.film && FILMS[d.film]
+        ? `<button class="btn primary" style="width:100%;justify-content:center;padding:10px 14px;white-space:normal;line-height:1.35;text-align:center;" onclick="playFilm('${d.film}')">▶ Chạy mô phỏng 360°: ${FILMS[d.film].title}</button>`
+        : "";
+
+      host.innerHTML = `
+        <button class="back-link" onclick="clearFocus()">← Quay lại tổng quan phòng</button>
+        <div class="prod-stage">
+          <img src="${PROD_IMG[d.img]}" alt="${d.name}" />
+          <h2 class="prod-name">${d.name}</h2>
+          <div class="prod-sub">${d.model}</div>
+          <div class="prod-pills">
+            <span class="mini-pill price">${d.price}</span>
+            <span class="mini-pill">${d.qty}</span>
+            <span class="mini-pill">${d.proto}</span>
+          </div>
+        </div>
+        ${filmBtn}
+        <div class="info-block"><b>📍 Vị trí tỷ lệ thực 1:1 (Chuẩn bản vẽ)</b>${d.where}</div>
+        <div class="info-block"><b>⚡ Công năng &amp; Cách hoạt động</b>${d.how}</div>
+        <div class="info-block">
+          <b>🔗 Thiết bị liên kết trực tiếp (nhấp để xoay tới xem)</b>
+          <div class="link-chips">${linkChips}</div>
+        </div>
+        ${d.warn ? `<div class="info-block warn"><b>⚠️ Cần báo Bác Trị chốt với nhà thầu PHC</b>${d.warn}</div>` : ""}
+      `;
+      return;
+    }
+  }
+
+  const rawList = getDevicesInView(state.view);
+  const rowsHtml = rawList.map(rawKey => {
+    const cid = canonDev(rawKey);
+    const d = DEVICES[cid];
+    if (!d) return "";
+    const lbl = INSTANCE_LABELS[rawKey] || d.short;
+    return `
+      <button class="dev-row" onclick="focusDevice('${rawKey}')">
+        <div class="dev-thumb"><img src="${PROD_IMG[d.img]}" alt="${d.short}" /></div>
+        <div class="dev-row-meta">
+          <div class="dev-row-name">${lbl}</div>
+          <div class="dev-row-role">${d.how.slice(0, 68)}…</div>
+        </div>
+        <span class="dev-row-price">${d.price}</span>
+      </button>
+    `;
+  }).join("");
+
+  const filmsHtml = Object.entries(FILMS).map(([fid, f]) => `
+    <button class="film-btn ${state.filmId === fid ? 'playing' : ''}" onclick="playFilm('${fid}')">
+      <div>
+        <div class="film-btn-t">${f.title}</div>
+        <div class="film-btn-s">${f.sub}</div>
+      </div>
+      <span style="font-size:12px;font-weight:800;white-space:nowrap;">${state.filmId === fid ? '■ Dừng' : '▶ Xem'}</span>
+    </button>
+  `).join("");
+
+  host.innerHTML = `
+    <div>
+      <div class="room-eyebrow"><span>${vm.eyebrow}</span><span class="scale-pill">CAD 1:1 · 5K</span></div>
+      <h1 class="room-title">${vm.title}</h1>
+      <p class="room-summary">${vm.summary}</p>
+    </div>
+
+    <div class="sec-label"><span>Thiết bị 1:1 trong không gian này (${rawList.length})</span><span>Nhấp để zoom</span></div>
+    <div class="dev-list">${rowsHtml}</div>
+
+    <div class="sec-label" style="margin-top:6px;"><span>Phim mô phỏng 360° tự động</span><span>Có phụ đề</span></div>
+    <div class="film-grid">${filmsHtml}</div>
+  `;
+}
+
+/* =========================================================
+   5. VIEW SWITCHING & SPOTLIGHT FOCUS
+   ========================================================= */
+function setView(viewId, opts = {}) {
+  const vm = VIEW_META[viewId];
+  if (!vm) return;
+  state.view = viewId;
+  if (!opts.keepFocus) state.focusedRaw = null;
+  document.getElementById("btnClearFocus").style.display = state.focusedRaw ? "inline-flex" : "none";
+
+  document.querySelectorAll(".dock-btn").forEach(b => {
+    const act = b.dataset.view === viewId;
+    b.classList.toggle("active", act);
+    if (act) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  });
+
+  if (vm.type === "turntable") {
+    panoWrap.classList.remove("active");
+    panoLoaderEl.classList.remove("show");
+    ttWrap.classList.add("active");
+    if (typeof opts.spinTo === "number") state.ttTargetFrame = opts.spinTo;
+    state.ttZoom = 1.0;
+    renderTurntableFrame();
+  } else {
+    ttWrap.classList.remove("active");
+    panoWrap.classList.add("active");
+    const pData = MANIFEST.panos[viewId];
+    loadPanoTexture(viewId);
+    rebuildPanoDOM(viewId);
+    if (!opts.keepAngles && pData) {
+      state.lon = pData.init_lon;
+      state.targetLon = pData.init_lon;
+      state.lat = pData.init_lat;
+      state.targetLat = pData.init_lat;
+      state.fov = 70;
+      state.targetFov = 70;
+    }
+    resizeThree();
+  }
+  renderLeftPanel();
+}
+
+function focusDevice(rawKey) {
+  state.focusedRaw = rawKey;
+  document.getElementById("btnClearFocus").style.display = "inline-flex";
+  const vm = VIEW_META[state.view];
+
+  if (vm.type === "pano") {
+    const pData = MANIFEST.panos[state.view];
+    const match = (pData?.devices || []).find(d => d.key === rawKey || canonDev(d.key) === canonDev(rawKey));
+    if (match) {
+      state.focusedRaw = match.key;
+      state.targetLon = shortestLonTarget(state.lon, match.lon);
+      state.targetLat = Math.max(-68, Math.min(68, match.lat));
+      state.targetFov = 42; // Crisp close-up thanks to 5K texture!
+      state.autoSpin = false;
+      document.getElementById("btnAutoSpin").classList.remove("active");
+    }
+  } else {
+    const arr = vm.tt === "cut" ? MANIFEST.turntable_cut_pts : MANIFEST.turntable_ext_pts;
+    const curIdx = ((Math.round(state.ttFrame) % arr.length) + arr.length) % arr.length;
+    if (!arr[curIdx] || !arr[curIdx][rawKey]) {
+      const best = arr.findIndex(pts => pts && pts[rawKey]);
+      if (best >= 0) state.ttTargetFrame = best;
+    }
+    renderTurntableFrame();
+  }
+  renderLeftPanel();
+}
+
+function jumpToDevice(canonKey) {
+  const inView = getDevicesInView(state.view).find(k => k === canonKey || canonDev(k) === canonKey);
+  if (inView) { focusDevice(inView); return; }
+  const d = DEVICES[canonKey];
+  if (d && d.homeView) {
+    setView(d.homeView, { keepFocus: true });
+    setTimeout(() => focusDevice(canonKey), 80);
+  }
+}
+
+function clearFocus() {
+  state.focusedRaw = null;
+  document.getElementById("btnClearFocus").style.display = "none";
+  if (VIEW_META[state.view]?.type === "pano") state.targetFov = 70;
+  else { state.ttZoom = 1.0; renderTurntableFrame(); }
+  renderLeftPanel();
+}
+
+/* =========================================================
+   6. CINEMA AUTO-PLAY ENGINE
+   ========================================================= */
+let toastTimer = null;
+function showPhoneToast(ico, app, msg) {
+  const el = document.getElementById("phoneToast");
+  document.getElementById("ptIco").textContent = ico;
+  document.getElementById("ptApp").textContent = app;
+  document.getElementById("ptMsg").textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 4600);
+}
+
+function playFilm(fid) {
+  if (state.filmId === fid) { stopCinema(); return; }
+  stopCinema(true);
+  state.filmId = fid;
+  state.filmStep = 0;
+  state.filmPaused = false;
+  document.getElementById("cinemaBar").classList.add("show");
+  document.getElementById("btnPlayTour").innerHTML = '■ Dừng<span class="hide-sm"> Tour</span>';
+  document.getElementById("cbPause").textContent = "⏸ Tạm dừng";
+  markInteracted();
+  if (!chillAudio.playing) chillAudio.start();
+  runFilmStep();
+}
+
+function runFilmStep() {
+  const film = FILMS[state.filmId];
+  if (!film) return;
+  const s = film.steps[state.filmStep];
+  if (!s) { stopCinema(); return; }
+
+  document.getElementById("cbStep").textContent = `${film.title.toUpperCase()} · CHẶNG ${state.filmStep + 1} / ${film.steps.length}`;
+  document.getElementById("cbText").textContent = s.text;
+
+  setView(s.view, { spinTo: s.spinTo });
+  if (s.focus) {
+    setTimeout(() => focusDevice(s.focus), 180);
+  } else if (VIEW_META[s.view]?.type === "turntable") {
+    state.autoSpin = true;
+    document.getElementById("btnAutoSpin").classList.add("active");
+  }
+
+  if (s.toast) setTimeout(() => showPhoneToast(s.toast[0], s.toast[1], s.toast[2]), 1100);
+  else document.getElementById("phoneToast").classList.remove("show");
+
+  const fill = document.getElementById("cbFill");
+  fill.style.transition = "none"; fill.style.width = "0%";
+  requestAnimationFrame(() => { fill.style.transition = `width ${s.dur}ms linear`; fill.style.width = "100%"; });
+
+  clearTimeout(state.filmTimer);
+  state.filmTimer = setTimeout(() => {
+    if (!state.filmPaused && state.filmId) {
+      state.filmStep++;
+      if (state.filmStep >= film.steps.length) stopCinema();
+      else runFilmStep();
+    }
+  }, s.dur);
+}
+
+function stopCinema(silent) {
+  clearTimeout(state.filmTimer);
+  state.filmId = null; state.filmPaused = false; state.autoSpin = false;
+  document.getElementById("btnAutoSpin").classList.remove("active");
+  document.getElementById("cinemaBar").classList.remove("show");
+  document.getElementById("phoneToast").classList.remove("show");
+  document.getElementById("btnPlayTour").innerHTML = '▶ Tour<span class="hide-sm"> 360°</span>';
+  if (!silent) clearFocus();
+}
+
+/* =========================================================
+   7. UI EVENTS & BOOTSTRAP
+   ========================================================= */
+function openReport()  { document.getElementById("reportModal").classList.add("open"); }
+function closeReport() { document.getElementById("reportModal").classList.remove("open"); }
+
+document.getElementById("btnReport").addEventListener("click", openReport);
+document.getElementById("reportModal").addEventListener("click", e => { if (e.target.id === "reportModal") closeReport(); });
+document.getElementById("btnMusic").addEventListener("click", () => chillAudio.toggle());
+document.getElementById("btnPlayTour").addEventListener("click", () => state.filmId ? stopCinema() : playFilm("tour"));
+
+document.getElementById("btnShare").addEventListener("click", () => {
+  const url = window.location.href;
+  const toast = document.getElementById("copyToast");
+  if (navigator.clipboard && url.startsWith("http")) {
+    navigator.clipboard.writeText(url).catch(() => {});
+    toast.textContent = "✓ Đã copy link công khai — dán vào Zalo gia đình ngay!";
+  } else {
+    toast.textContent = "ℹ️ Mở link HTTPS trên trình duyệt để gửi cho cả nhà cùng xem!";
+  }
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3000);
+});
+
+document.getElementById("btnToggleFrames").addEventListener("click", function() {
+  state.showFrames = !state.showFrames;
+  this.classList.toggle("active", state.showFrames);
+  if (VIEW_META[state.view]?.type === "turntable") renderTurntableFrame();
+});
+document.getElementById("btnAutoSpin").addEventListener("click", function() {
+  state.autoSpin = !state.autoSpin;
+  this.classList.toggle("active", state.autoSpin);
+  markInteracted();
+});
+document.getElementById("btnClearFocus").addEventListener("click", clearFocus);
+
+document.getElementById("btnZoomIn").addEventListener("click", () => {
+  markInteracted();
+  if (VIEW_META[state.view]?.type === "pano") state.targetFov = Math.max(26, state.targetFov - 10);
+  else { state.ttZoom = Math.min(2.1, state.ttZoom + 0.22); renderTurntableFrame(); }
+});
+document.getElementById("btnZoomOut").addEventListener("click", () => {
+  markInteracted();
+  if (VIEW_META[state.view]?.type === "pano") state.targetFov = Math.min(92, state.targetFov + 10);
+  else { state.ttZoom = Math.max(1.0, state.ttZoom - 0.22); renderTurntableFrame(); }
+});
+document.getElementById("btnResetView").addEventListener("click", () => {
+  clearFocus();
+  const vm = VIEW_META[state.view];
+  if (vm.type === "pano") {
+    const p = MANIFEST.panos[state.view];
+    state.targetLon = shortestLonTarget(state.lon, p.init_lon);
+    state.targetLat = p.init_lat;
+    state.targetFov = 70;
+  } else {
+    state.ttTargetFrame = 0; state.ttZoom = 1.0; renderTurntableFrame();
+  }
+});
+
+document.getElementById("cbPrev").addEventListener("click", () => { if (state.filmId) { state.filmStep = Math.max(0, state.filmStep - 1); runFilmStep(); } });
+document.getElementById("cbNext").addEventListener("click", () => { if (state.filmId) { state.filmStep++; if (state.filmStep >= FILMS[state.filmId].steps.length) stopCinema(); else runFilmStep(); } });
+document.getElementById("cbPause").addEventListener("click", function() {
+  state.filmPaused = !state.filmPaused;
+  this.textContent = state.filmPaused ? "▶ Tiếp tục" : "⏸ Tạm dừng";
+  if (!state.filmPaused) runFilmStep();
+});
+
+document.querySelectorAll(".dock-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (state.filmId) stopCinema(true);
+    markInteracted();
+    setView(btn.dataset.view);
+  });
+});
+
+preloadTurntables();
+setView("cutaway_360");
+requestAnimationFrame(animateLoop);
+</script>
+</body>
+</html>
