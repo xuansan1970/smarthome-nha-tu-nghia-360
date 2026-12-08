@@ -518,7 +518,10 @@ html, body {
   .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 
-/* 4. Small Phones (iPhone SE / Android 320px - 400px) */
+/* 4. Small Phones (iPhone SE / iPhone 15 / Android 320px - 520px) */
+@media (max-width: 520px) {
+  .portal-pill { font-size: 9.5px; padding: 3px 8px; box-shadow: 0 4px 12px rgba(28,25,23,0.2); }
+}
 @media (max-width: 400px) {
   .topbar { padding: 0 8px; }
   .brand-title { font-size: 12.5px; }
@@ -938,12 +941,12 @@ const VIEW_META = {
 };
 
 const PORTAL_TARGETS_TT = {
-  p_gate:    { label: "Ra Cổng & Sân 360° →", target: "pano_gate" },
-  p_living:  { label: "Vào Phòng Khách 360° →", target: "pano_living" },
-  p_ongba:   { label: "★ Vào Phòng Ông Bà 360° →", target: "pano_ongba", vip: true },
-  p_kitchen: { label: "Vào Bếp & Kho AI 360° →", target: "pano_kitchen" },
-  p_stairs:  { label: "Lên Cầu Thang L1 360° →", target: "pano_stairs" },
-  p_master:  { label: "Vào Master Gác Xép 360° →", target: "pano_master" }
+  p_gate:    { label: "Cổng & Sân →", target: "pano_gate" },
+  p_living:  { label: "Phòng Khách →", target: "pano_living" },
+  p_ongba:   { label: "★ Phòng Ông Bà →", target: "pano_ongba", vip: true },
+  p_kitchen: { label: "Bếp & Kho AI →", target: "pano_kitchen" },
+  p_stairs:  { label: "Cầu Thang L1 →", target: "pano_stairs" },
+  p_master:  { label: "Master L1 →", target: "pano_master" }
 };
 
 const FILMS = {
@@ -1327,16 +1330,26 @@ function renderTurntableFrame() {
   let focusPt = null;
   const linkedPts = [];
 
+  const placedPortals = [];
   Object.entries(pts).forEach(([k, xy]) => {
     const [xPct, yPct] = xy;
     if (k.startsWith("p_")) {
       if (focusCid) return;
       const pMeta = PORTAL_TARGETS_TT[k];
       if (!pMeta) return;
+      // Clean mobile & side-angle collision avoidance so portal pills NEVER overlap!
+      const isNarrow = window.innerWidth <= 560;
+      const minDx = isNarrow ? 26 : 14, minDy = isNarrow ? 15 : 8;
+      let pyAdj = yPct;
+      if (placedPortals.some(p => Math.abs(p.x - xPct) < minDx && Math.abs(p.y - pyAdj) < minDy)) {
+        pyAdj = Math.min(88, pyAdj + minDy);
+        if (placedPortals.some(p => Math.abs(p.x - xPct) < minDx && Math.abs(p.y - pyAdj) < minDy)) return;
+      }
+      placedPortals.push({ x: xPct, y: pyAdj });
       const b = document.createElement("button");
       b.className = "portal-pill" + (pMeta.vip ? " vip" : "");
-      b.style.left = xPct + "%";
-      b.style.top  = yPct + "%";
+      b.style.left = Math.max(14, Math.min(86, xPct)) + "%";
+      b.style.top  = pyAdj + "%";
       b.textContent = pMeta.label;
       b.addEventListener("click", ev => {
         ev.stopPropagation();
