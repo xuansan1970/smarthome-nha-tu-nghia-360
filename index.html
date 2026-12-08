@@ -3,14 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>Nhà Ông Bà Nội · Tư Nghĩa — Mô Phỏng 3D V-Ray Cycles Thực Tế 1:1</title>
-<meta name="description" content="Mô phỏng 3D thời gian thực chuẩn 6717 Studio × LUMI 2026: Cycles GI Lightmap mềm mịn, nhân vật người thật đa góc GTA, điều khiển sống đèn/TV/điều hòa/cổng/cửa/SOS & 10 camera." />
+<meta name="color-scheme" content="light only" />
+<meta name="theme-color" content="#FFFFFF" />
+<title>Nhà Ông Bà Nội · Tư Nghĩa — Mô Phỏng 3D V-Ray Cycles &amp; Concept 6717</title>
+<meta name="description" content="Mô phỏng 3D thời gian thực chuẩn 6717 Studio × LUMI 2026: Ông Nội &amp; Bà Nội sinh hoạt tự động trong nhà, đi bộ POV 1m65, ảnh Concept 6717 siêu thực, điều khiển sống đèn/TV/điều hòa/cổng/cửa/SOS &amp; 10 camera." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B54B27'/%3E%3Cpath d='M7 15.5L16 8l9 7.5M9.5 14.5V24h13v-9.5M13.5 24v-5.5h5V24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root {
+  color-scheme: light only;
   --bg: #F3F0EA;
   --panel: #FFFFFF;
   --panel-soft: #FAF8F4;
@@ -31,8 +34,9 @@
 }
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
+  color-scheme: light only !important;
   margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
-  background: var(--bg); color: var(--ink);
+  background: #F3F0EA !important; color: #1C1917 !important;
   font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -304,14 +308,96 @@ body.elderly-mode .panel-tabs { display: none; }
 .gta-hud.show { display: inline-flex; }
 .kbd { display: inline-block; padding: 1px 6px; border-radius: 5px; background: rgba(255,255,255,0.18); font-weight: 800; font-size: 10.5px; }
 
-.joy-zone {
-  position: absolute; left: 16px; bottom: 76px; z-index: 22;
-  width: 100px; height: 100px; border-radius: 50%;
-  background: rgba(28, 25, 23, 0.28); backdrop-filter: blur(8px);
-  border: 2px solid rgba(255,255,255,0.45); display: none; align-items: center; justify-content: center; touch-action: none;
+.joy-wrap {
+  position: absolute; left: 14px; bottom: 72px; z-index: 23;
+  display: none; flex-direction: column; align-items: center; gap: 6px;
 }
-.joy-zone.show { display: flex; }
-.joy-knob { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.92); box-shadow: 0 4px 14px rgba(0,0,0,0.28); pointer-events: none; }
+.joy-wrap.show { display: flex; }
+.joy-zone {
+  position: relative; width: 96px; height: 96px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(12px);
+  border: 2px solid rgba(181, 75, 39, 0.42);
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.18), inset 0 0 0 1px rgba(255,255,255,0.65);
+  display: flex; align-items: center; justify-content: center; touch-action: none;
+}
+.joy-dir { position: absolute; font-size: 9px; font-weight: 800; color: rgba(28,25,23,0.38); pointer-events: none; user-select: none; }
+.joy-dir.u { top: 6px; } .joy-dir.d { bottom: 6px; } .joy-dir.l { left: 7px; } .joy-dir.r { right: 7px; }
+.joy-knob {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(145deg, #C85B33, #9B3C1B);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 4px 14px rgba(181,75,39,0.45); pointer-events: none;
+}
+.joy-lbl {
+  font-size: 10px; font-weight: 800; color: #1C1917;
+  background: rgba(255,255,255,0.88); padding: 2px 8px; border-radius: 999px;
+  border: 1px solid rgba(28,25,23,0.12); box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.pov-floor-bar { display: none; gap: 4px; }
+.pov-floor-bar.show { display: flex; }
+.pf-btn {
+  border: 1px solid rgba(28,25,23,0.16); background: rgba(255,255,255,0.92); color: #1C1917;
+  font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+  cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.pf-btn.active { background: #1C1917; color: #fff; border-color: #1C1917; }
+
+/* CONCEPT 6717 x LUMI PHOTOREAL INTERACTIVE THEATER OVERLAY */
+.concept-overlay {
+  position: absolute; inset: 0; z-index: 32; background: #171412;
+  display: none; flex-direction: column; overflow: hidden;
+}
+.concept-overlay.show { display: flex; }
+.concept-stage {
+  position: relative; flex: 1; overflow: hidden; cursor: grab; user-select: none; touch-action: none;
+  display: flex; align-items: center; justify-content: center; background: #171412;
+}
+.concept-stage:active { cursor: grabbing; }
+.concept-canvas {
+  position: relative; height: 100%; display: inline-flex; align-items: center; justify-content: center;
+  transform-origin: center center; transition: transform 0.06s linear;
+}
+.concept-canvas img { height: 100%; width: auto; max-width: none; display: block; pointer-events: none; }
+.concept-pin {
+  position: absolute; transform: translate(-50%, -50%); z-index: 5;
+  background: rgba(255,255,255,0.95); color: #1C1917; border: 2px solid var(--terra);
+  border-radius: 999px; padding: 4px 10px; font-family: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.38);
+  display: inline-flex; align-items: center; gap: 5px; transition: transform 0.14s ease;
+}
+.concept-pin:hover { transform: translate(-50%, -50%) scale(1.08); background: var(--terra); color: #fff; }
+.concept-pin .pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); flex-shrink: 0; }
+.concept-pin:hover .pdot { background: #fff; }
+.concept-head {
+  position: absolute; top: 10px; left: 12px; right: 12px; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
+}
+.concept-badge {
+  pointer-events: auto; background: rgba(255,255,255,0.95); color: #1C1917;
+  padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.28); max-width: calc(100% - 140px);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.concept-close {
+  pointer-events: auto; border: 0; background: var(--terra); color: #fff;
+  font-family: inherit; font-size: 12px; font-weight: 800; padding: 8px 14px; border-radius: 999px;
+  cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.34); flex-shrink: 0;
+}
+.concept-bar {
+  background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
+  padding: 8px 12px calc(8px + var(--safe-b)); display: flex; align-items: center; gap: 8px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.concept-bar::-webkit-scrollbar { display: none; }
+.concept-tab {
+  border: 1.5px solid var(--line-strong); background: #FAF8F4; color: #1C1917;
+  border-radius: 12px; padding: 5px 10px 5px 5px; cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; font-size: 11.5px; font-weight: 700;
+}
+.concept-tab img { width: 46px; height: 28px; object-fit: cover; border-radius: 7px; display: block; }
+.concept-tab.active { border-color: var(--terra); background: var(--terra-soft); color: var(--terra); }
+.drawer-handle { display: none; width: 40px; height: 4px; border-radius: 999px; background: #D4CCC0; margin: 8px auto 2px; flex-shrink: 0; }
+.mob-audio-row { display: none; gap: 6px; padding: 0 12px 6px; }
 
 /* INTERACTIVE MOTION DEMO MOCKUP DOCK */
 .mockup-dock {
@@ -404,10 +490,11 @@ body.elderly-mode .panel-tabs { display: none; }
 .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .mob-drawer-btn {
-  display: none; position: absolute; left: 12px; bottom: 68px; z-index: 24;
-  border: 1px solid rgba(28,25,23,0.16); background: rgba(255,255,255,0.95);
-  color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 800;
-  padding: 9px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 24px rgba(28,25,23,0.18);
+  display: none; position: absolute; right: 12px; bottom: 68px; z-index: 24;
+  border: 1.5px solid rgba(181,75,39,0.35); background: rgba(255,255,255,0.96);
+  color: #1C1917; font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 8px 24px rgba(28,25,23,0.20);
 }
 
 @media (max-width: 1120px) {
@@ -415,30 +502,40 @@ body.elderly-mode .panel-tabs { display: none; }
   .app-shell { grid-template-columns: 316px minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
-  .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52px minmax(0, 1fr); }
-  .topbar { padding: 0 10px; gap: 6px; }
-  .brand-title { font-size: 12.5px; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px minmax(0, 1fr); }
+  .topbar { padding: 0 8px; gap: 5px; background: #FFFFFF !important; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; }
+  .brand-title { font-size: 12px; }
   .btn .lbl { display: none; }
-  .ux-btn { padding: 5px 8px; font-size: 11px; }
+  #btnSfx, #btnMusic { display: none; }
+  .btn { padding: 5px 8px; min-height: 30px; font-size: 12px; }
+  .ux-btn { padding: 4px 8px; font-size: 11px; }
   .mob-close-foot { display: inline-flex; }
-  .stage-top { top: 8px; left: 8px; right: 8px; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+  .drawer-handle { display: block; }
+  .mob-audio-row { display: flex; }
+  .stage-top { top: 8px; left: 8px; right: 8px; gap: 5px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
   .stage-top::-webkit-scrollbar { display: none; }
-  .pill-group { flex-wrap: nowrap; flex-shrink: 0; padding: 3px; }
-  .seg-btn { padding: 5px 9px; font-size: 11px; }
-  .quick-3d-bar { top: 52px; left: 8px; right: 8px; flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 5px; pointer-events: auto; }
-  .quick-3d-bar::-webkit-scrollbar { display: none; }
-  .q3d-btn { flex-shrink: 0; padding: 5px 9px; font-size: 10.5px; }
+  .pill-group { flex-wrap: nowrap; flex-shrink: 0; padding: 3px; background: rgba(255,255,255,0.94) !important; }
+  .seg-btn { padding: 5px 8px; font-size: 11px; }
+  .quick-3d-bar { display: none !important; }
   .left-panel {
-    position: fixed; left: 0; right: 0; bottom: 0; top: auto; height: min(65dvh, 540px);
-    border-right: 0; border-top: 1px solid var(--line-strong); border-radius: 20px 20px 0 0;
-    box-shadow: 0 -14px 40px rgba(0,0,0,0.22); transform: translateY(105%);
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; height: min(58dvh, 490px);
+    background: #FFFFFF !important; color: #1C1917 !important;
+    border-right: 0; border-top: 1px solid var(--line-strong); border-radius: 22px 22px 0 0;
+    box-shadow: 0 -16px 42px rgba(0,0,0,0.22); transform: translateY(106%);
     transition: transform 0.26s cubic-bezier(.22,.88,.32,1); z-index: 45; padding-bottom: var(--safe-b);
   }
   .left-panel.open { transform: translateY(0); }
-  .mob-drawer-btn { display: inline-flex; align-items: center; gap: 6px; }
-  .mockup-dock { top: auto; bottom: 64px; right: 8px; left: 8px; width: auto; max-height: 52dvh; overflow-y: auto; }
+  .mob-drawer-btn { display: inline-flex; align-items: center; gap: 6px; bottom: calc(58px + var(--safe-b)); }
+  .room-dock { bottom: calc(8px + var(--safe-b)); padding: 4px; max-width: calc(100% - 14px); }
+  .dock-btn { padding: 6px 10px; font-size: 11px; }
+  .mockup-dock { top: 52px; bottom: auto; right: 8px; left: 8px; width: auto; max-height: 44dvh; overflow-y: auto; }
   .gta-hud { display: none !important; }
-  .joy-zone { bottom: 116px; left: 12px; width: 92px; height: 92px; }
+  .joy-wrap { display: flex; left: 10px; bottom: calc(58px + var(--safe-b)); }
+  .joy-zone { width: 86px; height: 86px; }
+  .joy-knob { width: 36px; height: 36px; }
+  .concept-canvas img { height: auto; width: 100%; max-height: 100%; object-fit: contain; }
+  .concept-canvas.pano-wide img { height: 78%; width: auto; max-width: none; }
 }
 </style>
 </head>
@@ -450,8 +547,8 @@ body.elderly-mode .panel-tabs { display: none; }
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg>
       </div>
       <div class="brand-text">
-        <div class="brand-title">Nhà Ông Bà Nội · Tư Nghĩa (Cycles 3D Thực Tế 1:1)</div>
-        <div class="brand-sub">6717 Studio × LUMI 2026 · 180,7 tr · Cycles GI Mềm Mịn · Người Thật Đa Góc GTA</div>
+        <div class="brand-title">Nhà Ông Bà Nội · Tư Nghĩa (3D Thực Tế 1:1)</div>
+        <div class="brand-sub">6717 Studio × LUMI 2026 · 180,7 tr · Cycles GI · Ông Nội &amp; Bà Nội Sinh Hoạt Thực Tế</div>
       </div>
     </div>
 
@@ -469,6 +566,7 @@ body.elderly-mode .panel-tabs { display: none; }
   </header>
 
   <aside class="left-panel" id="leftPanel">
+    <div class="drawer-handle" onclick="closeMobileDrawer()"></div>
     <div class="panel-tabs" id="panelTabs">
       <button class="ptab active" id="tabCtrl" onclick="setPanelTab('ctrl')">🎛️ Bấm Thử</button>
       <button class="ptab" id="tabDemos" onclick="setPanelTab('demos')">🎬 Demo</button>
@@ -476,6 +574,10 @@ body.elderly-mode .panel-tabs { display: none; }
       <button class="ptab" id="tabCams" onclick="setPanelTab('cams')">📷 10 Cam</button>
     </div>
     <div class="panel-scroll" id="panelContent"></div>
+    <div class="mob-audio-row">
+      <button class="btn" style="flex:1;justify-content:center;" onclick="toggleSfx()">🔊 Âm thanh</button>
+      <button class="btn" style="flex:1;justify-content:center;" onclick="chillAudio.toggle()">🎵 Nhạc chill</button>
+    </div>
     <div class="panel-foot">
       <span>Tổng gói PHC: <b>180,7 tr</b> · Giao 15/01/2027</span>
       <button class="btn mob-close-foot" style="min-height:28px;padding:3px 9px;font-size:11px;" onclick="closeMobileDrawer()">Đóng ↓</button>
@@ -489,22 +591,22 @@ body.elderly-mode .panel-tabs { display: none; }
     <div class="loader-box" id="loaderBox">
       <div class="spinner"></div>
       <div style="font-size:13.5px;font-weight:800;">Đang tải Mô Hình 3D Cycles GI Nhà Tư Nghĩa...</div>
-      <div style="font-size:11.5px;color:var(--ink-2);">Ánh sáng V-Ray · Nội thất bếp/ngủ/máy lạnh · Nhân vật người thật 6 góc</div>
+      <div style="font-size:11.5px;color:var(--ink-2);">Chuẩn 6717 Studio · Ông Nội &amp; Bà Nội sinh hoạt tự động · Ảnh Concept HD</div>
     </div>
 
     <div class="stage-top">
       <div class="pill-group">
-        <button class="seg-btn active" id="camOrbit" onclick="setCamMode('orbit')">🌐 Xoay 3D Hình Cầu</button>
-        <button class="seg-btn terra" id="camGta" onclick="setCamMode('gta')">🚶 Đi Bộ GTA (Người Thật)</button>
-        <button class="seg-btn terra" id="camPov" onclick="setCamMode('pov')">👁️ POV (1m65)</button>
+        <button class="seg-btn active" id="camOrbit" onclick="setCamMode('orbit')">🌐 Xoay 3D</button>
+        <button class="seg-btn terra" id="camPov" onclick="setCamMode('pov')">👁️ Đi Bộ POV</button>
+        <button class="seg-btn" id="btnConceptView" onclick="openConceptTheater()">✨ Concept 6717</button>
       </div>
       <div class="pill-group">
         <button class="seg-btn active" id="cutFull" onclick="setCutaway('full')">🏠 Toàn Nhà</button>
-        <button class="seg-btn" id="cutL1" onclick="setCutaway('l1')">✂️ Cắt Mái L1</button>
-        <button class="seg-btn" id="cutGnd" onclick="setCutaway('gnd')">✂️ Cắt Mái Trệt</button>
+        <button class="seg-btn" id="cutL1" onclick="setCutaway('l1')">✂️ Cắt L1</button>
+        <button class="seg-btn" id="cutGnd" onclick="setCutaway('gnd')">✂️ Cắt Trệt</button>
       </div>
       <div class="pill-group">
-        <button class="seg-btn active" id="lightDay" onclick="setTimeOfDay('day')">☀️ Nắng Mây</button>
+        <button class="seg-btn active" id="lightDay" onclick="setTimeOfDay('day')">☀️ Nắng</button>
         <button class="seg-btn" id="lightSunset" onclick="setTimeOfDay('sunset')">🌅 18h</button>
         <button class="seg-btn" id="lightNight" onclick="setTimeOfDay('night')">🌙 23h</button>
       </div>
@@ -514,9 +616,24 @@ body.elderly-mode .panel-tabs { display: none; }
       <button class="q3d-btn" id="btnToggleGate" onclick="toggleGate3D()">🚪 Mở Cổng Trượt 5m</button>
       <button class="q3d-btn" id="btnToggleDoor" onclick="toggleDoor3D()">🔐 Mở Cửa Chính D1</button>
       <button class="q3d-btn" id="btnToggleOBDoor" onclick="toggleOBDoor3D()">🚪 Mở Cửa Phòng Ông Bà</button>
-      <button class="q3d-btn" id="btnToggleFrames" onclick="toggleSurfaceFrames()">✨ Khung Định Vị Thiết Bị</button>
-      <button class="q3d-btn" id="btnToggleCams" onclick="toggleCamCones()">📷 Hiện Góc 10 Cam</button>
+      <button class="q3d-btn" id="btnToggleFrames" onclick="toggleSurfaceFrames()">✨ Khung Thiết Bị</button>
+      <button class="q3d-btn" id="btnToggleCams" onclick="toggleCamCones()">📷 Góc 10 Cam</button>
     </div>
+
+    <!-- CONCEPT 6717 x LUMI INTERACTIVE PHOTOREAL THEATER -->
+    <section class="concept-overlay" id="conceptOverlay">
+      <div class="concept-head">
+        <div class="concept-badge" id="conceptTitle">✨ Concept 6717 × LUMI · Phòng Khách &amp; Cầu Thang</div>
+        <button class="concept-close" onclick="closeConceptTheater()">🌐 Quay về 3D Tự Do</button>
+      </div>
+      <div class="concept-stage" id="conceptStage">
+        <div class="concept-canvas" id="conceptCanvas">
+          <img id="conceptImg" src="" alt="Concept 6717 x LUMI" />
+          <div id="conceptPins"></div>
+        </div>
+      </div>
+      <div class="concept-bar" id="conceptBar"></div>
+    </section>
 
     <section class="mockup-dock" id="mockupDock" aria-live="polite">
       <div class="mk-head">
@@ -533,8 +650,19 @@ body.elderly-mode .panel-tabs { display: none; }
       <span><span class="kbd">Click thiết bị</span> Điều khiển thật!</span>
     </div>
 
-    <div class="joy-zone" id="joyZone"><div class="joy-knob" id="joyKnob"></div></div>
-    <button class="mob-drawer-btn" onclick="toggleMobileDrawer()">🎛️ Bấm Thử &amp; Thiết Bị</button>
+    <div class="joy-wrap" id="joyWrap">
+      <div class="pov-floor-bar" id="povFloorBar">
+        <button class="pf-btn active" id="pfGnd" onclick="setPovFloor(0)">⬇️ Trệt</button>
+        <button class="pf-btn" id="pfL1" onclick="setPovFloor(1)">⬆️ Lầu 1</button>
+      </div>
+      <div class="joy-zone" id="joyZone">
+        <span class="joy-dir u">▲</span><span class="joy-dir d">▼</span>
+        <span class="joy-dir l">◄</span><span class="joy-dir r">►</span>
+        <div class="joy-knob" id="joyKnob"></div>
+      </div>
+      <div class="joy-lbl" id="joyLbl">🕹️ Di chuyển</div>
+    </div>
+    <button class="mob-drawer-btn" onclick="toggleMobileDrawer()">🎛️ Điều Khiển &amp; Demo</button>
 
     <nav class="room-dock" id="roomDock">
       <button class="dock-btn active" data-room="overview" onclick="warpRoom('overview')">Toàn Cảnh</button>
@@ -591,13 +719,14 @@ body.elderly-mode .panel-tabs { display: none; }
 <script src="assets/three/GLTFLoader.js"></script>
 
 <script>
-const SCENE_META = {"devices": {"wallpad": {"pos": [8.528, 1.48, -3.7], "normal": [-1, 0, 0], "size": [0.246, 0.178]}, "switch_luto": {"pos": [4.35, 1.26, -7.388], "normal": [0, 0, 1], "size": [0.125, 0.08]}, "switch_ongba": {"pos": [13.288, 1.05, -4.02], "normal": [-1, 0, 0], "size": [0.125, 0.08]}, "switch_master": {"pos": [11.05, 5.16, -7.278], "normal": [0, 0, 1], "size": [0.125, 0.08]}, "switch_stairs": {"pos": [8.898, 5.46, -5.75], "normal": [-1, 0, 0], "size": [0.125, 0.08]}, "sos_bed": {"pos": [13.288, 1.02, -6.46], "normal": [-1, 0, 0], "size": [0.09, 0.09]}, "sos_wc": {"pos": [9.85, 1.08, -7.388], "normal": [0, 0, 1], "size": [0.09, 0.09]}, "ai_hub": {"pos": [4.0, 1.5, -11.35], "normal": [0, 0, 1], "size": [0.24, 0.18]}, "nvr": {"pos": [4.0, 1.165, -11.31], "normal": [0, 0, 1], "size": [0.32, 0.08]}, "smart_lock": {"pos": [7.18, 1.06, -3.04], "normal": [0, 0, 1], "size": [0.1, 0.38]}, "ac_living": {"pos": [8.68, 3.18, -4.4], "normal": [-1, 0, 0], "size": [0.96, 0.3]}, "ac_ongba": {"pos": [11.85, 3.28, -3.34], "normal": [0, 0, -1], "size": [0.94, 0.3]}, "tv_living": {"pos": [6.75, 1.5, -9.47], "normal": [0, 0, 1], "size": [1.46, 0.84]}, "ir_hub_living": {"pos": [7.55, 0.955, -9.35], "normal": [0, 1, 0], "size": [0.09, 0.09]}, "ir_hub_ongba": {"pos": [12.95, 0.515, -6.5], "normal": [0, 1, 0], "size": [0.09, 0.09]}, "wifi_ap1": {"pos": [10.65, 3.97, -4.15], "normal": [0, -1, 0], "size": [0.21, 0.21]}, "wifi_ap2": {"pos": [7.45, 9.505, -6.75], "normal": [0, -1, 0], "size": [0.21, 0.21]}, "radar_living": {"pos": [7.45, 3.975, -6.55], "normal": [0, -1, 0], "size": [0.1, 0.1]}, "radar_kitchen": {"pos": [2.35, 3.975, -8.85], "normal": [0, -1, 0], "size": [0.1, 0.1]}, "radar_stairs": {"pos": [8.88, 6.835, -6.15], "normal": [0, -1, 0], "size": [0.1, 0.1]}, "basip": {"pos": [4.6465, 1.0, 4.9763], "normal": [-0.2608, 0, 0.9654], "size": [0.11, 0.2]}, "motor_dea": {"pos": [0.0107, -0.16, 3.1564], "normal": [-0.2608, 0, 0.9654], "size": [0.34, 0.38]}, "garden_auto": {"pos": [11.2, -0.15, 3.2], "normal": [0, 1, 0], "size": [0.6, 0.6]}, "cable_loa": {"pos": [2.25, 3.98, -5.15], "normal": [0, -1, 0], "size": [0.3, 0.3]}, "cam_h8c": {"pos": [-0.3781, 2.38, 3.0618], "normal": [0, 0, 1], "size": [0.14, 0.2]}, "cam_dome_living": {"pos": [4.65, 3.98, -6.85], "normal": [0, -1, 0], "size": [0.14, 0.14]}, "cam_dome_stairs": {"pos": [8.2, 9.351, -6.35], "normal": [0, -1, 0], "size": [0.14, 0.14]}}, "cameras": [{"id": "cam_01", "kind": "h8c", "label": "CAM 01 · Cổng Chính & Đường", "pos": [-0.3781, 2.38, 3.0618], "target": [3.8844, 0.3, 6.6473], "feed": "cam_feed_1.jpg"}, {"id": "cam_02", "kind": "h8c", "label": "CAM 02 · Sân Đỗ Ô Tô & Cổng", "pos": [-0.95, 2.15, -0.4], "target": [4.8, 0.4, 3.8], "feed": "cam_feed_2.jpg"}, {"id": "cam_03", "kind": "h8c", "label": "CAM 03 · Hành Lang Hông Trái", "pos": [-0.45, 2.85, -8.6], "target": [-1.5, 0.5, -2.0], "feed": null}, {"id": "cam_04", "kind": "h8c", "label": "CAM 04 · Sân Vườn Sau Ông Bà", "pos": [9.35, 2.85, -8.05], "target": [11.6, 0.4, -10.6], "feed": "cam_feed_5.jpg"}, {"id": "cam_05", "kind": "h8c", "label": "CAM 05 · Hồ Cá Koi & Sân Phải", "pos": [13.3, 2.45, 0.35], "target": [10.2, 0.0, 3.8], "feed": null}, {"id": "cam_06", "kind": "h8c", "label": "CAM 06 · Ban Công Cong Lầu 1", "pos": [4.5, 6.95, -1.35], "target": [6.0, 0.5, 4.5], "feed": null}, {"id": "cam_07", "kind": "dome", "label": "CAM 07 · Hiên Trước & Cửa D1", "pos": [5.1, 3.45, -2.25], "target": [7.2, 1.1, -3.0], "feed": "cam_feed_3.jpg"}, {"id": "cam_08", "kind": "dome", "label": "CAM 08 · Phòng Khách & Bàn Ăn", "pos": [4.65, 3.98, -6.85], "target": [7.6, 1.1, -4.4], "feed": "cam_feed_4.jpg"}, {"id": "cam_09", "kind": "dome", "label": "CAM 09 · Bếp & Kho AI Hub", "pos": [1.15, 3.98, -8.15], "target": [3.5, 1.2, -10.8], "feed": null}, {"id": "cam_10", "kind": "dome", "label": "CAM 10 · Hành Lang Thông Tầng L1", "pos": [8.2, 9.351, -6.35], "target": [5.6, 5.1, -8.2], "feed": "cam_feed_6.jpg"}], "gateSlideVec": [-3.7651, 0.0, -1.017], "gateOrigin": [2.1444, 0.6, 3.9814], "fenceAngle": -0.2638, "rooms": {"gate": {"name": "Cổng & Sân Trước", "pos": [2.3164, 0.0, 7.4668], "look": [6.75, 1.6, -3.0], "floorY": -0.4}, "living": {"name": "Phòng Khách", "pos": [5.65, 0.0, -4.45], "look": [8.5, 1.48, -3.7], "floorY": 0.0}, "ongba": {"name": "★ Phòng Ông Bà", "pos": [10.85, 0.0, -5.15], "look": [13.2, 1.15, -5.6], "floorY": 0.0}, "kitchen": {"name": "Bếp & Kho AI Hub", "pos": [2.45, 0.0, -9.35], "look": [0.5, 1.1, -9.8], "floorY": 0.0}, "stairs": {"name": "Cầu Thang Lầu 1", "pos": [6.85, 4.2, -6.25], "look": [7.4, 5.7, -7.6], "floorY": 4.2}, "master": {"name": "Master Gác Xép", "pos": [10.85, 4.2, -4.35], "look": [11.6, 5.8, -7.0], "floorY": 4.2}}};
-const GLB_URL    = "assets/glb/TuNghiaHouse_V7_CyclesBaked.glb";
-const SKY_URL    = "assets/sky/sky_day_2k.jpg";
-const HUMAN_URLS = {"human_front": "assets/human/human_front.png", "human_back": "assets/human/human_back.png", "human_left": "assets/human/human_left.png", "human_right": "assets/human/human_right.png", "human_back_l": "assets/human/human_back_l.png", "human_back_r": "assets/human/human_back_r.png"};
-const PROD_IMG   = {"wallpad": "assets/products/wallpad.png", "sos_dsb": "assets/products/sos_dsb.png", "ai_hub": "assets/products/ai_hub.png", "nvr": "assets/products/nvr.png", "motor_dea": "assets/products/motor_dea.png", "basip": "assets/products/basip.png", "smart_lock": "assets/products/smart_lock.png", "switch_4": "assets/products/switch_4.png", "radar": "assets/products/radar.png", "cam_dome": "assets/products/cam_dome.png", "cam_h8c": "assets/products/cam_h8c.png", "wifi_ap": "assets/products/wifi_ap.png", "ir_hub": "assets/products/ir_hub.png", "cable_loa": "assets/products/cable_loa.png"};
-const GAL_IMG    = {"wallpad": [{"url": "assets/products/wallpad.png", "cap": "Mặt trước chính hãng"}, {"url": "assets/gallery/wallpad_2.jpg", "cap": "Thông số & Góc thực tế"}], "ai_hub": [{"url": "assets/products/ai_hub.png", "cap": "AI Hub 3.1 (3 anten)"}, {"url": "assets/gallery/ai_hub_2.png", "cap": "Góc nghiêng chính hãng"}, {"url": "assets/gallery/ai_hub_3.jpg", "cap": "Thông số LUMI 2026"}, {"url": "assets/products/nvr.png", "cap": "Đầu ghi Hikvision NVR 16K"}, {"url": "assets/gallery/nvr_2.png", "cap": "Cổng kết nối sau NVR"}], "motor_dea": [{"url": "assets/products/motor_dea.png", "cap": "Motor DEA LIVI6/24"}, {"url": "assets/gallery/motor_dea_2.jpg", "cap": "Bánh răng thép & phụ kiện"}], "basip": [{"url": "assets/products/basip.png", "cap": "Chuông Camera BasIP AV-06M"}, {"url": "assets/gallery/basip_2.png", "cap": "Góc nghiêng vỏ nhôm IP65"}], "smart_lock": [{"url": "assets/products/smart_lock.png", "cap": "Khóa vân tay LUMI LM-W1/B"}, {"url": "assets/gallery/smart_lock_2.jpg", "cap": "Bản vẽ & 6 phương thức mở"}], "switch_4": [{"url": "assets/products/switch_4.png", "cap": "Công tắc kính Luto 4 nút"}, {"url": "assets/gallery/switch_luto_3.jpg", "cap": "Lắp thực tế trên tường"}, {"url": "assets/gallery/switch_luto_2.jpg", "cap": "Cấu tạo 6 lớp bên trong"}], "radar": [{"url": "assets/products/radar.png", "cap": "Cảm biến hiện diện Radar 220V"}, {"url": "assets/gallery/radar_2.jpg", "cap": "Thông số kỹ thuật LUMI"}], "cam_h8c": [{"url": "assets/products/cam_h8c.png", "cap": "EZVIZ H8c 4MP xoay 360°"}, {"url": "assets/gallery/cam_h8c_2.jpg", "cap": "Góc quan sát thực tế"}], "cam_dome": [{"url": "assets/products/cam_dome.png", "cap": "Hikvision IP Dome PoE IP67"}], "wifi_ap": [{"url": "assets/products/wifi_ap.png", "cap": "Ruijie RG-RAP2200(E) mặt trước"}, {"url": "assets/gallery/wifi_ap_2.png", "cap": "2 cổng LAN Gigabit phía sau"}], "sos_dsb": [{"url": "assets/products/sos_dsb.png", "cap": "Cảm biến chế nút SOS LM-DSB"}], "ir_hub": [{"url": "assets/products/ir_hub.png", "cap": "Bộ điều khiển hồng ngoại IR 360°"}], "cable_loa": [{"url": "assets/products/cable_loa.png", "cap": "Cáp loa Alantek Mỹ chống nhiễu"}]};
-const CAM_IMG    = {"cam_feed_1.jpg": "assets/cams/cam_feed_1.jpg", "cam_feed_2.jpg": "assets/cams/cam_feed_2.jpg", "cam_feed_3.jpg": "assets/cams/cam_feed_3.jpg", "cam_feed_4.jpg": "assets/cams/cam_feed_4.jpg", "cam_feed_5.jpg": "assets/cams/cam_feed_5.jpg", "cam_feed_6.jpg": "assets/cams/cam_feed_6.jpg", "cam_feed_basip.jpg": "assets/cams/cam_feed_basip.jpg"};
+const SCENE_META  = {"devices": {"wallpad": {"pos": [8.538, 1.48, -3.47], "normal": [-1, 0, 0], "size": [0.246, 0.178]}, "switch_luto": {"pos": [4.35, 1.26, -7.388], "normal": [0, 0, 1], "size": [0.125, 0.08]}, "switch_ongba": {"pos": [13.288, 1.05, -4.02], "normal": [-1, 0, 0], "size": [0.125, 0.08]}, "switch_master": {"pos": [11.05, 5.16, -7.278], "normal": [0, 0, 1], "size": [0.125, 0.08]}, "switch_stairs": {"pos": [8.898, 5.46, -5.75], "normal": [-1, 0, 0], "size": [0.125, 0.08]}, "sos_bed": {"pos": [13.288, 1.02, -6.46], "normal": [-1, 0, 0], "size": [0.09, 0.09]}, "sos_wc": {"pos": [9.85, 1.08, -7.388], "normal": [0, 0, 1], "size": [0.09, 0.09]}, "ai_hub": {"pos": [4.0, 1.5, -11.35], "normal": [0, 0, 1], "size": [0.24, 0.18]}, "nvr": {"pos": [4.0, 1.165, -11.31], "normal": [0, 0, 1], "size": [0.32, 0.08]}, "smart_lock": {"pos": [7.18, 1.06, -3.04], "normal": [0, 0, 1], "size": [0.1, 0.38]}, "ac_living": {"pos": [8.68, 3.2, -6.35], "normal": [-1, 0, 0], "size": [0.96, 0.3]}, "ac_ongba": {"pos": [11.85, 3.28, -3.34], "normal": [0, 0, -1], "size": [0.94, 0.3]}, "tv_living": {"pos": [7.0, 1.5, -10.34], "normal": [0, 0, 1], "size": [1.46, 0.84]}, "ir_hub_living": {"pos": [7.75, 0.955, -10.22], "normal": [0, 1, 0], "size": [0.09, 0.09]}, "ir_hub_ongba": {"pos": [12.95, 0.515, -6.5], "normal": [0, 1, 0], "size": [0.09, 0.09]}, "wifi_ap1": {"pos": [10.65, 3.97, -4.15], "normal": [0, -1, 0], "size": [0.21, 0.21]}, "wifi_ap2": {"pos": [7.45, 9.505, -6.75], "normal": [0, -1, 0], "size": [0.21, 0.21]}, "radar_living": {"pos": [7.45, 3.975, -6.55], "normal": [0, -1, 0], "size": [0.1, 0.1]}, "radar_kitchen": {"pos": [2.35, 3.975, -8.85], "normal": [0, -1, 0], "size": [0.1, 0.1]}, "radar_stairs": {"pos": [8.88, 6.835, -6.15], "normal": [0, -1, 0], "size": [0.1, 0.1]}, "basip": {"pos": [4.6465, 1.0, 4.9763], "normal": [-0.2608, 0, 0.9654], "size": [0.11, 0.2]}, "motor_dea": {"pos": [0.0107, -0.16, 3.1564], "normal": [-0.2608, 0, 0.9654], "size": [0.34, 0.38]}, "garden_auto": {"pos": [11.2, -0.15, 3.2], "normal": [0, 1, 0], "size": [0.6, 0.6]}, "cable_loa": {"pos": [2.25, 3.98, -5.15], "normal": [0, -1, 0], "size": [0.3, 0.3]}, "cam_h8c": {"pos": [-0.3781, 2.38, 3.0618], "normal": [0, 0, 1], "size": [0.14, 0.2]}, "cam_dome_living": {"pos": [4.65, 3.98, -6.85], "normal": [0, -1, 0], "size": [0.14, 0.14]}, "cam_dome_stairs": {"pos": [8.2, 9.351, -6.35], "normal": [0, -1, 0], "size": [0.14, 0.14]}}, "cameras": [{"id": "cam_01", "kind": "h8c", "label": "CAM 01 · Cổng Chính & Đường", "pos": [-0.3781, 2.38, 3.0618], "target": [3.8844, 0.3, 6.6473], "feed": "cam_feed_1.jpg"}, {"id": "cam_02", "kind": "h8c", "label": "CAM 02 · Sân Đỗ Ô Tô & Cổng", "pos": [-0.95, 2.15, -0.4], "target": [4.8, 0.4, 3.8], "feed": "cam_feed_2.jpg"}, {"id": "cam_03", "kind": "h8c", "label": "CAM 03 · Hành Lang Hông Trái", "pos": [-0.45, 2.85, -8.6], "target": [-1.5, 0.5, -2.0], "feed": null}, {"id": "cam_04", "kind": "h8c", "label": "CAM 04 · Sân Vườn Sau Ông Bà", "pos": [9.35, 2.85, -8.05], "target": [11.6, 0.4, -10.6], "feed": "cam_feed_5.jpg"}, {"id": "cam_05", "kind": "h8c", "label": "CAM 05 · Hồ Cá Koi & Sân Phải", "pos": [13.3, 2.45, 0.35], "target": [10.2, 0.0, 3.8], "feed": null}, {"id": "cam_06", "kind": "h8c", "label": "CAM 06 · Ban Công Cong Lầu 1", "pos": [4.5, 6.95, -1.35], "target": [6.0, 0.5, 4.5], "feed": null}, {"id": "cam_07", "kind": "dome", "label": "CAM 07 · Hiên Trước & Cửa D1", "pos": [5.1, 3.45, -2.25], "target": [7.2, 1.1, -3.0], "feed": "cam_feed_3.jpg"}, {"id": "cam_08", "kind": "dome", "label": "CAM 08 · Phòng Khách & Bàn Ăn", "pos": [4.65, 3.98, -6.85], "target": [7.6, 1.1, -4.4], "feed": "cam_feed_4.jpg"}, {"id": "cam_09", "kind": "dome", "label": "CAM 09 · Bếp & Kho AI Hub", "pos": [1.15, 3.98, -8.15], "target": [3.5, 1.2, -10.8], "feed": null}, {"id": "cam_10", "kind": "dome", "label": "CAM 10 · Hành Lang Thông Tầng L1", "pos": [8.2, 9.351, -6.35], "target": [5.6, 5.1, -8.2], "feed": "cam_feed_6.jpg"}], "gateSlideVec": [-3.7651, 0.0, -1.017], "gateOrigin": [2.1444, 0.6, 3.9814], "fenceAngle": -0.2638, "rooms": {"gate": {"name": "Cổng & Sân Trước", "pos": [2.3164, 0.0, 7.4668], "look": [6.75, 1.6, -3.0], "floorY": -0.4}, "living": {"name": "Phòng Khách", "pos": [5.65, 0.0, -4.45], "look": [8.5, 1.48, -3.7], "floorY": 0.0}, "ongba": {"name": "★ Phòng Ông Bà", "pos": [10.85, 0.0, -5.15], "look": [13.2, 1.15, -5.6], "floorY": 0.0}, "kitchen": {"name": "Bếp & Kho AI Hub", "pos": [2.45, 0.0, -9.35], "look": [0.5, 1.1, -9.8], "floorY": 0.0}, "stairs": {"name": "Cầu Thang Lầu 1", "pos": [6.85, 4.2, -6.25], "look": [7.4, 5.7, -7.6], "floorY": 4.2}, "master": {"name": "Master Gác Xép", "pos": [10.85, 4.2, -4.35], "look": [11.6, 5.8, -7.0], "floorY": 4.2}}};
+const GLB_URL     = "assets/glb/TuNghiaHouse_V7_CyclesBaked.glb";
+const SKY_URL     = "assets/sky/sky_day_2k.jpg";
+const ONGBA_URLS  = {"ong_front": "assets/ongba/ong_front.png", "ong_back": "assets/ongba/ong_back.png", "ong_left": "assets/ongba/ong_left.png", "ong_right": "assets/ongba/ong_right.png", "ba_front": "assets/ongba/ba_front.png", "ba_back": "assets/ongba/ba_back.png", "ba_left": "assets/ongba/ba_left.png", "ba_right": "assets/ongba/ba_right.png"};
+const CONCEPT_IMG = {"living": "assets/concept/concept_living.jpg", "ongba": "assets/concept/concept_ongba_night.jpg", "kitchen": "assets/concept/concept_kitchen.jpg", "exterior": "assets/concept/concept_exterior.jpg", "master": "assets/concept/concept_master.jpg"};
+const PROD_IMG    = {"wallpad": "assets/products/wallpad.png", "sos_dsb": "assets/products/sos_dsb.png", "ai_hub": "assets/products/ai_hub.png", "nvr": "assets/products/nvr.png", "motor_dea": "assets/products/motor_dea.png", "basip": "assets/products/basip.png", "smart_lock": "assets/products/smart_lock.png", "switch_4": "assets/products/switch_4.png", "radar": "assets/products/radar.png", "cam_dome": "assets/products/cam_dome.png", "cam_h8c": "assets/products/cam_h8c.png", "wifi_ap": "assets/products/wifi_ap.png", "ir_hub": "assets/products/ir_hub.png", "cable_loa": "assets/products/cable_loa.png"};
+const GAL_IMG     = {"wallpad": [{"url": "assets/products/wallpad.png", "cap": "Mặt trước chính hãng"}, {"url": "assets/gallery/wallpad_2.jpg", "cap": "Thông số & Góc thực tế"}], "ai_hub": [{"url": "assets/products/ai_hub.png", "cap": "AI Hub 3.1 (3 anten)"}, {"url": "assets/gallery/ai_hub_2.png", "cap": "Góc nghiêng chính hãng"}, {"url": "assets/gallery/ai_hub_3.jpg", "cap": "Thông số LUMI 2026"}, {"url": "assets/products/nvr.png", "cap": "Đầu ghi Hikvision NVR 16K"}, {"url": "assets/gallery/nvr_2.png", "cap": "Cổng kết nối sau NVR"}], "motor_dea": [{"url": "assets/products/motor_dea.png", "cap": "Motor DEA LIVI6/24"}, {"url": "assets/gallery/motor_dea_2.jpg", "cap": "Bánh răng thép & phụ kiện"}], "basip": [{"url": "assets/products/basip.png", "cap": "Chuông Camera BasIP AV-06M"}, {"url": "assets/gallery/basip_2.png", "cap": "Góc nghiêng vỏ nhôm IP65"}], "smart_lock": [{"url": "assets/products/smart_lock.png", "cap": "Khóa vân tay LUMI LM-W1/B"}, {"url": "assets/gallery/smart_lock_2.jpg", "cap": "Bản vẽ & 6 phương thức mở"}], "switch_4": [{"url": "assets/products/switch_4.png", "cap": "Công tắc kính Luto 4 nút"}, {"url": "assets/gallery/switch_luto_3.jpg", "cap": "Lắp thực tế trên tường"}, {"url": "assets/gallery/switch_luto_2.jpg", "cap": "Cấu tạo 6 lớp bên trong"}], "radar": [{"url": "assets/products/radar.png", "cap": "Cảm biến hiện diện Radar 220V"}, {"url": "assets/gallery/radar_2.jpg", "cap": "Thông số kỹ thuật LUMI"}], "cam_h8c": [{"url": "assets/products/cam_h8c.png", "cap": "EZVIZ H8c 4MP xoay 360°"}, {"url": "assets/gallery/cam_h8c_2.jpg", "cap": "Góc quan sát thực tế"}], "cam_dome": [{"url": "assets/products/cam_dome.png", "cap": "Hikvision IP Dome PoE IP67"}], "wifi_ap": [{"url": "assets/products/wifi_ap.png", "cap": "Ruijie RG-RAP2200(E) mặt trước"}, {"url": "assets/gallery/wifi_ap_2.png", "cap": "2 cổng LAN Gigabit phía sau"}], "sos_dsb": [{"url": "assets/products/sos_dsb.png", "cap": "Cảm biến chế nút SOS LM-DSB"}], "ir_hub": [{"url": "assets/products/ir_hub.png", "cap": "Bộ điều khiển hồng ngoại IR 360°"}], "cable_loa": [{"url": "assets/products/cable_loa.png", "cap": "Cáp loa Alantek Mỹ chống nhiễu"}]};
+const CAM_IMG     = {"cam_feed_1.jpg": "assets/cams/cam_feed_1.jpg", "cam_feed_2.jpg": "assets/cams/cam_feed_2.jpg", "cam_feed_3.jpg": "assets/cams/cam_feed_3.jpg", "cam_feed_4.jpg": "assets/cams/cam_feed_4.jpg", "cam_feed_5.jpg": "assets/cams/cam_feed_5.jpg", "cam_feed_6.jpg": "assets/cams/cam_feed_6.jpg", "cam_feed_basip.jpg": "assets/cams/cam_feed_basip.jpg"};
 
 /* =========================================================
    1. MASTER DEVICE DATA WITH CATEGORY FILTERS (ANH SAN REQUESTED!)
@@ -737,13 +866,13 @@ const DEVICES = {
 };
 
 const DEMOS_LIST = [
-  { id:'gate',   ico:'🔔', title:'Khách Bấm Chuông → Mở Cổng Trượt 3D',  sub:'Xem người thật trên Wallpad 10.1" & bấm mở cổng chạy thật', simple:'Có khách tới cổng → thấy mặt khách trên màn hình → bấm 1 nút cổng tự trượt mở' },
-  { id:'lock',   ico:'🔐', title:'Khóa Vân Tay D1 → Bật TV 65" & Máy Lạnh', sub:'Mở cửa D1 → Đèn sáng, TV 65" phát hình & Điều hòa mở cánh phà mát', simple:'Chạm tay mở cửa chính → đèn phòng khách, tivi và máy lạnh 27°C tự động bật đón về' },
-  { id:'sos',    ico:'🚨', title:'Nút SOS Ông Bà → Sáng Nhà & Gọi Con',   sub:'Nhấn nút đỏ đầu giường / WC 02 → còi hú + iPhone đổ chuông', simple:'Ông bà bấm nút đỏ khi cần giúp → đèn cả nhà bật sáng, chuông kêu và gọi ngay cho con cháu' },
-  { id:'cams',   ico:'📷', title:'Xem 10 Camera Khắp Nhà + AI Chống Trộm', sub:'Hiện góc quay 10 cam + App iPhone xem 6 góc HD 720p trực tiếp', simple:'Xem 10 camera quanh sân và trong nhà trên điện thoại, tự phân biệt người lạ với chó mèo' },
-  { id:'night',  ico:'🌙', title:'Đi Vệ Sinh Đêm (Radar + Đèn + Điều Hòa)',sub:'02:15 đêm người bước đi → đèn tự sáng dịu + máy lạnh 27°C', simple:'Nửa đêm ông bà thức dậy đi vệ sinh → đèn hành lang tự sáng dịu nhẹ, không cần mò công tắc' },
-  { id:'garden', ico:'💧', title:'Tưới Sân Vườn Tự Động 24V (Hồ Koi)',    sub:'Đúng 06:30 sáng tự phun nước hồ Koi & vườn sau', simple:'Đúng giờ sáng chiều vòi nước tự tưới cây sân trước và vườn sau, ông bà không phải kéo vòi' },
-  { id:'wifi',   ico:'📶', title:'WiFi Mesh 2 Tầng & Hạ Tầng Chờ Loa/Rèm', sub:'Xem vùng phủ sóng 2 cục Ruijie ốp trần & dây chờ âm trần', simple:'Sóng WiFi mạnh đều từ tầng trệt lên lầu 1, gọi Zalo hình không bao giờ bị đứng' }
+  { id:'night',  ico:'🌙', title:'Bà Nội Đi Vệ Sinh Đêm 02:15 (Radar + Đèn)', sub:'Trời tối đen thật → Bà bước đi → Radar tự bật đèn dịu chống ngã → quay lại đèn tự tắt', simple:'Nửa đêm Bà thức dậy đi vệ sinh → đèn dẫn lối tự sáng dịu 30%, đi xong về giường đèn tự tắt' },
+  { id:'sos',    ico:'🚨', title:'Nút SOS Ông Bà → Sáng Nhà & Gọi Con',     sub:'Bà nhấn nút đỏ đầu giường / WC 02 → cả nhà bật sáng, Ông chạy sang & iPhone đổ chuông 4G', simple:'Ông bà bấm nút đỏ khi cần giúp → đèn cả nhà bật sáng, chuông hú và gọi thẳng cho con cháu' },
+  { id:'gate',   ico:'🔔', title:'Khách Bấm Chuông → Ông Nội Mở Cổng 5m',   sub:'Khách gọi BasIP → Ông Nội ra Wallpad 10.1" xem mặt & bấm trượt mở cổng 5m thật trên 3D', simple:'Có khách tới cổng → Ông xem mặt khách trên màn hình tủ sách → bấm 1 nút cổng tự trượt mở' },
+  { id:'lock',   ico:'🔐', title:'Ông Bà Về Nhà (Khóa D1 + TV 65" + AC)',   sub:'Ông Bà mở khóa vân tay Cửa D1 → bước vào nhà → Đèn, TV 65" & Máy lạnh 26°C tự bật đón về', simple:'Ông bà chạm vân tay mở cửa chính → bước vô là đèn, tivi và máy lạnh tự bật sẵn mát mẻ' },
+  { id:'garden', ico:'💧', title:'Tưới Sân Vườn Tự Động 24V (Hồ Koi)',      sub:'06:30 sáng Ông Nội ra hiên ngắm vòi 24V tự tưới hồ Koi & vườn sau không cần kéo ống', simple:'Đúng giờ sáng chiều vòi nước tự tưới cây sân trước và vườn sau, ông bà không phải kéo vòi' },
+  { id:'cams',   ico:'📷', title:'Xem 10 Camera Khắp Nhà + AI Chống Trộm',   sub:'Hiện góc quay 10 cam + App iPhone xem 6 góc HD 720p trực tiếp phân biệt người vs chó mèo', simple:'Xem 10 camera quanh sân và trong nhà trên điện thoại, tự phân biệt người lạ với chó mèo' },
+  { id:'wifi',   ico:'📶', title:'WiFi Mesh 2 Tầng & Hạ Tầng Chờ Loa/Rèm',  sub:'Xem vùng phủ sóng 2 cục Ruijie ốp trần & dây chờ âm trần (phần chưa gồm Loa/Motor rèm)', simple:'Sóng WiFi mạnh đều từ tầng trệt lên lầu 1, gọi Zalo hình với con cháu mượt mà' }
 ];
 
 /* =========================================================
@@ -851,20 +980,23 @@ let animGate, animGear, animDoor, animOBDoor, animAcLiv, animAcOb, animFans = []
 let gateBasePos = new THREE.Vector3();
 let gateCur = 0, doorCur = 0, obDoorCur = 0, acLivCur = 0, acObCur = 0;
 
-let skyMesh, skyMat, sunLight, hemiLight, tvGlowLight;
+let skyMesh, skyMat, sunLight, hemiLight, tvGlowLight, sunVisual, moonVisual, starField;
 const roomLightRigs = {}; // { living: { pt, bulbs[] }, ... }
-let camMode = 'orbit', cutawayMode = 'full', timeOfDay = 'day';
+let camMode = 'orbit', cutawayMode = 'full', timeOfDay = 'day', realDarkNight = false;
 let showSurfaceFrames = true, showCamCones = false;
 
-// Real Photo 6-Angle Human Avatar (1.68m — Anh San's exact photo!)
-let humanRig, humanPlane, humanMat, humanTex = {};
-const player = { x: 5.65, y: 0.0, z: -4.45, yaw: -1.10, pitch: -0.04, facingYaw: 0.4, walking: false };
+// 1st-Person POV Navigator (NO GTA player model!)
+const player = { x: 6.15, y: 0.0, z: -4.25, yaw: -0.18, pitch: -0.02, walking: false };
 const keys = {};
 let lookDrag = false, lastPtrX = 0, lastPtrY = 0;
 let joyVec = { x: 0, y: 0 };
 
-// Animated environment entities
-let birds = [], koiFish = [], acMistLiv, acMistOb;
+// 2 Living Autonomous Vietnamese Grandparents (Ông Nội 1.66m & Bà Nội 1.56m!)
+const actors = { ong: null, ba: null };
+let demoActorsLocked = false;
+
+// Animated environment entities (Sun, Moon, Birds, Koi, Sparse Quiet Countryside Traffic!)
+let birds = [], koiFish = [], trafficVehicles = [], acMistLiv, acMistOb;
 let camConesGroup, wifiRingsGroup, sprinklerGroup, signalGroup, frameGroup;
 let sprinklerDrops = [], activePulses = [];
 let raycaster = new THREE.Raycaster(), ptrNDC = new THREE.Vector2();
@@ -876,13 +1008,13 @@ let camAnim = null;
 let activeDevKey = null, activeDemoId = null, demoTimers = [];
 
 const ROOM_CAM = {
-  overview: { pos:[19.2, 8.6, 17.5], tgt:[6.5, 2.5, -3.8], av:[6.5, -0.4, 2.5, 0] },
-  gate:     { pos:[10.6, 2.8, 10.6], tgt:[5.5, 1.0, 3.6],  av:[6.5, -0.4, 6.2, 0.2] },
-  living:   { pos:[4.6, 2.0, -4.6],  tgt:[7.8, 1.4, -5.8], av:[5.65, 0.0, -4.45, -1.1] },
-  ongba:    { pos:[10.1, 1.85,-5.8], tgt:[12.8, 1.15,-4.7],av:[10.9, 0.0, -5.1, -1.55] },
-  kitchen:  { pos:[2.8, 1.9, -8.6],  tgt:[0.45, 1.05,-9.8],av:[2.35, 0.0, -9.4, 1.55] },
-  stairs:   { pos:[7.5, 6.3, -4.6],  tgt:[6.2, 4.9, -8.6], av:[6.7, 4.2, -6.2, 0.4] },
-  master:   { pos:[9.7, 6.0, -3.8],  tgt:[11.5, 5.4, -6.8],av:[10.9, 4.2, -4.4, 0.0] }
+  overview: { pos:[19.2, 8.6, 17.5], tgt:[6.5, 2.5, -3.8], av:[6.5, -0.4, 2.8, 0.0], concept:'exterior' },
+  gate:     { pos:[10.6, 2.8, 10.6], tgt:[5.5, 1.0, 3.6],  av:[6.5, -0.4, 6.2, 0.2], concept:'exterior' },
+  living:   { pos:[4.7, 1.85, -4.1], tgt:[7.2, 1.45, -8.5],av:[6.15, 0.0, -4.25, -0.18], concept:'living' },
+  ongba:    { pos:[10.1, 1.85,-4.2], tgt:[12.2, 1.15,-5.7],av:[10.4, 0.0, -4.6, -1.25], concept:'ongba' },
+  kitchen:  { pos:[2.8, 1.9, -8.6],  tgt:[0.45, 1.05,-9.8],av:[2.35, 0.0, -9.4, 1.55], concept:'kitchen' },
+  stairs:   { pos:[7.5, 6.3, -4.6],  tgt:[6.2, 4.9, -8.6], av:[6.7, 4.2, -6.2, 0.4], concept:'living' },
+  master:   { pos:[9.7, 6.0, -3.8],  tgt:[11.5, 5.4, -6.8],av:[10.9, 4.2, -4.4, 0.0], concept:'master' }
 };
 
 function init3D(){
@@ -937,8 +1069,8 @@ function init3D(){
 
   // REAL INTERACTIVE 3D ROOM LIGHTS + VISIBLE CEILING DOWNLIGHT BULBS!
   buildRoomLightRigs();
-  tvGlowLight = new THREE.PointLight(0x7CCBFF, 0.0, 6.0, 1.5);
-  tvGlowLight.position.set(6.75, 1.55, -8.8);
+  tvGlowLight = new THREE.PointLight(0x7CCBFF, 0.0, 6.2, 1.5);
+  tvGlowLight.position.set(7.00, 1.50, -9.85);
   scene.add(tvGlowLight);
 
   camConesGroup = new THREE.Group(); camConesGroup.visible = false; scene.add(camConesGroup);
@@ -947,8 +1079,9 @@ function init3D(){
   signalGroup = new THREE.Group(); scene.add(signalGroup);
   frameGroup = new THREE.Group(); frameGroup.visible = showSurfaceFrames; scene.add(frameGroup);
 
-  buildRealPhotoHuman(texLoader);
+  buildGrandparents(texLoader);
   buildLivingSkyBirdsAndKoi();
+  buildVillageTraffic();
   buildACCoolMist();
   buildCamCones();
   buildWifiRings();
@@ -1057,23 +1190,27 @@ function toggleAllLights(on){
 }
 
 function applyLightingState(){
-  const mult = timeOfDay === 'day' ? 0.55 : (timeOfDay === 'sunset' ? 1.25 : 1.75);
+  const mult = timeOfDay === 'day' ? 0.55 : (timeOfDay === 'sunset' ? 1.25 : (realDarkNight ? 2.15 : 1.75));
   Object.entries(roomLightRigs).forEach(([k, rig]) => {
     const on = STATE.lights[k];
     rig.pt.intensity = on ? rig.base * mult : 0.0;
     rig.bulbs.forEach(b => {
-      b.material.color.setHex(on ? 0xFFF2C6 : 0x333333);
+      b.material.color.setHex(on ? 0xFFF2C6 : 0x262626);
       b.visible = !(cutawayMode === 'gnd' && k === 'level1');
     });
   });
-  // Update Baked Interior brightness subtly when ALL indoor lights are turned OFF so turning lights OFF is unmistakably visible even during daytime!
   const anyOn = STATE.lights.living || STATE.lights.ongba || STATE.lights.kitchen;
-  const baseEm = timeOfDay === 'day' ? 0.86 : (timeOfDay === 'sunset' ? 0.62 : 0.36);
-  const gndEm = anyOn ? baseEm : (timeOfDay === 'day' ? 0.44 : 0.14);
+  let gndEm;
+  if(realDarkNight){
+    // Authentic 02:15 AM pitch-dark room that unmistakably illuminates warmly when Radar/Luto turns lights ON!
+    gndEm = anyOn ? 0.34 : 0.08;
+  } else {
+    const baseEm = timeOfDay === 'day' ? 0.86 : (timeOfDay === 'sunset' ? 0.62 : 0.34);
+    gndEm = anyOn ? baseEm : (timeOfDay === 'day' ? 0.44 : 0.11);
+  }
   if(bakeMeshes.BAKE_GROUND?.material)   bakeMeshes.BAKE_GROUND.material.emissiveIntensity = gndEm;
   if(bakeMeshes.BAKE_FURN_GND?.material) bakeMeshes.BAKE_FURN_GND.material.emissiveIntensity = gndEm;
-  if(bakeMeshes.BAKE_LEVEL1?.material)   bakeMeshes.BAKE_LEVEL1.material.emissiveIntensity = STATE.lights.level1 ? baseEm : baseEm * 0.45;
-  // Redraw 3D Luto 4-gang switches to show glowing amber/cyan status!
+  if(bakeMeshes.BAKE_LEVEL1?.material)   bakeMeshes.BAKE_LEVEL1.material.emissiveIntensity = realDarkNight ? 0.09 : (STATE.lights.level1 ? (timeOfDay==='day'?0.86:0.55) : 0.16);
   ['switch_luto','switch_ongba','switch_master','switch_stairs'].forEach(sk => {
     if(liveScreens[sk]) liveScreens[sk].draw('sync');
   });
@@ -1096,8 +1233,8 @@ function buildACCoolMist(){
     }
     g.visible = false; scene.add(g); return g;
   }
-  // Living AC faces -X (Three.js -x); Ong Ba AC faces +Y_b (Three.js -z)
-  acMistLiv = makeMist(8.62, 3.04, -4.40, -Math.PI/2);
+  // Living AC at Y_b=6.35 (Three.js z=-6.35) faces -X; Ong Ba AC faces +Y_b (-z)
+  acMistLiv = makeMist(8.62, 3.08, -6.35, -Math.PI/2);
   acMistOb  = makeMist(11.85, 3.14, -3.38, Math.PI);
 }
 
@@ -1145,90 +1282,248 @@ function stepACTemp(which, delta){
 }
 
 /* =========================================================
-   7. ANH SAN'S EXACT PHOTOGRAPHED MAN AS 6-ANGLE 1.68M GTA CHARACTER!
+   7. 2 LIVING AUTONOMOUS VIETNAMESE GRANDPARENTS (ÔNG NỘI & BÀ NỘI!)
    ========================================================= */
-function buildRealPhotoHuman(texLoader){
-  Object.entries(HUMAN_URLS).forEach(([k, url]) => {
-    const t = texLoader.load(url);
+function makeNameTagSprite(text, bgCol){
+  const cv = document.createElement('canvas'); cv.width = 280; cv.height = 68;
+  const c = cv.getContext('2d');
+  c.fillStyle = bgCol;
+  c.beginPath(); c.roundRect(10, 8, 260, 50, 25); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3; c.stroke();
+  c.fillStyle = '#FFFFFF'; c.font = '800 28px sans-serif'; c.textAlign = 'center';
+  c.fillText(text, 140, 43);
+  const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+  sp.scale.set(0.72, 0.175, 1);
+  return sp;
+}
+
+function createGrandparentActor(texLoader, prefix, label, heightM, tagCol, homeWaypoints){
+  const views = {};
+  ['front','back','left','right'].forEach(v => {
+    const t = texLoader.load(ONGBA_URLS[prefix + '_' + v]);
     t.encoding = THREE.sRGBEncoding;
     t.minFilter = THREE.LinearMipmapLinearFilter;
     t.magFilter = THREE.LinearFilter;
-    humanTex[k] = t;
+    views[v] = t;
   });
-  humanRig = new THREE.Group();
-  // Soft realistic elliptical ground shadow underneath sneakers
+  const rig = new THREE.Group();
   const sCv = document.createElement('canvas'); sCv.width = 128; sCv.height = 128;
   const sc = sCv.getContext('2d');
-  const g = sc.createRadialGradient(64,64,8,64,64,58);
+  const g = sc.createRadialGradient(64,64,8,64,64,56);
   g.addColorStop(0,'rgba(0,0,0,0.42)'); g.addColorStop(1,'rgba(0,0,0,0)');
   sc.fillStyle = g; sc.fillRect(0,0,128,128);
   const shMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.74, 0.56),
+    new THREE.PlaneGeometry(0.72, 0.54),
     new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sCv), transparent: true, depthWrite: false })
   );
-  shMesh.rotation.x = -Math.PI/2; shMesh.position.y = 0.014;
-  humanRig.add(shMesh);
+  shMesh.rotation.x = -Math.PI/2; shMesh.position.y = 0.015;
+  rig.add(shMesh);
 
-  humanMat = new THREE.MeshBasicMaterial({
-    map: humanTex.human_back, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide
-  });
-  // Exact 1.68m real adult height (aspect 512x1024 = 0.84m x 1.68m!)
-  humanPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 1.68), humanMat);
-  humanPlane.position.y = 0.84;
-  humanRig.add(humanPlane);
-  humanRig.visible = false;
-  scene.add(humanRig);
+  const wM = heightM * 0.50; // exact 320x640 = 1:2 portrait aspect!
+  const mat = new THREE.MeshBasicMaterial({ map: views.front, transparent: true, alphaTest: 0.12, side: THREE.DoubleSide });
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(wM, heightM), mat);
+  plane.position.y = heightM / 2;
+  rig.add(plane);
+
+  const tag = makeNameTagSprite(label, tagCol);
+  tag.position.y = heightM + 0.18;
+  rig.add(tag);
+
+  const start = homeWaypoints[0];
+  rig.position.set(start.x, start.y || 0, start.z);
+  scene.add(rig);
+
+  return {
+    rig, plane, mat, tag, views, heightM,
+    x: start.x, y: start.y || 0, z: start.z,
+    facingYaw: 0, walking: false, speed: 0.92,
+    homeWaypoints, wpIdx: 0, pauseUntil: performance.now() + 2500,
+    scriptQueue: [], onArrive: null
+  };
 }
 
-function updateRealPhotoHumanAngle(now){
-  if(!humanRig.visible) return;
-  // Cylindrical Y-axis billboard facing camera horizontally
-  const angToCam = Math.atan2(camera.position.x - player.x, camera.position.z - player.z);
-  humanPlane.rotation.y = angToCam;
-  // Compute relative angle between where camera is looking from and where the man is facing!
-  let rel = angToCam - player.facingYaw;
-  while(rel > Math.PI) rel -= Math.PI * 2;
-  while(rel < -Math.PI) rel += Math.PI * 2;
-  const deg = rel * 180 / Math.PI;
-  let key = 'human_back';
-  if(Math.abs(deg) <= 34) key = 'human_front';
-  else if(deg > 34 && deg <= 112) key = 'human_right';
-  else if(deg > 112 && deg <= 152) key = 'human_back_r';
-  else if(deg < -34 && deg >= -112) key = 'human_left';
-  else if(deg < -112 && deg >= -152) key = 'human_back_l';
-  if(humanTex[key] && humanMat.map !== humanTex[key]){
-    humanMat.map = humanTex[key]; humanMat.needsUpdate = true;
+function buildGrandparents(texLoader){
+  actors.ong = createGrandparentActor(texLoader, 'ong', '👴 Ông Nội', 1.66, 'rgba(28,25,23,0.82)', [
+    { x: 6.45, y: 0.0, z: -1.65, pause: 4500 },  // Hiên trước ngắm hồ Koi
+    { x: 7.45, y: 0.0, z: -3.55, pause: 4000 },  // Gần Wallpad 10.1"
+    { x: 6.10, y: 0.0, z: -5.45, pause: 5500 },  // Phòng khách sofa
+    { x: 4.10, y: 0.0, z: -5.20, pause: 4000 }   // Bàn ăn
+  ]);
+  actors.ba = createGrandparentActor(texLoader, 'ba', '👵 Bà Nội', 1.56, 'rgba(181,75,39,0.86)', [
+    { x: 11.15, y: 0.0, z: -5.15, pause: 5000 }, // Phòng Ông Bà
+    { x: 7.15,  y: 0.0, z: -4.45, pause: 4200 }, // Phòng Khách
+    { x: 2.55,  y: 0.0, z: -6.45, pause: 4800 }, // Bếp & Phòng Ăn
+    { x: 6.90,  y: 0.0, z: -3.65, pause: 3800 }  // Gần cửa chính hiên
+  ]);
+}
+
+function commandActorWalk(who, pathPts, opts={}){
+  const a = actors[who]; if(!a) return;
+  if(opts.teleportFirst && pathPts.length){
+    a.x = pathPts[0].x; a.y = pathPts[0].y || 0; a.z = pathPts[0].z;
+    if(typeof opts.faceYaw === 'number') a.facingYaw = opts.faceYaw;
+    a.scriptQueue = pathPts.slice(1);
+  } else {
+    a.scriptQueue = [...pathPts];
   }
-  // Subtle natural walking bounce & stride sway
-  const stride = player.walking ? Math.sin(now * 0.015) : 0;
-  humanPlane.position.y = 0.84 + Math.abs(stride) * 0.032;
-  humanPlane.rotation.z = stride * 0.024;
+  a.speed = opts.speed || 0.88;
+  a.onArrive = opts.onArrive || null;
+}
+
+function updateGrandparents(dt, now){
+  ['ong','ba'].forEach((k, idx) => {
+    const a = actors[k]; if(!a) return;
+    let target = null;
+    if(demoActorsLocked){
+      if(a.scriptQueue.length > 0) target = a.scriptQueue[0];
+    } else {
+      if(now >= a.pauseUntil){
+        target = a.homeWaypoints[a.wpIdx];
+      }
+    }
+    if(target){
+      const dx = target.x - a.x, dz = target.z - a.z;
+      const dist = Math.hypot(dx, dz);
+      if(dist > 0.09){
+        a.walking = true;
+        const step = Math.min(dist, a.speed * dt);
+        a.x += (dx / dist) * step;
+        a.z += (dz / dist) * step;
+        a.y += ((target.y || 0) - a.y) * Math.min(1, dt * 8);
+        a.facingYaw = Math.atan2(dx, dz);
+      } else {
+        a.x = target.x; a.z = target.z; a.y = target.y || 0;
+        a.walking = false;
+        if(demoActorsLocked){
+          a.scriptQueue.shift();
+          if(typeof target.faceYaw === 'number') a.facingYaw = target.faceYaw;
+          if(a.scriptQueue.length === 0 && a.onArrive){
+            const cb = a.onArrive; a.onArrive = null; cb();
+          }
+        } else {
+          a.pauseUntil = now + (target.pause || 4200);
+          a.wpIdx = (a.wpIdx + 1) % a.homeWaypoints.length;
+        }
+      }
+    } else {
+      a.walking = false;
+    }
+
+    a.rig.position.set(a.x, a.y, a.z);
+    // Cylindrical billboard facing camera + dynamic 4-angle sprite selection!
+    const angToCam = Math.atan2(camera.position.x - a.x, camera.position.z - a.z);
+    a.plane.rotation.y = angToCam;
+    let rel = angToCam - a.facingYaw;
+    while(rel > Math.PI) rel -= Math.PI * 2;
+    while(rel < -Math.PI) rel += Math.PI * 2;
+    const deg = rel * 180 / Math.PI;
+    let vk = 'front';
+    if(Math.abs(deg) <= 45) vk = 'front';
+    else if(deg > 45 && deg <= 135) vk = 'right';
+    else if(deg < -45 && deg >= -135) vk = 'left';
+    else vk = 'back';
+    if(a.views[vk] && a.mat.map !== a.views[vk]){ a.mat.map = a.views[vk]; a.mat.needsUpdate = true; }
+    // Subtle dark-night shading on character sprites so Bà Nội matches dark bedroom lighting!
+    const tintHex = (realDarkNight && !STATE.lights.ongba) ? 0x555866 : (timeOfDay === 'night' && !STATE.lights.living && !STATE.lights.ongba ? 0x7A7E8C : 0xFFFFFF);
+    a.mat.color.setHex(tintHex);
+    const stride = a.walking ? Math.sin(now * 0.011 + idx * 1.4) : 0;
+    a.plane.position.y = a.heightM / 2 + Math.abs(stride) * 0.024;
+    a.plane.rotation.z = stride * 0.018;
+    a.tag.visible = demoActorsLocked || camera.position.distanceTo(a.rig.position) < 11.5;
+  });
 }
 
 /* =========================================================
-   8. LIVING REAL-WORLD ATMOSPHERE (GLIDING BIRDS + SWIMMING KOI FISH!)
+   8. LIVING REAL-WORLD ATMOSPHERE (SUN, MOON, BIRDS, KOI & QUIET VILLAGE TRAFFIC!)
    ========================================================= */
 function buildLivingSkyBirdsAndKoi(){
+  // Visible Warm Glowing Sun Disc + Soft Radial Halo in Cloudy Sky!
+  const sunCv = document.createElement('canvas'); sunCv.width = 256; sunCv.height = 256;
+  const sc = sunCv.getContext('2d');
+  const sg = sc.createRadialGradient(128,128,12,128,128,124);
+  sg.addColorStop(0,'rgba(255,252,235,1)'); sg.addColorStop(0.24,'rgba(255,232,165,0.92)');
+  sg.addColorStop(0.55,'rgba(255,205,120,0.32)'); sg.addColorStop(1,'rgba(255,190,100,0)');
+  sc.fillStyle = sg; sc.fillRect(0,0,256,256);
+  sunVisual = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sunCv), transparent: true, fog: false, depthWrite: false }));
+  sunVisual.scale.set(22, 22, 1); sunVisual.position.set(58, 52, 46);
+  scene.add(sunVisual);
+
+  // Glowing Crescent Moon + Gentle Night Stars (visible at 23h / 02:15 AM!)
+  const mnCv = document.createElement('canvas'); mnCv.width = 128; mnCv.height = 128;
+  const mc = mnCv.getContext('2d');
+  const mg = mc.createRadialGradient(64,64,8,64,64,56);
+  mg.addColorStop(0,'rgba(248,250,252,1)'); mg.addColorStop(0.35,'rgba(219,234,254,0.65)'); mg.addColorStop(1,'rgba(147,197,253,0)');
+  mc.fillStyle = mg; mc.fillRect(0,0,128,128);
+  moonVisual = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(mnCv), transparent: true, fog: false, depthWrite: false }));
+  moonVisual.scale.set(11, 11, 1); moonVisual.position.set(-48, 56, -42); moonVisual.visible = false;
+  scene.add(moonVisual);
+
+  const stPts = [];
+  for(let i=0;i<160;i++){
+    const th = Math.random()*Math.PI*2, ph = Math.acos(0.22 + Math.random()*0.78);
+    stPts.push(140*Math.sin(ph)*Math.cos(th), 140*Math.cos(ph), 140*Math.sin(ph)*Math.sin(th));
+  }
+  const stGeo = new THREE.BufferGeometry(); stGeo.setAttribute('position', new THREE.Float32BufferAttribute(stPts, 3));
+  starField = new THREE.Points(stGeo, new THREE.PointsMaterial({ color: 0xE2E8F0, size: 0.9, fog: false, transparent: true, opacity: 0.78 }));
+  starField.visible = false; scene.add(starField);
+
+  // 8 Graceful Gliding Birds across the sunny sky
   const bMat = new THREE.MeshBasicMaterial({ color: 0x262626, side: THREE.DoubleSide });
-  for(let i=0; i<6; i++){
+  for(let i=0; i<8; i++){
     const bg = new THREE.Group();
     const wL = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.12), bMat); wL.position.x = -0.21;
     const wR = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.12), bMat); wR.position.x =  0.21;
     bg.add(wL, wR);
-    bg.userData = { wL, wR, r: 16 + i*3.5, h: 14 + (i%3)*3.2, spd: 0.22 + i*0.03, ph: i*1.15 };
+    bg.userData = { wL, wR, r: 15 + i*3.2, h: 13 + (i%3)*3.4, spd: 0.20 + i*0.028, ph: i*0.95 };
     scene.add(bg); birds.push(bg);
   }
-  const koiCols = [0xF97316, 0xEF4444, 0xFACC15, 0xFFF7ED, 0xEA580C];
-  for(let i=0; i<5; i++){
+  // 6 Colorful Swimming Koi Fish inside front Koi Pond
+  const koiCols = [0xF97316, 0xEF4444, 0xFACC15, 0xFFF7ED, 0xEA580C, 0xFB923C];
+  for(let i=0; i<6; i++){
     const fg = new THREE.Group();
     const body = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), new THREE.MeshBasicMaterial({ color: koiCols[i] }));
     body.scale.set(0.6, 0.45, 2.2);
     const tail = new THREE.Mesh(new THREE.ConeGeometry(0.038, 0.11, 5), new THREE.MeshBasicMaterial({ color: 0xFFFFFF }));
     tail.rotation.x = Math.PI/2; tail.position.z = -0.14;
     fg.add(body, tail);
-    fg.userData = { rx: 1.15 + (i%2)*0.35, rz: 0.95 + (i%3)*0.22, spd: 0.45 + i*0.09, ph: i*1.3 };
+    fg.userData = { rx: 1.15 + (i%2)*0.35, rz: 0.95 + (i%3)*0.22, spd: 0.42 + i*0.08, ph: i*1.1 };
     scene.add(fg); koiFish.push(fg);
   }
+}
+
+function buildVillageTraffic(){
+  // Sparse quiet Quảng Ngãi countryside road traffic: 1 gentle motorbike + 1 occasional compact white car!
+  const roadAng = -0.258; // parallel to front fence road in Three.js XZ!
+  const makeScooter = () => {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.62, 1.55), new THREE.MeshStandardMaterial({ color: 0xB91C1C, roughness: 0.35 }));
+    body.position.set(0, 0.52, 0);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.65), new THREE.MeshStandardMaterial({ color: 0x1C1917, roughness: 0.8 }));
+    seat.position.set(0, 0.86, -0.1);
+    const rider = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.68, 10), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85 }));
+    rider.position.set(0, 1.24, -0.15);
+    const helm = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.3 }));
+    helm.position.set(0, 1.66, -0.12);
+    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), new THREE.MeshBasicMaterial({ color: 0xFEF9C3 }));
+    hl.position.set(0, 0.92, 0.72);
+    g.add(body, seat, rider, helm, hl);
+    g.userData = { dir: 1, spd: 3.4, cycle: 38, offset: 4, laneZ: 8.4, roadAng };
+    scene.add(g); return g;
+  };
+  const makeQuietCar = () => {
+    const g = new THREE.Group();
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.56, 3.85), new THREE.MeshStandardMaterial({ color: 0xF1F5F9, roughness: 0.25, metalness: 0.35 }));
+    ch.position.y = 0.52;
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.52, 2.05), new THREE.MeshStandardMaterial({ color: 0xE2E8F0, roughness: 0.22, metalness: 0.3 }));
+    cab.position.set(0, 1.02, -0.15);
+    const win = new THREE.Mesh(new THREE.BoxGeometry(1.51, 0.36, 1.80), new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.1 }));
+    win.position.set(0, 1.00, -0.15);
+    g.add(ch, cab, win);
+    g.userData = { dir: -1, spd: 4.2, cycle: 52, offset: 26, laneZ: 10.6, roadAng };
+    scene.add(g); return g;
+  };
+  trafficVehicles.push(makeScooter(), makeQuietCar());
 }
 
 /* =========================================================
@@ -1462,7 +1757,19 @@ function solveFloorY(x, z, curY){
 }
 
 function updatePlayerMovement(dt, now){
-  if(camMode === 'orbit') return;
+  if(camMode === 'orbit'){
+    // Even in Orbit mode on Mobile, pushing the analog joystick smoothly glides camera + target in XZ!
+    if(Math.abs(joyVec.x) > 0.08 || Math.abs(joyVec.y) > 0.08){
+      camAnim = null;
+      const fwdDir = new THREE.Vector3(); camera.getWorldDirection(fwdDir); fwdDir.y = 0;
+      if(fwdDir.lengthSq() > 0.001) fwdDir.normalize();
+      const rightDir = new THREE.Vector3().crossVectors(fwdDir, new THREE.Vector3(0,1,0)).normalize();
+      const spd = 6.2 * dt;
+      const mv = fwdDir.multiplyScalar(-joyVec.y * spd).addScaledVector(rightDir, joyVec.x * spd);
+      camera.position.add(mv); controls.target.add(mv);
+    }
+    return;
+  }
   let fwd = 0, right = 0;
   if(keys['KeyW'] || keys['ArrowUp']) fwd += 1;
   if(keys['KeyS'] || keys['ArrowDown']) fwd -= 1;
@@ -1485,24 +1792,23 @@ function updatePlayerMovement(dt, now){
       player.x = nx; player.z = nz;
       player.y += (ny - player.y) * Math.min(1, dt * 14);
     }
-    player.facingYaw = Math.atan2(dx, dz);
   }
-  humanRig.position.set(player.x, player.y, player.z);
-
   const sinY = Math.sin(player.yaw), cosY = Math.cos(player.yaw);
   const cosP = Math.cos(player.pitch), sinP = Math.sin(player.pitch);
-  if(camMode === 'pov'){
-    humanRig.visible = false;
-    const bob = player.walking ? Math.sin(now*0.015)*0.022 : 0;
-    camera.position.set(player.x, player.y + 1.65 + bob, player.z);
-    camera.lookAt(player.x - sinY*cosP*5, player.y + 1.65 + sinP*5, player.z - cosY*cosP*5);
-  } else {
-    humanRig.visible = true;
-    const dist = 2.75;
-    camera.position.lerp(new THREE.Vector3(player.x + sinY*cosP*dist, Math.max(player.y+0.55, player.y+1.75-sinP*dist), player.z + cosY*cosP*dist), Math.min(1, dt*12));
-    camera.lookAt(player.x, player.y + 1.32, player.z);
-    updateRealPhotoHumanAngle(now);
-  }
+  const bob = player.walking ? Math.sin(now*0.015)*0.020 : 0;
+  camera.position.set(player.x, player.y + 1.65 + bob, player.z);
+  camera.lookAt(player.x - sinY*cosP*5, player.y + 1.65 + sinP*5, player.z - cosY*cosP*5);
+  // Sync floor indicator buttons
+  const onL1 = player.y > 2.8;
+  document.getElementById('pfGnd')?.classList.toggle('active', !onL1);
+  document.getElementById('pfL1')?.classList.toggle('active', onL1);
+}
+
+function setPovFloor(fl){
+  if(camMode !== 'pov') setCamMode('pov');
+  if(fl === 0){ player.x = 6.15; player.y = 0.0; player.z = -4.25; player.yaw = -0.18; player.pitch = -0.02; }
+  else        { player.x = 6.75; player.y = 4.20; player.z = -6.10; player.yaw = 0.25;  player.pitch = -0.05; }
+  sfx.click();
 }
 
 /* =========================================================
@@ -1559,18 +1865,19 @@ function clearPulses(){ while(signalGroup.children.length) signalGroup.remove(si
    12. CAMERA MODES, CUTAWAY, TIME-OF-DAY & LIVE DOORS/GATE
    ========================================================= */
 function setCamMode(mode){
-  camMode = mode;
-  ['camOrbit','camGta','camPov'].forEach(id => document.getElementById(id).classList.remove('active'));
-  document.getElementById(mode==='orbit'?'camOrbit':mode==='gta'?'camGta':'camPov').classList.add('active');
-  controls.enabled = (mode === 'orbit');
-  humanRig.visible = (mode === 'gta');
-  document.getElementById('gtaHud').classList.toggle('show', mode !== 'orbit');
+  closeConceptTheater();
+  camMode = mode === 'pov' ? 'pov' : 'orbit';
+  document.getElementById('camOrbit').classList.toggle('active', camMode === 'orbit');
+  document.getElementById('camPov').classList.toggle('active', camMode === 'pov');
+  controls.enabled = (camMode === 'orbit');
+  document.getElementById('gtaHud').classList.toggle('show', camMode === 'pov');
+  document.getElementById('povFloorBar').classList.toggle('show', camMode === 'pov');
   const isTouch = ('ontouchstart' in window) || window.innerWidth <= 960;
-  document.getElementById('joyZone').classList.toggle('show', mode !== 'orbit' && isTouch);
-  if(mode !== 'orbit'){
+  document.getElementById('joyWrap').classList.toggle('show', isTouch || camMode === 'pov');
+  document.getElementById('joyLbl').textContent = camMode === 'pov' ? '🕹️ Đi bộ POV' : '🕹️ Lướt 3D';
+  if(camMode === 'pov'){
     if(cutawayMode !== 'full') setCutaway('full');
     camAnim = null;
-    player.facingYaw = player.yaw + Math.PI;
   } else {
     controls.target.set(player.x, player.y+1.2, player.z);
     camera.position.set(player.x+3.2, player.y+2.6, player.z+3.4);
@@ -1600,23 +1907,33 @@ function setCutaway(mode){
 
 function setTimeOfDay(tod){
   timeOfDay = tod;
+  if(tod !== 'night') realDarkNight = false;
   ['lightDay','lightSunset','lightNight'].forEach(id => document.getElementById(id).classList.remove('active'));
   document.getElementById(tod==='day'?'lightDay':tod==='sunset'?'lightSunset':'lightNight').classList.add('active');
   if(tod === 'day'){
     skyMat.color.setHex(0xFFFFFF); scene.fog.color.setHex(0xC9DDEC);
     sunLight.color.setHex(0xFFF1DC); sunLight.intensity = 1.05; hemiLight.intensity = 0.55;
+    if(sunVisual){ sunVisual.visible = true; sunVisual.position.set(58, 52, 46); sunVisual.material.color.setHex(0xFFFFFF); }
+    if(moonVisual) moonVisual.visible = false;
+    if(starField) starField.visible = false;
     Object.values(bakeMeshes).forEach(m => { if(m.material){ m.material.emissive.setHex(0xFFFFFF); m.material.emissiveIntensity = 0.86; } });
     renderer.toneMappingExposure = 1.02;
   } else if(tod === 'sunset'){
     skyMat.color.setHex(0xE89B6E); scene.fog.color.setHex(0xB8856B);
     sunLight.color.setHex(0xFF984F); sunLight.intensity = 1.15; hemiLight.intensity = 0.35;
+    if(sunVisual){ sunVisual.visible = true; sunVisual.position.set(76, 18, 36); sunVisual.material.color.setHex(0xFFB36B); }
+    if(moonVisual) moonVisual.visible = false;
+    if(starField) starField.visible = false;
     Object.entries(bakeMeshes).forEach(([k, m]) => { if(m.material){ m.material.emissive.setHex(k==='BAKE_EXTERIOR'||k==='BAKE_ROOFS'?0xE8B48E:0xFFE3C2); m.material.emissiveIntensity = 0.64; } });
     STATE.lights.roof = true; renderer.toneMappingExposure = 0.98;
   } else {
-    skyMat.color.setHex(0x182644); scene.fog.color.setHex(0x111C33);
-    sunLight.color.setHex(0x6E8CC8); sunLight.intensity = 0.25; hemiLight.intensity = 0.16;
-    Object.entries(bakeMeshes).forEach(([k, m]) => { if(m.material){ m.material.emissive.setHex(k==='BAKE_EXTERIOR'||k==='BAKE_ROOFS'?0x485B80:0xB8A692); m.material.emissiveIntensity = k==='BAKE_EXTERIOR'||k==='BAKE_ROOFS'?0.26:0.36; } });
-    STATE.lights.roof = true; renderer.toneMappingExposure = 0.96;
+    skyMat.color.setHex(0x131F38); scene.fog.color.setHex(0x0D1629);
+    sunLight.color.setHex(0x5E7CB8); sunLight.intensity = realDarkNight ? 0.14 : 0.22; hemiLight.intensity = realDarkNight ? 0.08 : 0.14;
+    if(sunVisual) sunVisual.visible = false;
+    if(moonVisual) moonVisual.visible = true;
+    if(starField) starField.visible = true;
+    Object.entries(bakeMeshes).forEach(([k, m]) => { if(m.material){ m.material.emissive.setHex(k==='BAKE_EXTERIOR'||k==='BAKE_ROOFS'?0x36476A:0xB8A692); m.material.emissiveIntensity = k==='BAKE_EXTERIOR'||k==='BAKE_ROOFS'?0.20:(realDarkNight?0.08:0.32); } });
+    STATE.lights.roof = !realDarkNight; renderer.toneMappingExposure = 0.96;
   }
   applyLightingState();
 }
@@ -1672,12 +1989,108 @@ function flyOrbit(posArr, tgtArr, dur=900){
 function warpRoom(rk){
   document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.room === rk));
   const rc = ROOM_CAM[rk]; if(!rc) return;
+  if(document.getElementById('conceptOverlay').classList.contains('show')){
+    openConceptTheater(rc.concept || 'living');
+    return;
+  }
   if(rk === 'overview' || camMode === 'orbit') flyOrbit(rc.pos, rc.tgt);
   else {
-    player.x = rc.av[0]; player.y = rc.av[1]; player.z = rc.av[2]; player.yaw = rc.av[3]; player.facingYaw = rc.av[3] + Math.PI;
+    player.x = rc.av[0]; player.y = rc.av[1]; player.z = rc.av[2]; player.yaw = rc.av[3];
     if(rk === 'stairs' || rk === 'master') player.y = 4.20;
   }
 }
+
+/* =========================================================
+   12B. CONCEPT 6717 x LUMI INTERACTIVE PHOTOREAL THEATER (5 CHATGPT MASTERPIECES!)
+   ========================================================= */
+const CONCEPT_SCENES = [
+  {
+    id:'living', label:'🛋️ Phòng Khách 360°', title:'✨ Concept 6717 × LUMI · Phòng Khách, Bàn Ăn, Cầu Thang & Wallpad Tủ Sách', wide:true,
+    pins:[
+      { x:95.5, y:53, lbl:'📺 Wallpad 10.1" (Tủ Sách)', dev:'wallpad' },
+      { x:51,   y:58, lbl:'📺 Smart TV 65" (Vách Thang)', dev:'ir_hub' },
+      { x:80.5, y:34, lbl:'❄️ Máy Lạnh Phòng Khách', dev:'ir_hub' },
+      { x:42,   y:56, lbl:'💡 Công tắc LUMI Luto', dev:'switch_luto' },
+      { x:11,   y:63, lbl:'🔐 Cửa Chính 4 Cánh D1', dev:'smart_lock' }
+    ]
+  },
+  {
+    id:'ongba', label:'🌙 Phòng Ông Bà Đêm', title:'✨ Concept 6717 × LUMI · 02:15 Đêm Bà Nội Đi WC + Radar LED + SOS + AC 27°C', wide:false,
+    pins:[
+      { x:82, y:52, lbl:'👵 Bà Nội Đi WC (Radar Tự Bật Đèn)', demo:'night' },
+      { x:97, y:47, lbl:'🚨 Nút Khẩn Cấp SOS (WC 02)', dev:'sos_wc' },
+      { x:25, y:52, lbl:'💡 Công tắc LUMI Luto Đầu Giường', dev:'switch_luto' },
+      { x:86, y:16, lbl:'❄️ Máy Lạnh 27°C', dev:'ir_hub' }
+    ]
+  },
+  {
+    id:'kitchen', label:'🍳 Bếp & Quầy Đảo', title:'✨ Concept 6717 × LUMI · Bếp Đầy Đủ Nồi Chảo, Chén Bát, Bàn Ăn & Hồ Koi', wide:false,
+    pins:[
+      { x:16, y:4,  lbl:'📡 Cảm Biến Radar Trần Bếp', dev:'radar' },
+      { x:13, y:49, lbl:'💡 Công Tắc Luto Bếp', dev:'switch_luto' },
+      { x:61, y:74, lbl:'🍳 Bếp Từ, Nồi Inox & Chảo', demo:'lock' },
+      { x:39, y:62, lbl:'🌿 Hiên Trước & Hồ Cá Koi', demo:'garden' }
+    ]
+  },
+  {
+    id:'exterior', label:'🏡 Ngoại Thất Cổng 5m', title:'✨ Concept 6717 × LUMI · Mái Ngói Đất Nung, Cổng Trượt 5m, DEA & BasIP', wide:false,
+    pins:[
+      { x:59.2, y:77.5, lbl:'🔔 Chuông Hình BasIP', dev:'basip' },
+      { x:57.2, y:86.2, lbl:'⚙️ Motor Cổng Trượt DEA', dev:'motor_dea' },
+      { x:71.8, y:69.5, lbl:'📷 Camera EZVIZ H8c 360°', dev:'cam_h8c' },
+      { x:40,   y:79,   lbl:'🚪 Bấm Trượt Mở Cổng 3D', demo:'gate' }
+    ]
+  },
+  {
+    id:'master', label:'🛏️ Master Lầu 1', title:'✨ Concept 6717 × LUMI · Phòng Master Gác Xép Gỗ Cong, Quầy Trà & WiFi Mesh', wide:false,
+    pins:[
+      { x:91, y:16, lbl:'❄️ Máy Lạnh Master 25°C', dev:'ir_hub' },
+      { x:77, y:67, lbl:'💡 Công tắc LUMI Luto', dev:'switch_luto' },
+      { x:6,  y:16, lbl:'📶 WiFi Mesh Ruijie Ốp Trần', dev:'wifi_ap' },
+      { x:10, y:65, lbl:'☕ Quầy Trà Gỗ Cong Lầu 1', demo:'wifi' }
+    ]
+  }
+];
+let curConceptId = 'living', conceptPanX = 0, conceptDrag = false, conceptLastX = 0;
+
+function openConceptTheater(id){
+  curConceptId = id || curConceptId || 'living';
+  const sc = CONCEPT_SCENES.find(x => x.id === curConceptId) || CONCEPT_SCENES[0];
+  document.getElementById('conceptOverlay').classList.add('show');
+  document.getElementById('btnConceptView').classList.add('active');
+  document.getElementById('conceptTitle').textContent = sc.title;
+  const cv = document.getElementById('conceptCanvas');
+  cv.classList.toggle('pano-wide', !!sc.wide);
+  conceptPanX = 0; cv.style.transform = 'translateX(0px)';
+  document.getElementById('conceptImg').src = CONCEPT_IMG[sc.id];
+  document.getElementById('conceptPins').innerHTML = sc.pins.map(p => `
+    <button class="concept-pin" style="left:${p.x}%;top:${p.y}%;" onclick="${p.demo ? `closeConceptTheater();startDemo('${p.demo}')` : `closeConceptTheater();openDeviceDetail('${p.dev}')`}">
+      <span class="pdot"></span>${p.lbl}
+    </button>
+  `).join('');
+  document.getElementById('conceptBar').innerHTML = CONCEPT_SCENES.map(s => `
+    <button class="concept-tab ${s.id===sc.id?'active':''}" onclick="openConceptTheater('${s.id}')">
+      <img src="${CONCEPT_IMG[s.id]}" alt="${s.label}" /><span>${s.label}</span>
+    </button>
+  `).join('');
+}
+function closeConceptTheater(){
+  document.getElementById('conceptOverlay').classList.remove('show');
+  document.getElementById('btnConceptView').classList.remove('active');
+}
+(function bindConceptPan(){
+  const st = document.getElementById('conceptStage');
+  const cv = document.getElementById('conceptCanvas');
+  st.addEventListener('pointerdown', e => { if(e.target.closest('.concept-pin')) return; conceptDrag = true; conceptLastX = e.clientX; });
+  window.addEventListener('pointermove', e => {
+    if(!conceptDrag) return;
+    const dx = e.clientX - conceptLastX; conceptLastX = e.clientX;
+    const maxPan = Math.max(0, (cv.scrollWidth - st.clientWidth) / 2);
+    conceptPanX = Math.max(-maxPan, Math.min(maxPan, conceptPanX + dx));
+    cv.style.transform = `translateX(${conceptPanX}px)`;
+  });
+  window.addEventListener('pointerup', () => { conceptDrag = false; });
+})();
 function focusDevice3D(mk){
   const dm = SCENE_META.devices[mk]; if(!dm) return;
   const p = new THREE.Vector3(...dm.pos), n = new THREE.Vector3(...dm.normal).normalize();
@@ -1689,12 +2102,14 @@ function focusDevice3D(mk){
 }
 
 /* =========================================================
-   13. 7 COMPLETE END-TO-END INTERACTIVE DEMOS (LIVE 3D ACTIONS!)
+   13. 7 COMPLETE END-TO-END INTERACTIVE DEMOS (ÔNG NỘI & BÀ NỘI ACTING LIVE IN 3D!)
    ========================================================= */
 function clearDemoTimers(){ demoTimers.forEach(clearTimeout); demoTimers = []; }
 function closeMockup(){
   clearDemoTimers(); clearPulses();
   STATE.sosAlarm = false;
+  demoActorsLocked = false;
+  if(realDarkNight){ realDarkNight = false; setTimeOfDay('day'); toggleAllLights(true); }
   wifiRingsGroup.visible = false;
   if(liveScreens.wallpad) liveScreens.wallpad.draw('idle');
   if(liveScreens.sos_bed) liveScreens.sos_bed.draw('idle');
@@ -1710,7 +2125,7 @@ function setMockup(title, html){
   document.getElementById('mkBody').innerHTML = html;
 }
 function startDemo(id){
-  closeMockup(); closeMobileDrawer();
+  closeConceptTheater(); closeMockup(); closeMobileDrawer();
   activeDemoId = id; renderLeftPanel();
   if(id==='gate') runDemoGate(1);
   else if(id==='lock') runDemoLock(1);
@@ -1722,112 +2137,123 @@ function startDemo(id){
 }
 
 function runDemoGate(step){
-  clearDemoTimers(); clearPulses();
+  clearDemoTimers(); clearPulses(); demoActorsLocked = true;
   if(step === 1){
     toggleGate3D(false); setTimeOfDay('day'); setCutaway('full');
-    flyOrbit([6.8, 1.9, 9.6], [5.4, 1.0, 4.8], 850);
+    commandActorWalk('ong', [{ x: 6.4, z: -4.8 }, { x: 7.4, z: -3.8 }], { teleportFirst: true, speed: 0.95 });
+    flyOrbit([10.4, 2.4, 10.6], [5.4, 1.0, 4.4], 850);
     if(liveScreens.basip) liveScreens.basip.draw('ring');
     sfx.doorbell();
     setMockup('🔔 Khách Bấm Chuông BasIP · Bước 1/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot"></div><div class="mk-step-dot"></div></div>
-      <div class="screen-frame"><img src="${CAM_IMG['cam_feed_basip.jpg']}" alt="Khách trước cổng" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>BASIP AV-06M HD</span><span>CỔNG CHÍNH</span></div></div>
-      <div class="mk-narration"><b>Bước 1 · Khách bấm chuông ngoài cổng:</b> Hình ảnh sắc nét người khách lập tức gọi video vào màn hình Wallpad 10.1" trong nhà!</div>
-      <div class="mk-actions"><button class="mk-cta dark" onclick="sfx.doorbell();runDemoGate(2)">📺 Vào Xem Wallpad 10.1" →</button></div>
+      <div class="screen-frame"><img src="${CONCEPT_IMG.exterior}" alt="Ngoại thất cổng 5m 6717" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>BASIP AV-06M HD</span><span>CỔNG TRƯỢT 5M</span></div></div>
+      <div class="mk-narration"><b>Giải quyết vấn đề:</b> Ông bà lớn tuổi không cần đi bộ xa ra ngoài nắng/mưa để mở cổng! Khách bấm chuông BasIP → gọi thẳng vào màn hình 10.1" trên Tủ Sách.</div>
+      <div class="mk-actions"><button class="mk-cta dark" onclick="sfx.doorbell();runDemoGate(2)">👴 Xem Ông Nội Ra Wallpad →</button></div>
     `);
-    demoTimers.push(setTimeout(() => runDemoGate(2), 4500));
+    demoTimers.push(setTimeout(() => runDemoGate(2), 4800));
   } else if(step === 2){
-    focusDevice3D('wallpad');
+    flyOrbit([6.2, 1.85, -4.6], [8.5, 1.45, -3.47], 850);
+    commandActorWalk('ong', [{ x: 7.82, z: -3.50, faceYaw: Math.PI/2 }], { speed: 1.05 });
     if(liveScreens.wallpad) liveScreens.wallpad.draw('visitor');
     launchPulse('basip', 'wallpad', 0x22C55E); sfx.ping();
-    setMockup('📺 Màn Hình Wallpad 10.1" Đang Đổ Chuông · Bước 2/3', `
+    setMockup('👴 Ông Nội Xem Wallpad 10.1" · Bước 2/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div><div class="mk-step-dot"></div></div>
-      <div class="screen-frame"><img src="${CAM_IMG['cam_feed_basip.jpg']}" alt="Wallpad video" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>WALLPAD 10.1" LIVE</span><span>🔊 ĐÀM THOẠI</span></div></div>
-      <div class="mk-narration"><b>Bước 2 · Ông bà thấy rõ mặt khách ngay Phòng Khách:</b> Chạm nút xanh bên dưới để Motor DEA trượt mở cổng 5m thật trên 3D!</div>
+      <div class="screen-frame"><img src="${CAM_IMG['cam_feed_basip.jpg']}" alt="Wallpad video" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>WALLPAD TỦ SÁCH</span><span>🔊 ĐÀM THOẠI</span></div></div>
+      <div class="mk-narration"><b>Bước 2 · Ông Nội bước tới Tủ Sách:</b> Nhìn rõ mặt khách &amp; nói chuyện ngay trên màn hình cảm ứng 10.1" → bấm 1 nút xanh để Motor DEA kéo cổng 5m mở rộng!</div>
       <div class="mk-actions"><button class="mk-cta green" onclick="runDemoGate(3)">🔓 BẤM MỞ CỔNG TRƯỢT NGAY!</button></div>
     `);
-    demoTimers.push(setTimeout(() => runDemoGate(3), 5500));
+    demoTimers.push(setTimeout(() => runDemoGate(3), 5200));
   } else {
     flyOrbit([10.5, 3.2, 10.8], [5.0, 1.0, 3.8], 850);
     launchPulse('wallpad', 'motor_dea', 0xF59E0B);
     toggleGate3D(true);
-    setMockup('🚪 Cổng Trượt 5m Đang Chạy Thật! · Bước 3/3', `
+    setMockup('🚪 Cổng Trượt 5m Đang Mở Tự Động! · Bước 3/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div></div>
-      <div class="mk-narration"><b>Bước 3 · Motor DEA kéo cánh cổng trượt 5m mở rộng!</b> Cánh cổng sắt-gỗ đang trượt gọn sang trái trên ray thép &amp; bánh răng vàng quay thật.</div>
+      <div class="mk-narration"><b>Bước 3 · Motor DEA kéo cổng sắt-gỗ 5m trượt mượt sang trái:</b> Bánh răng vàng quay thật, khách chạy thẳng ô tô vào sân mà Ông Bà vẫn mát mẻ trong nhà!</div>
       <div class="mk-actions">
         <button class="mk-cta soft" onclick="toggleGate3D(false)">🔒 Đóng Cổng</button>
         <button class="mk-cta green" onclick="toggleGate3D(true)">🔓 Mở Cổng</button>
-        <button class="mk-cta dark" onclick="runDemoGate(1)">↻ Xem lại</button>
+        <button class="mk-cta dark" onclick="openConceptTheater('exterior')">✨ Xem Ảnh 6717</button>
       </div>
     `);
   }
 }
 
 function runDemoLock(step){
-  clearDemoTimers(); clearPulses();
+  clearDemoTimers(); clearPulses(); demoActorsLocked = true;
   if(step === 1){
     toggleDoor3D(false); toggleTV(false); toggleAC('living', false);
     setTimeOfDay('sunset'); setCutaway('full');
-    flyOrbit([6.8, 1.55, -0.6], [7.0, 1.3, -3.2], 850);
-    setMockup('🔐 Khóa Vân Tay Cửa D1 → "Về Nhà" · Bước 1/2', `
+    commandActorWalk('ong', [{ x: 6.55, z: -1.65, faceYaw: Math.PI }], { teleportFirst: true });
+    commandActorWalk('ba',  [{ x: 7.35, z: -1.75, faceYaw: Math.PI }], { teleportFirst: true });
+    flyOrbit([6.7, 1.75, 1.4], [6.9, 1.25, -3.0], 850);
+    setMockup('🔐 Ông Bà Về Nhà · Khóa D1 · Bước 1/2', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot"></div></div>
-      <div class="mk-narration"><b>Bước 1 · Mở cửa không cần chìa khóa:</b> Chạm vân tay lên Khóa LUMI LM-W1/B → xem Cửa D1 mở, Đèn bật, TV 65" phát hình &amp; Điều hòa mở cánh phà hơi mát!</div>
+      <div class="mk-narration"><b>Giải quyết vấn đề:</b> Ông bà hay quên chìa khóa — Khóa thông minh LUMI mở bằng vân tay / thẻ từ / mã số ngay Cửa 4 cánh D1 (không ray vấp chân), vừa mở là nhà tự bật đèn mát sẵn!</div>
       <div class="mk-actions"><button class="mk-cta green" onclick="runDemoLock(2)">👆 CHẠM VÂN TAY MỞ CỬA D1</button></div>
     `);
-    demoTimers.push(setTimeout(() => runDemoLock(2), 4200));
+    demoTimers.push(setTimeout(() => runDemoLock(2), 4500));
   } else {
     toggleDoor3D(true); toggleRoomLight('living', true); toggleTV(true); toggleAC('living', true);
     launchPulse('smart_lock', 'ai_hub', 0x38BDF8); launchPulse('ai_hub', 'ir_hub_living', 0xF59E0B);
-    flyOrbit([5.0, 1.9, -4.4], [7.6, 1.9, -7.8], 900);
-    setMockup('✨ TV 65" + Điều Hòa 26°C + Đèn Đã Bật Thật! · Bước 2/2', `
+    commandActorWalk('ong', [{ x: 6.75, z: -3.2 }, { x: 6.25, z: -5.3, faceYaw: Math.PI }], { speed: 1.0 });
+    commandActorWalk('ba',  [{ x: 7.25, z: -3.4 }, { x: 7.15, z: -5.5, faceYaw: Math.PI }], { speed: 0.92 });
+    flyOrbit([4.5, 1.9, -3.9], [7.2, 1.5, -8.5], 950);
+    setMockup('✨ Ông Bà Bước Vào · TV 65" & AC 26°C Tự Bật! · 2/2', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div></div>
-      <div class="mk-narration"><b>Bước 2 · Toàn bộ Phòng Khách sống động ngay trước mắt:</b> Cửa D1 mở, TV 65" đang phát sóng, cánh gió Máy lạnh trên tường đã mở phà hơi mát!</div>
+      <div class="screen-frame"><img src="${CONCEPT_IMG.living}" alt="Phòng khách 6717" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>KỊCH BẢN VỀ NHÀ</span><span>6717 × LUMI</span></div></div>
+      <div class="mk-narration"><b>Bước 2 · Toàn bộ Phòng Khách sáng ấm đón Ông Bà:</b> Đèn bật sáng, Smart TV 65" trên vách cầu thang phát sóng &amp; Điều hòa mở cánh thổi hơi mát 26°C!</div>
       <div class="mk-actions">
         <button class="mk-cta blue" onclick="nextTVChannel()">📡 Đổi Kênh TV</button>
-        <button class="mk-cta soft" onclick="toggleTV()">📺 Tắt/Mở TV</button>
-        <button class="mk-cta green" onclick="toggleAC('living')">❄️ Tắt/Mở Máy Lạnh</button>
+        <button class="mk-cta green" onclick="toggleAC('living')">❄️ Bật/Tắt AC</button>
+        <button class="mk-cta dark" onclick="openConceptTheater('living')">✨ Xem 360°</button>
       </div>
     `);
   }
 }
 
 function runDemoSOS(step){
-  clearDemoTimers(); clearPulses();
+  clearDemoTimers(); clearPulses(); demoActorsLocked = true;
   if(step === 1){
-    STATE.sosAlarm = false; setTimeOfDay('sunset'); setCutaway('full');
-    focusDevice3D('sos_bed');
+    STATE.sosAlarm = false; setTimeOfDay('sunset'); setCutaway('gnd'); toggleOBDoor3D(true);
+    commandActorWalk('ba',  [{ x: 12.15, z: -6.20, faceYaw: Math.PI/2 }], { teleportFirst: true });
+    commandActorWalk('ong', [{ x: 6.40,  z: -4.85, faceYaw: Math.PI/2 }], { teleportFirst: true });
+    flyOrbit([10.0, 2.2, -3.5], [12.4, 1.1, -6.2], 850);
     setMockup('🚨 Nút Khẩn Cấp SOS Ông Bà · Bước 1/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot"></div><div class="mk-step-dot"></div></div>
-      <div class="mk-narration"><b>Bước 1 · Ngay đầu giường Ông Bà &amp; trong WC 02:</b> Nhấn nút đỏ bên dưới để kích hoạt toàn bộ hệ thống báo động khẩn cấp!</div>
+      <div class="mk-narration"><b>Giải quyết vấn đề an toàn số 1:</b> Khi Bà bị choáng / trượt ngã trong đêm hoặc trong WC 02, chỉ cần nhấn 1 nút đỏ SOS lớn ngay đầu giường hoặc vách WC!</div>
       <div class="mk-actions"><button class="mk-cta red" onclick="runDemoSOS(2)">🚨 NHẤN NÚT KHẨN CẤP SOS!</button></div>
     `);
-    demoTimers.push(setTimeout(() => runDemoSOS(2), 4000));
+    demoTimers.push(setTimeout(() => runDemoSOS(2), 4200));
   } else if(step === 2){
-    STATE.sosAlarm = true; sfx.sos(); toggleAllLights(true);
+    STATE.sosAlarm = true; sfx.sos(); toggleAllLights(true); toggleOBDoor3D(true);
     if(liveScreens.sos_bed) liveScreens.sos_bed.draw('alarm');
     if(liveScreens.sos_wc) liveScreens.sos_wc.draw('alarm');
     if(liveScreens.wallpad) liveScreens.wallpad.draw('sos');
-    setCutaway('gnd'); flyOrbit([14.0, 12.0, 9.2], [7.2, 1.0, -6.5], 900);
+    // Ông Nội walks briskly from Living Room right into Phòng Ông Bà!
+    commandActorWalk('ong', [{ x: 8.6, z: -4.5 }, { x: 10.6, z: -4.7 }, { x: 11.4, z: -5.6, faceYaw: Math.PI/2 }], { speed: 1.45 });
+    setCutaway('gnd'); flyOrbit([13.2, 9.8, 3.8], [9.5, 1.0, -5.6], 900);
     launchPulse('sos_bed', 'ai_hub', 0xEF4444);
-    demoTimers.push(setTimeout(() => launchPulse('ai_hub', 'wallpad', 0xEF4444), 600));
-    setMockup('🚨 ĐANG BÁO ĐỘNG TOÀN NHÀ! · Bước 2/3', `
+    demoTimers.push(setTimeout(() => launchPulse('ai_hub', 'wallpad', 0xEF4444), 500));
+    setMockup('🚨 ĐANG BÁO ĐỘNG TOÀN NHÀ (0,2 GIÂY)! · 2/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div><div class="mk-step-dot"></div></div>
-      <div class="mk-narration"><b>Bước 2 · Không phụ thuộc WiFi (0,2 giây):</b> Sóng BLE Mesh bay về AI Hub 3.1 (Kho) → đèn cả nhà bật sáng chớp báo động + Wallpad báo đỏ!</div>
+      <div class="mk-narration"><b>Bước 2 · Không phụ thuộc WiFi (BLE Mesh):</b> Đèn cả nhà bật sáng chớp báo động, Wallpad báo đỏ, <b>Ông Nội nghe còi lập tức chạy sang phòng Bà</b>!</div>
       <div class="mk-actions"><button class="mk-cta red" onclick="runDemoSOS(3)">📱 Xem Cảnh Báo iPhone Con Cháu →</button></div>
     `);
-    demoTimers.push(setTimeout(() => runDemoSOS(3), 4200));
+    demoTimers.push(setTimeout(() => runDemoSOS(3), 4800));
   } else {
     focusDevice3D('wallpad'); sfx.ping();
-    setMockup('📱 iPhone Anh San & Ba Đang Đổ Chuông! · Bước 3/3', `
+    setMockup('📱 iPhone Anh San & Ba Đang Đổ Chuông 4G! · 3/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div></div>
       <div class="screen-frame"><img src="${CAM_IMG['cam_feed_4.jpg']}" alt="Cam phòng khách" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>KHẨN CẤP · SIM 4G</span><span>PHÒNG ÔNG BÀ</span></div></div>
-      <div class="mk-narration"><b>Bước 3 · Gọi khẩn qua SIM 4G dự phòng:</b> Kể cả mất Internet, AI Hub vẫn gọi thẳng về TP.HCM và mở live camera!</div>
+      <div class="mk-narration"><b>Bước 3 · Gọi thẳng về TP.HCM qua SIM 4G dự phòng:</b> Kể cả cúp điện hay mất WiFi, AI Hub vẫn báo khẩn và bật live camera cho Ba Mẹ &amp; Anh San!</div>
       <div class="mk-actions"><button class="mk-cta green" onclick="STATE.sosAlarm=false;if(liveScreens.wallpad)liveScreens.wallpad.draw('idle');sfx.ping();">✓ Tắt Còi Báo Động</button></div>
     `);
   }
 }
 
 const LIVE_CAM_FEEDS = [
-  { camIdx:0, file:'cam_feed_1.jpg', name:'CAM 01 · Cổng Chính (H8c)', ai:'NGƯỜI THẬT · 98%', box:'left:44%;top:32%;width:14%;height:34%;', alert:true },
+  { camIdx:0, file:'cam_feed_1.jpg', name:'CAM 01 · Cổng Chính (H8c)', ai:'CỔNG CHÍNH · AN TOÀN', box:'left:36%;top:34%;width:26%;height:34%;', alert:false },
   { camIdx:1, file:'cam_feed_2.jpg', name:'CAM 02 · Sân Ô Tô & Cổng (H8c)', ai:'SUV GIA ĐÌNH · AN TOÀN', box:'left:22%;top:52%;width:45%;height:34%;', alert:false },
   { camIdx:6, file:'cam_feed_3.jpg', name:'CAM 07 · Hiên & Cửa D1 (PoE)', ai:'CỬA D1 · ĐÃ KHÓA', box:'left:36%;top:18%;width:24%;height:62%;', alert:false },
   { camIdx:7, file:'cam_feed_4.jpg', name:'CAM 08 · Phòng Khách (PoE)', ai:'PHÒNG KHÁCH · ỔN ĐỊNH', box:'left:18%;top:42%;width:36%;height:38%;', alert:false },
@@ -1859,33 +2285,66 @@ function runDemoCams(selIdx){
 }
 
 function runDemoNight(step){
-  clearDemoTimers(); clearPulses();
+  clearDemoTimers(); clearPulses(); demoActorsLocked = true;
+  realDarkNight = true;
   setTimeOfDay('night');
   if(step === 1){
-    toggleAllLights(false); toggleAC('ongba', true);
-    setCutaway('gnd'); flyOrbit([13.6, 8.8, 1.8], [11.4, 1.4, -5.2], 900);
-    setMockup('🌙 02:15 Đêm · Máy Lạnh 27°C & Radar · Bước 1/2', `
-      <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot"></div></div>
-      <div class="mk-narration"><b>Bước 1 · Tắt hết đèn ngủ, bật Điều Hòa Phòng Ông Bà 27°C:</b> Quan sát căn nhà chìm vào bóng tối dịu, máy lạnh trên tường Phòng Ông Bà đang mở phà hơi mát êm ái!</div>
-      <div class="mk-actions"><button class="mk-cta dark" onclick="runDemoNight(2)">🚶 Ông Bà Bước Dậy Đi WC →</button></div>
+    toggleAllLights(false); toggleAC('ongba', true); toggleOBDoor3D(false);
+    setCutaway('gnd');
+    // Ông Nội rests calmly beside bed; Bà Nội gets up from bedside and starts walking in the REAL DARK toward WC 02!
+    commandActorWalk('ong', [{ x: 12.15, z: -4.45, faceYaw: -Math.PI/2 }], { teleportFirst: true });
+    commandActorWalk('ba',  [
+      { x: 11.45, z: -5.15 },
+      { x: 10.78, z: -5.82 }
+    ], { teleportFirst: true, speed: 0.62, onArrive: () => { if(activeDemoId === 'night') runDemoNight(2); } });
+    flyOrbit([12.6, 5.2, -1.2], [11.0, 0.95, -5.8], 850);
+    setMockup('🌙 02:15 Đêm Tối Thật · Bà Nội Thức Dậy · 1/3', `
+      <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot"></div><div class="mk-step-dot"></div></div>
+      <div class="mk-narration"><b>Bước 1 · Không gian 02:15 đêm tối thực tế:</b> Phòng Ông Bà tắt hết đèn, Điều hòa chạy êm 27°C. Hãy nhìn <b>Bà Nội bước dậy từ giường tiến về phía cửa WC 02</b>...</div>
+      <div class="mk-actions"><button class="mk-cta dark" onclick="runDemoNight(2)">💡 Kích Hoạt Radar Bật Đèn →</button></div>
     `);
-    demoTimers.push(setTimeout(() => runDemoNight(2), 4500));
+  } else if(step === 2){
+    // Bà Nội passes Radar / touches Luto -> Warm 30% pathway & WC lights turn ON softly as she enters WC 02!
+    toggleRoomLight('ongba', true);
+    launchPulse('radar_living', 'switch_ongba', 0xFBBF24); sfx.ping();
+    commandActorWalk('ba', [{ x: 9.85, z: -6.30, faceYaw: -Math.PI/2 }], { speed: 0.65 });
+    setMockup('💡 Cảm Biến Radar Tự Bật Đèn Dẫn Lối 30%! · 2/3', `
+      <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div><div class="mk-step-dot"></div></div>
+      <div class="screen-frame"><img src="${CONCEPT_IMG.ongba}" alt="02:15 Đêm Bà Nội đi WC" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>02:15 AM · RADAR ON</span><span>PHÒNG ÔNG BÀ</span></div></div>
+      <div class="mk-narration"><b>Bước 2 · Không cần mò công tắc, không chói mắt Ông:</b> Radar phát hiện Bà đi → <b>đèn vàng dịu 30% bật sáng ngay dưới chân</b> dẫn Bà vào WC 02 an toàn chống trượt ngã!</div>
+      <div class="mk-actions">
+        <button class="mk-cta dark" onclick="runDemoNight(3)">🛏️ Bà Quay Lại Giường (Đèn Tự Tắt) →</button>
+        <button class="mk-cta soft" onclick="openConceptTheater('ongba')">✨ Phóng To Ảnh 6717</button>
+      </div>
+    `);
+    demoTimers.push(setTimeout(() => runDemoNight(3), 5500));
   } else {
-    toggleRoomLight('ongba', true); toggleRoomLight('living', true);
-    launchPulse('radar_living', 'switch_luto', 0xFBBF24); sfx.ping();
-    setMockup('💡 Cảm Biến Radar Bật Đèn Dẫn Lối Tự Động! · Bước 2/2', `
-      <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div></div>
-      <div class="mk-narration"><b>Bước 2 · Không cần mò công tắc:</b> Radar 220V phát hiện người dậy → lập tức kích hoạt Công tắc Luto bật sáng đèn hành lang &amp; WC 02 chống trượt ngã!</div>
-      <div class="mk-actions"><button class="mk-cta green" onclick="setTimeOfDay('day');toggleAllLights(true);closeMockup()">☀️ Trở Về Ban Ngày</button></div>
+    // Bà Nội walks gently back from WC 02 to her bedside -> lights automatically turn OFF!
+    commandActorWalk('ba', [
+      { x: 10.75, z: -5.80 },
+      { x: 11.45, z: -5.15, faceYaw: Math.PI/2 }
+    ], { speed: 0.68, onArrive: () => {
+      if(activeDemoId === 'night'){
+        toggleRoomLight('ongba', false); sfx.click();
+      }
+    }});
+    setMockup('😴 Bà Quay Lại Giường → Đèn Tự Tắt Êm Ái! · 3/3', `
+      <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div></div>
+      <div class="mk-narration"><b>Bước 3 · Hoàn toàn tự động:</b> Khi <b>Bà Nội bước trở về giường nằm nghỉ</b>, Cảm biến Radar đợi 60 giây rồi tự động tắt đèn để Ông Bà ngủ ngon đến sáng!</div>
+      <div class="mk-actions">
+        <button class="mk-cta green" onclick="realDarkNight=false;setTimeOfDay('day');toggleAllLights(true);closeMockup()">☀️ Trở Về Ban Ngày</button>
+        <button class="mk-cta dark" onclick="runDemoNight(1)">↻ Xem Lại 02:15 Đêm</button>
+      </div>
     `);
   }
 }
 
 function runDemoGarden(){
-  clearDemoTimers(); setTimeOfDay('day'); setCutaway('full');
+  clearDemoTimers(); demoActorsLocked = true; setTimeOfDay('day'); setCutaway('full');
+  commandActorWalk('ong', [{ x: 6.4, z: -1.55, faceYaw: 0.4 }], { teleportFirst: true });
   toggleSprinkler(true); flyOrbit([16.8, 5.2, 9.2], [11.2, 0.3, 1.8], 950);
   setMockup('💧 Tưới Sân Vườn Tự Động 24V · 06:30 Sáng', `
-    <div class="mk-narration"><b>Đang phun nước 2 nhánh (Hồ Koi &amp; Vườn Sau Ông Bà):</b> Van điện từ đồng 24V an toàn chống giật ngoài trời!</div>
+    <div class="mk-narration"><b>Giải quyết vấn đề:</b> Ông Nội ra hiên uống trà ngắm 2 nhánh vòi 24V tự tưới quanh Hồ Koi &amp; Vườn Sau — van điện từ 24V an toàn tuyệt đối chống giật ngoài trời!</div>
     <div class="mk-actions">
       <button class="mk-cta green" onclick="flyOrbit([16.8,5.2,9.2],[11.2,0.3,1.8])">🌿 Hồ Koi Trước</button>
       <button class="mk-cta dark" onclick="flyOrbit([15.8,5.5,-13.5],[11.2,0.4,-9.7])">🌳 Vườn Sau</button>
@@ -1898,10 +2357,12 @@ function runDemoWifi(){
   clearDemoTimers(); setTimeOfDay('day'); setCutaway('l1');
   wifiRingsGroup.visible = true; flyOrbit([16.5, 13.5, 9.5], [8.5, 2.5, -5.5], 950); sfx.ping();
   setMockup('📶 WiFi Mesh Ruijie 2 Tầng & Hạ Tầng Chờ', `
-    <div class="mk-narration"><b>Vòng xanh dương (Trệt) &amp; tím (Lầu 1):</b> 2 cục phát Ruijie ốp trần chuyển vùng mượt khắp nhà.<br/><b>Hạ tầng chờ:</b> 180m cáp loa Alantek + nguồn hộp rèm (chưa bao gồm Loa/Motor rèm).</div>
+    <div class="screen-frame"><img src="${CONCEPT_IMG.master}" alt="Lầu 1 Master WiFi Mesh" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>RUIJIE MESH 2 TẦNG</span><span>LẦU 1 MASTER</span></div></div>
+    <div class="mk-narration"><b>Vòng xanh dương (Trệt) &amp; tím (Lầu 1):</b> 2 cục phát Ruijie ốp trần chuyển vùng mượt khắp nhà.<br/><b>Hạ tầng chờ:</b> 180m cáp loa Alantek + nguồn hộp rèm (chưa gồm Loa/Motor rèm).</div>
     <div class="mk-actions">
-      <button class="mk-cta dark" onclick="setCutaway('gnd')">✂️ Xem Vùng Trệt</button>
-      <button class="mk-cta green" onclick="setCutaway('l1')">✂️ Xem Vùng Lầu 1</button>
+      <button class="mk-cta dark" onclick="setCutaway('gnd')">✂️ Trệt</button>
+      <button class="mk-cta green" onclick="setCutaway('l1')">✂️ Lầu 1</button>
+      <button class="mk-cta soft" onclick="openConceptTheater('master')">✨ Ảnh 6717</button>
     </div>
   `);
 }
@@ -2066,8 +2527,9 @@ function renderLeftPanel(){
         </div>
       </div>
 
-      <button class="mk-cta red" style="width:100%;" onclick="startDemo('sos')">🚨 Bấm Thử Nút Khẩn Cấp SOS Ông Bà</button>
-      <button class="mk-cta dark" style="width:100%;" onclick="startDemo('gate')">🔔 Bấm Thử Khách Gọi Chuông &amp; Mở Cổng</button>
+      <button class="mk-cta red" style="width:100%;" onclick="startDemo('night')">🌙 Demo Bà Nội Đi WC 02:15 Đêm (Tối Thật!)</button>
+      <button class="mk-cta dark" style="width:100%;" onclick="startDemo('sos')">🚨 Demo Nút SOS Ông Bà (0,2s + SIM 4G)</button>
+      <button class="mk-cta green" style="width:100%;" onclick="openConceptTheater('living')">✨ Xem 5 Góc Concept 6717 × LUMI Siêu Thực</button>
     `;
   } else if(panelTab === 'demos'){
     el.innerHTML = `
@@ -2246,8 +2708,13 @@ function animate(){
     controls.target.lerpVectors(camAnim.tStart, camAnim.tEnd, ease);
     if(u >= 1) camAnim = null;
   }
-  if(camMode === 'orbit') controls.update();
-  else updatePlayerMovement(dt, now);
+  if(camMode === 'orbit'){
+    updatePlayerMovement(dt, now);
+    controls.update();
+  } else {
+    updatePlayerMovement(dt, now);
+  }
+  updateGrandparents(dt, now);
 
   // Live 3D Sliding Gate + Spinning DEA Gear
   if(animGate){
@@ -2310,6 +2777,24 @@ function animate(){
     const dx = -Math.sin(a)*u.rx, dz = Math.cos(a*2)*u.rz;
     f.position.set(x, -0.22, z);
     f.rotation.y = Math.atan2(dx, dz);
+  });
+
+  // Sparse Quiet Countryside Street Traffic (1 passing motorbike / car every ~25s, never crowded!)
+  trafficVehicles.forEach(v => {
+    const u = v.userData;
+    const cyc = ((now * 0.001 + u.offset) % u.cycle);
+    const travelTime = 16;
+    if(cyc < travelTime){
+      v.visible = true;
+      const s = -34 + (cyc / travelTime) * 68;
+      const dist = u.dir > 0 ? s : -s;
+      const ca = Math.cos(u.roadAng), sa = Math.sin(u.roadAng);
+      const px = 6.0 + dist * ca, pz = u.laneZ + dist * sa;
+      v.position.set(px, -0.40, pz);
+      v.rotation.y = (u.dir > 0 ? Math.PI/2 : -Math.PI/2) - u.roadAng;
+    } else {
+      v.visible = false;
+    }
   });
 
   // SOS Alarm Flashing
