@@ -876,13 +876,13 @@ let camAnim = null;
 let activeDevKey = null, activeDemoId = null, demoTimers = [];
 
 const ROOM_CAM = {
-  overview: { pos:[22.8, 13.8, 17.0], tgt:[6.5, 2.2, -5.0], av:[6.5, -0.4, 2.5, 0] },
-  gate:     { pos:[10.6, 2.8, 10.6],  tgt:[5.5, 1.0, 3.6],  av:[6.5, -0.4, 6.2, 0.2] },
-  living:   { pos:[4.6, 2.0, -4.6],   tgt:[7.8, 1.4, -5.8], av:[5.65, 0.0, -4.45, -1.1] },
-  ongba:    { pos:[10.2, 1.9, -5.1],  tgt:[13.2, 1.1, -5.3],av:[10.9, 0.0, -5.1, -1.55] },
-  kitchen:  { pos:[2.8, 2.0, -8.8],   tgt:[0.5, 1.1, -9.8], av:[2.35, 0.0, -9.4, 1.55] },
-  stairs:   { pos:[7.5, 6.3, -4.6],   tgt:[6.2, 4.9, -8.6], av:[6.7, 4.2, -6.2, 0.4] },
-  master:   { pos:[9.7, 6.0, -3.8],   tgt:[11.5, 5.4, -6.8],av:[10.9, 4.2, -4.4, 0.0] }
+  overview: { pos:[19.2, 8.6, 17.5], tgt:[6.5, 2.5, -3.8], av:[6.5, -0.4, 2.5, 0] },
+  gate:     { pos:[10.6, 2.8, 10.6], tgt:[5.5, 1.0, 3.6],  av:[6.5, -0.4, 6.2, 0.2] },
+  living:   { pos:[4.6, 2.0, -4.6],  tgt:[7.8, 1.4, -5.8], av:[5.65, 0.0, -4.45, -1.1] },
+  ongba:    { pos:[10.1, 1.85,-5.8], tgt:[12.8, 1.15,-4.7],av:[10.9, 0.0, -5.1, -1.55] },
+  kitchen:  { pos:[2.8, 1.9, -8.6],  tgt:[0.45, 1.05,-9.8],av:[2.35, 0.0, -9.4, 1.55] },
+  stairs:   { pos:[7.5, 6.3, -4.6],  tgt:[6.2, 4.9, -8.6], av:[6.7, 4.2, -6.2, 0.4] },
+  master:   { pos:[9.7, 6.0, -3.8],  tgt:[11.5, 5.4, -6.8],av:[10.9, 4.2, -4.4, 0.0] }
 };
 
 function init3D(){
@@ -1584,9 +1584,17 @@ function setCutaway(mode){
   document.getElementById(mode==='full'?'cutFull':mode==='l1'?'cutL1':'cutGnd').classList.add('active');
   if(bakeMeshes.BAKE_ROOFS)  bakeMeshes.BAKE_ROOFS.visible  = (mode === 'full');
   if(bakeMeshes.BAKE_LEVEL1) bakeMeshes.BAKE_LEVEL1.visible = (mode !== 'gnd');
+  if(glbRoot){
+    glbRoot.traverse(o => {
+      if(o.name === 'L1_FrontGlass' || o.name === 'ANIM_FAN_Master' || o.name === 'WiFi_AP2' || o.name === 'Dev_switch_master' || o.name === 'Dev_switch_stairs'){
+        o.visible = (mode !== 'gnd');
+      }
+    });
+  }
+  frameGroup.children.forEach(f => { f.visible = !(mode === 'gnd' && f.position.y > 4.0); });
   if(mode !== 'full' && camMode !== 'orbit') setCamMode('orbit');
-  if(mode === 'gnd') flyOrbit([14.2, 13.6, 9.6], [6.8, 0.8, -5.8]);
-  if(mode === 'l1')  flyOrbit([15.5, 14.5, 10.5],[7.0, 4.4, -6.2]);
+  if(mode === 'gnd') flyOrbit([14.2, 13.4, 9.6], [6.8, 0.8, -5.8]);
+  if(mode === 'l1')  flyOrbit([15.5, 14.2, 10.5],[7.0, 4.4, -6.2]);
   applyLightingState();
 }
 
@@ -2135,6 +2143,17 @@ function findHitMeta(obj){
   }
   return null;
 }
+function raycastCleanHit(ndc){
+  raycaster.setFromCamera(ndc, camera);
+  const all = glbRoot ? [glbRoot, ...hitTargets] : hitTargets;
+  const hits = raycaster.intersectObjects(all, true).filter(h => h.object.visible);
+  for(const h of hits){
+    if(h.object.name && h.object.name.startsWith('BAKE_')) return null;
+    const m = findHitMeta(h.object);
+    if(m) return m;
+  }
+  return null;
+}
 
 function bindInputs(stageEl){
   window.addEventListener('keydown', (e) => { keys[e.code] = true; });
@@ -2152,9 +2171,7 @@ function bindInputs(stageEl){
     const r = stageEl.getBoundingClientRect();
     ptrNDC.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     ptrNDC.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-    raycaster.setFromCamera(ptrNDC, camera);
-    const hits = raycaster.intersectObjects(hitTargets, true);
-    const m = hits.length ? findHitMeta(hits[0].object) : null;
+    const m = raycastCleanHit(ptrNDC);
     if(m && !lookDrag){
       stageEl.style.cursor = 'pointer';
       const lbl = m.type === 'act'
@@ -2181,9 +2198,7 @@ function bindInputs(stageEl){
       const r = stageEl.getBoundingClientRect();
       ptrNDC.x = ((e.clientX - r.left) / r.width) * 2 - 1;
       ptrNDC.y = -((e.clientY - r.top) / r.height) * 2 + 1;
-      raycaster.setFromCamera(ptrNDC, camera);
-      const hits = raycaster.intersectObjects(hitTargets, true);
-      const m = hits.length ? findHitMeta(hits[0].object) : null;
+      const m = raycastCleanHit(ptrNDC);
       if(m){
         if(m.type === 'act'){
           if(m.key === 'gate') toggleGate3D();
