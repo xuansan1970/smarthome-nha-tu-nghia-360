@@ -354,10 +354,13 @@ body.elderly-mode .panel-tabs { display: none; }
 }
 .concept-stage:active { cursor: grabbing; }
 .concept-canvas {
-  position: relative; height: 100%; display: inline-flex; align-items: center; justify-content: center;
+  position: relative; width: min(100%, calc((100dvh - 130px) * 1.777)); aspect-ratio: 16 / 9; flex-shrink: 0;
   transform-origin: center center; transition: transform 0.06s linear;
 }
-.concept-canvas img { height: 100%; width: auto; max-width: none; display: block; pointer-events: none; }
+.concept-canvas.pano-wide {
+  width: auto; height: min(100%, 760px); aspect-ratio: 2 / 1;
+}
+.concept-canvas img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .concept-pin {
   position: absolute; transform: translate(-50%, -50%); z-index: 5;
   background: rgba(255,255,255,0.95); color: #1C1917; border: 2px solid var(--terra);
@@ -534,8 +537,9 @@ body.elderly-mode .panel-tabs { display: none; }
   .joy-wrap { display: flex; left: 10px; bottom: calc(58px + var(--safe-b)); }
   .joy-zone { width: 86px; height: 86px; }
   .joy-knob { width: 36px; height: 36px; }
-  .concept-canvas img { height: auto; width: 100%; max-height: 100%; object-fit: contain; }
-  .concept-canvas.pano-wide img { height: 78%; width: auto; max-width: none; }
+  .concept-canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .concept-canvas.pano-wide { width: auto; height: 68%; aspect-ratio: 2 / 1; }
+  .concept-pin { font-size: 9.5px; padding: 3px 7px; border-width: 1.5px; }
 }
 </style>
 </head>
@@ -1008,13 +1012,13 @@ let camAnim = null;
 let activeDevKey = null, activeDemoId = null, demoTimers = [];
 
 const ROOM_CAM = {
-  overview: { pos:[19.2, 8.6, 17.5], tgt:[6.5, 2.5, -3.8], av:[6.5, -0.4, 2.8, 0.0], concept:'exterior' },
+  overview: { pos:[20.5, 9.0, 18.8], tgt:[6.5, 2.5, -3.5], av:[6.5, -0.4, 2.8, 0.0], concept:'exterior' },
   gate:     { pos:[10.6, 2.8, 10.6], tgt:[5.5, 1.0, 3.6],  av:[6.5, -0.4, 6.2, 0.2], concept:'exterior' },
   living:   { pos:[4.7, 1.85, -4.1], tgt:[7.2, 1.45, -8.5],av:[6.15, 0.0, -4.25, -0.18], concept:'living' },
-  ongba:    { pos:[10.1, 1.85,-4.2], tgt:[12.2, 1.15,-5.7],av:[10.4, 0.0, -4.6, -1.25], concept:'ongba' },
+  ongba:    { pos:[10.4, 2.10,-3.72],tgt:[11.4, 1.05,-5.85],av:[10.55, 0.0, -4.75, -1.25], concept:'ongba' },
   kitchen:  { pos:[2.8, 1.9, -8.6],  tgt:[0.45, 1.05,-9.8],av:[2.35, 0.0, -9.4, 1.55], concept:'kitchen' },
   stairs:   { pos:[7.5, 6.3, -4.6],  tgt:[6.2, 4.9, -8.6], av:[6.7, 4.2, -6.2, 0.4], concept:'living' },
-  master:   { pos:[9.7, 6.0, -3.8],  tgt:[11.5, 5.4, -6.8],av:[10.9, 4.2, -4.4, 0.0], concept:'master' }
+  master:   { pos:[9.45, 5.95,-3.55],tgt:[11.6, 5.3, -6.3],av:[10.9, 4.2, -4.4, 0.0], concept:'master' }
 };
 
 function init3D(){
@@ -1023,8 +1027,9 @@ function init3D(){
   scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0xC9DDEC, 0.0042);
 
-  camera = new THREE.PerspectiveCamera(46, wrap.clientWidth / Math.max(1, wrap.clientHeight), 0.08, 260);
-  camera.position.set(...ROOM_CAM.overview.pos);
+  const asp = wrap.clientWidth / Math.max(1, wrap.clientHeight);
+  camera = new THREE.PerspectiveCamera(asp < 0.85 ? 62 : 46, asp, 0.08, 260);
+  camera.position.set(...(asp < 0.85 ? [22.8, 10.2, 21.8] : ROOM_CAM.overview.pos));
 
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1150,6 +1155,8 @@ function preloadVisitorImg(){
   const img = new Image(); img.crossOrigin = 'anonymous';
   img.onload = () => { visitorImgEl = img; if(liveScreens.wallpad) liveScreens.wallpad.draw(liveScreens.wallpad.mode); };
   img.src = CAM_IMG['cam_feed_basip.jpg'];
+  // Preload all 5 ChatGPT 6717xLUMI concept renders silently so opening Concept Theater / Demos is 0ms instant!
+  Object.values(CONCEPT_IMG).forEach(u => { const ci = new Image(); ci.src = u; });
 }
 
 /* =========================================================
@@ -1293,8 +1300,8 @@ function makeNameTagSprite(text, bgCol){
   c.fillStyle = '#FFFFFF'; c.font = '800 28px sans-serif'; c.textAlign = 'center';
   c.fillText(text, 140, 43);
   const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-  sp.scale.set(0.72, 0.175, 1);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true }));
+  sp.scale.set(0.46, 0.11, 1);
   return sp;
 }
 
@@ -1351,7 +1358,7 @@ function buildGrandparents(texLoader){
     { x: 4.10, y: 0.0, z: -5.20, pause: 4000 }   // Bàn ăn
   ]);
   actors.ba = createGrandparentActor(texLoader, 'ba', '👵 Bà Nội', 1.56, 'rgba(181,75,39,0.86)', [
-    { x: 11.15, y: 0.0, z: -5.15, pause: 5000 }, // Phòng Ông Bà
+    { x: 10.62, y: 0.0, z: -5.25, pause: 5000 }, // Phòng Ông Bà (sàn trống chân giường!)
     { x: 7.15,  y: 0.0, z: -4.45, pause: 4200 }, // Phòng Khách
     { x: 2.55,  y: 0.0, z: -6.45, pause: 4800 }, // Bếp & Phòng Ăn
     { x: 6.90,  y: 0.0, z: -3.65, pause: 3800 }  // Gần cửa chính hiên
@@ -2007,10 +2014,10 @@ const CONCEPT_SCENES = [
   {
     id:'living', label:'🛋️ Phòng Khách 360°', title:'✨ Concept 6717 × LUMI · Phòng Khách, Bàn Ăn, Cầu Thang & Wallpad Tủ Sách', wide:true,
     pins:[
-      { x:95.5, y:53, lbl:'📺 Wallpad 10.1" (Tủ Sách)', dev:'wallpad' },
-      { x:51,   y:58, lbl:'📺 Smart TV 65" (Vách Thang)', dev:'ir_hub' },
-      { x:80.5, y:34, lbl:'❄️ Máy Lạnh Phòng Khách', dev:'ir_hub' },
-      { x:42,   y:56, lbl:'💡 Công tắc LUMI Luto', dev:'switch_luto' },
+      { x:93.5, y:53, lbl:'📺 Wallpad 10.1" (Tủ Sách)', dev:'wallpad' },
+      { x:51,   y:63, lbl:'📺 Smart TV 65" (Vách Thang)', dev:'ir_hub' },
+      { x:80.5, y:33, lbl:'❄️ Máy Lạnh Phòng Khách', dev:'ir_hub' },
+      { x:42,   y:48, lbl:'💡 Công tắc LUMI Luto', dev:'switch_luto' },
       { x:11,   y:63, lbl:'🔐 Cửa Chính 4 Cánh D1', dev:'smart_lock' }
     ]
   },
@@ -2216,9 +2223,9 @@ function runDemoSOS(step){
   clearDemoTimers(); clearPulses(); demoActorsLocked = true;
   if(step === 1){
     STATE.sosAlarm = false; setTimeOfDay('sunset'); setCutaway('gnd'); toggleOBDoor3D(true);
-    commandActorWalk('ba',  [{ x: 12.15, z: -6.20, faceYaw: Math.PI/2 }], { teleportFirst: true });
+    commandActorWalk('ba',  [{ x: 12.25, z: -6.50, faceYaw: Math.PI/2 }], { teleportFirst: true });
     commandActorWalk('ong', [{ x: 6.40,  z: -4.85, faceYaw: Math.PI/2 }], { teleportFirst: true });
-    flyOrbit([10.0, 2.2, -3.5], [12.4, 1.1, -6.2], 850);
+    flyOrbit([10.35, 2.20, -3.72], [11.6, 1.05, -6.15], 850);
     setMockup('🚨 Nút Khẩn Cấp SOS Ông Bà · Bước 1/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot"></div><div class="mk-step-dot"></div></div>
       <div class="mk-narration"><b>Giải quyết vấn đề an toàn số 1:</b> Khi Bà bị choáng / trượt ngã trong đêm hoặc trong WC 02, chỉ cần nhấn 1 nút đỏ SOS lớn ngay đầu giường hoặc vách WC!</div>
@@ -2291,13 +2298,14 @@ function runDemoNight(step){
   if(step === 1){
     toggleAllLights(false); toggleAC('ongba', true); toggleOBDoor3D(false);
     setCutaway('gnd');
-    // Ông Nội rests calmly beside bed; Bà Nội gets up from bedside and starts walking in the REAL DARK toward WC 02!
-    commandActorWalk('ong', [{ x: 12.15, z: -4.45, faceYaw: -Math.PI/2 }], { teleportFirst: true });
+    // Ông Nội rests beside bed on clear south floor; Bà Nội stands on clear foot-of-bed floor (10.62, -5.05) & walks toward WC 02!
+    commandActorWalk('ong', [{ x: 11.75, z: -3.95, faceYaw: -Math.PI/2 }], { teleportFirst: true });
     commandActorWalk('ba',  [
-      { x: 11.45, z: -5.15 },
-      { x: 10.78, z: -5.82 }
-    ], { teleportFirst: true, speed: 0.62, onArrive: () => { if(activeDemoId === 'night') runDemoNight(2); } });
-    flyOrbit([12.6, 5.2, -1.2], [11.0, 0.95, -5.8], 850);
+      { x: 10.62, z: -5.05 },
+      { x: 10.62, z: -5.88 }
+    ], { teleportFirst: true, speed: 0.56, onArrive: () => { if(activeDemoId === 'night') runDemoNight(2); } });
+    // Camera cleanly INSIDE Phòng Ông Bà (ZERO WallAltarBack obstruction!) framing bed, Bà Nội & WC 02!
+    flyOrbit([10.45, 2.25, -3.70], [10.65, 1.0, -5.95], 800);
     setMockup('🌙 02:15 Đêm Tối Thật · Bà Nội Thức Dậy · 1/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot"></div><div class="mk-step-dot"></div></div>
       <div class="mk-narration"><b>Bước 1 · Không gian 02:15 đêm tối thực tế:</b> Phòng Ông Bà tắt hết đèn, Điều hòa chạy êm 27°C. Hãy nhìn <b>Bà Nội bước dậy từ giường tiến về phía cửa WC 02</b>...</div>
@@ -2307,7 +2315,7 @@ function runDemoNight(step){
     // Bà Nội passes Radar / touches Luto -> Warm 30% pathway & WC lights turn ON softly as she enters WC 02!
     toggleRoomLight('ongba', true);
     launchPulse('radar_living', 'switch_ongba', 0xFBBF24); sfx.ping();
-    commandActorWalk('ba', [{ x: 9.85, z: -6.30, faceYaw: -Math.PI/2 }], { speed: 0.65 });
+    commandActorWalk('ba', [{ x: 9.88, z: -6.22, faceYaw: -Math.PI/2 }], { speed: 0.62 });
     setMockup('💡 Cảm Biến Radar Tự Bật Đèn Dẫn Lối 30%! · 2/3', `
       <div class="mk-step-strip"><div class="mk-step-dot done"></div><div class="mk-step-dot done"></div><div class="mk-step-dot"></div></div>
       <div class="screen-frame"><img src="${CONCEPT_IMG.ongba}" alt="02:15 Đêm Bà Nội đi WC" /><div class="cam-hud-top"><span class="rec-badge"><span class="rec-dot"></span>02:15 AM · RADAR ON</span><span>PHÒNG ÔNG BÀ</span></div></div>
@@ -2317,13 +2325,13 @@ function runDemoNight(step){
         <button class="mk-cta soft" onclick="openConceptTheater('ongba')">✨ Phóng To Ảnh 6717</button>
       </div>
     `);
-    demoTimers.push(setTimeout(() => runDemoNight(3), 5500));
+    demoTimers.push(setTimeout(() => runDemoNight(3), 5800));
   } else {
-    // Bà Nội walks gently back from WC 02 to her bedside -> lights automatically turn OFF!
+    // Bà Nội walks gently back from WC 02 to clear bedside floor -> lights automatically turn OFF!
     commandActorWalk('ba', [
-      { x: 10.75, z: -5.80 },
-      { x: 11.45, z: -5.15, faceYaw: Math.PI/2 }
-    ], { speed: 0.68, onArrive: () => {
+      { x: 10.62, z: -5.88 },
+      { x: 10.62, z: -5.05, faceYaw: Math.PI/2 }
+    ], { speed: 0.64, onArrive: () => {
       if(activeDemoId === 'night'){
         toggleRoomLight('ongba', false); sfx.click();
       }
@@ -2827,7 +2835,9 @@ function animate(){
 
 function onResize(){
   const wrap = document.getElementById('webglStage');
-  camera.aspect = wrap.clientWidth / Math.max(1, wrap.clientHeight);
+  const asp = wrap.clientWidth / Math.max(1, wrap.clientHeight);
+  camera.fov = asp < 0.85 ? 62 : 46;
+  camera.aspect = asp;
   camera.updateProjectionMatrix();
   renderer.setSize(wrap.clientWidth, wrap.clientHeight);
 }
