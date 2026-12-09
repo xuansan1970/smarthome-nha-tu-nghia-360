@@ -342,50 +342,59 @@ body.elderly-mode .panel-tabs { display: none; }
 }
 .pf-btn.active { background: #1C1917; color: #fff; border-color: #1C1917; }
 
-/* CONCEPT 6717 x LUMI PHOTOREAL INTERACTIVE THEATER OVERLAY */
+/* PHOTOREAL 6717 x LUMI GALLERY OVERLAY (FULL-FRAME FIT, ZERO CLIPPED PINS) */
 .concept-overlay {
-  position: absolute; inset: 0; z-index: 32; background: #171412;
+  position: absolute; inset: 0; z-index: 32; background: #F4F0E8;
   display: none; flex-direction: column; overflow: hidden;
 }
 .concept-overlay.show { display: flex; }
-.concept-stage {
-  position: relative; flex: 1; overflow: hidden; cursor: grab; user-select: none; touch-action: none;
-  display: flex; align-items: center; justify-content: center; background: #171412;
+.concept-head {
+  background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--line);
+  padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  flex-shrink: 0; z-index: 10;
 }
-.concept-stage:active { cursor: grabbing; }
+.concept-title-wrap { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.concept-badge {
+  color: #1C1917; font-size: 13px; font-weight: 800; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.concept-sub {
+  color: var(--ink-muted); font-size: 11px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.concept-close {
+  border: 0; background: var(--terra); color: #fff;
+  font-family: inherit; font-size: 12px; font-weight: 800; padding: 8px 14px; border-radius: 999px;
+  cursor: pointer; box-shadow: 0 4px 14px rgba(196,91,59,0.28); flex-shrink: 0;
+}
+.concept-stage {
+  position: relative; flex: 1; min-height: 0; overflow: hidden; user-select: none;
+  display: flex; align-items: center; justify-content: center; padding: 14px; background: #EFECE5;
+}
 .concept-canvas {
-  position: relative; width: min(100%, calc((100dvh - 130px) * 1.777)); aspect-ratio: 16 / 9; flex-shrink: 0;
+  position: relative; width: min(100%, calc((100dvh - 205px) * 1.777)); max-width: 100%; height: auto;
+  aspect-ratio: 16 / 9; flex-shrink: 0; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 14px 38px rgba(28,25,23,0.16); border: 1px solid rgba(28,25,23,0.08);
   transform-origin: center center; transition: transform 0.06s linear;
 }
 .concept-canvas.pano-wide {
-  width: auto; height: min(100%, 760px); aspect-ratio: 2 / 1;
+  width: min(100%, calc((100dvh - 205px) * 2.0)); max-width: 100%; height: auto; aspect-ratio: 2 / 1;
 }
 .concept-canvas img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .concept-pin {
   position: absolute; transform: translate(-50%, -50%); z-index: 5;
-  background: rgba(255,255,255,0.95); color: #1C1917; border: 2px solid var(--terra);
+  background: rgba(255,255,255,0.96); color: #1C1917; border: 2px solid var(--terra);
   border-radius: 999px; padding: 4px 10px; font-family: inherit; font-size: 11px; font-weight: 800;
-  cursor: pointer; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.38);
+  cursor: pointer; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.34);
   display: inline-flex; align-items: center; gap: 5px; transition: transform 0.14s ease;
 }
-.concept-pin:hover { transform: translate(-50%, -50%) scale(1.08); background: var(--terra); color: #fff; }
+.concept-pin.pin-left { transform: translate(0, -50%); }
+.concept-pin.pin-right { transform: translate(-100%, -50%); flex-direction: row-reverse; }
+.concept-pin:hover { transform: translate(-50%, -50%) scale(1.06); background: var(--terra); color: #fff; }
+.concept-pin.pin-left:hover { transform: translate(0, -50%) scale(1.06); }
+.concept-pin.pin-right:hover { transform: translate(-100%, -50%) scale(1.06); }
 .concept-pin .pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); flex-shrink: 0; }
 .concept-pin:hover .pdot { background: #fff; }
-.concept-head {
-  position: absolute; top: 10px; left: 12px; right: 12px; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
-}
-.concept-badge {
-  pointer-events: auto; background: rgba(255,255,255,0.95); color: #1C1917;
-  padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.28); max-width: calc(100% - 140px);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.concept-close {
-  pointer-events: auto; border: 0; background: var(--terra); color: #fff;
-  font-family: inherit; font-size: 12px; font-weight: 800; padding: 8px 14px; border-radius: 999px;
-  cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.34); flex-shrink: 0;
-}
 .concept-bar {
   background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
   padding: 8px 12px calc(8px + var(--safe-b)); display: flex; align-items: center; gap: 8px;
@@ -537,9 +546,15 @@ body.elderly-mode .panel-tabs { display: none; }
   .joy-wrap { display: flex; left: 10px; bottom: calc(58px + var(--safe-b)); }
   .joy-zone { width: 86px; height: 86px; }
   .joy-knob { width: 36px; height: 36px; }
-  .concept-canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; }
-  .concept-canvas.pano-wide { width: auto; height: 68%; aspect-ratio: 2 / 1; }
-  .concept-pin { font-size: 9.5px; padding: 3px 7px; border-width: 1.5px; }
+  .concept-head { padding: 8px 10px; }
+  .concept-badge { font-size: 11.5px; }
+  .concept-sub { display: none; }
+  .concept-close { font-size: 11px; padding: 6px 11px; }
+  .concept-stage { padding: 8px; }
+  .concept-canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; }
+  .concept-canvas.pano-wide { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+  .concept-pin { font-size: 8.8px; padding: 2.5px 6px; border-width: 1.5px; gap: 3px; }
+  .concept-pin .pdot { width: 5px; height: 5px; }
 }
 </style>
 </head>
@@ -602,7 +617,7 @@ body.elderly-mode .panel-tabs { display: none; }
       <div class="pill-group">
         <button class="seg-btn active" id="camOrbit" onclick="setCamMode('orbit')">🌐 Xoay 3D</button>
         <button class="seg-btn terra" id="camPov" onclick="setCamMode('pov')">👁️ Đi Bộ POV</button>
-        <button class="seg-btn" id="btnConceptView" onclick="openConceptTheater()">✨ Concept 6717</button>
+        <button class="seg-btn" id="btnConceptView" onclick="openConceptTheater()">📸 Phối Cảnh Thực Tế</button>
       </div>
       <div class="pill-group">
         <button class="seg-btn active" id="cutFull" onclick="setCutaway('full')">🏠 Toàn Nhà</button>
@@ -624,15 +639,18 @@ body.elderly-mode .panel-tabs { display: none; }
       <button class="q3d-btn" id="btnToggleCams" onclick="toggleCamCones()">📷 Góc 10 Cam</button>
     </div>
 
-    <!-- CONCEPT 6717 x LUMI INTERACTIVE PHOTOREAL THEATER -->
+    <!-- PHOTOREAL 6717 x LUMI GALLERY OVERLAY -->
     <section class="concept-overlay" id="conceptOverlay">
       <div class="concept-head">
-        <div class="concept-badge" id="conceptTitle">✨ Concept 6717 × LUMI · Phòng Khách &amp; Cầu Thang</div>
+        <div class="concept-title-wrap">
+          <div class="concept-badge" id="conceptTitle">📸 Phối Cảnh Thực Tế · Phòng Khách, Bàn Ăn &amp; Wallpad</div>
+          <div class="concept-sub">Ảnh hoàn thiện 6717 × LUMI sau lắp đặt — chạm từng nhãn để xem thiết bị &amp; điều khiển 3D</div>
+        </div>
         <button class="concept-close" onclick="closeConceptTheater()">🌐 Quay về 3D Tự Do</button>
       </div>
       <div class="concept-stage" id="conceptStage">
         <div class="concept-canvas" id="conceptCanvas">
-          <img id="conceptImg" src="" alt="Concept 6717 x LUMI" />
+          <img id="conceptImg" src="" alt="Phối Cảnh Thực Tế 6717 x LUMI" />
           <div id="conceptPins"></div>
         </div>
       </div>
@@ -2012,49 +2030,49 @@ function warpRoom(rk){
    ========================================================= */
 const CONCEPT_SCENES = [
   {
-    id:'living', label:'🛋️ Phòng Khách 360°', title:'✨ Concept 6717 × LUMI · Phòng Khách, Bàn Ăn, Cầu Thang & Wallpad Tủ Sách', wide:true,
+    id:'living', label:'🛋️ Phòng Khách', title:'📸 Phối Cảnh Thực Tế · Phòng Khách, Bàn Ăn, Cầu Thang & Wallpad Tủ Sách', wide:true,
     pins:[
-      { x:93.5, y:53, lbl:'📺 Wallpad 10.1" (Tủ Sách)', dev:'wallpad' },
-      { x:51,   y:63, lbl:'📺 Smart TV 65" (Vách Thang)', dev:'ir_hub' },
-      { x:80.5, y:33, lbl:'❄️ Máy Lạnh Phòng Khách', dev:'ir_hub' },
-      { x:42,   y:48, lbl:'💡 Công tắc LUMI Luto', dev:'switch_luto' },
-      { x:11,   y:63, lbl:'🔐 Cửa Chính 4 Cánh D1', dev:'smart_lock' }
+      { x:96,   y:54, lbl:'📺 Wallpad 10.1" (Tủ Sách)', dev:'wallpad' },
+      { x:56,   y:65, lbl:'📺 Smart TV 65" (Vách Thang)', dev:'ir_hub' },
+      { x:85,   y:31, lbl:'❄️ Máy Lạnh Phòng Khách', dev:'ir_hub' },
+      { x:47,   y:48, lbl:'💡 Công tắc LUMI Luto', dev:'switch_luto' },
+      { x:5,    y:63, lbl:'🔐 Cửa Chính 4 Cánh D1', dev:'smart_lock' }
     ]
   },
   {
-    id:'ongba', label:'🌙 Phòng Ông Bà Đêm', title:'✨ Concept 6717 × LUMI · 02:15 Đêm Bà Nội Đi WC + Radar LED + SOS + AC 27°C', wide:false,
+    id:'ongba', label:'🌙 Phòng Ông Bà Đêm', title:'📸 Phối Cảnh Thực Tế · 02:15 Đêm Bà Nội Đi WC + Radar LED + SOS + AC 27°C', wide:false,
     pins:[
-      { x:82, y:52, lbl:'👵 Bà Nội Đi WC (Radar Tự Bật Đèn)', demo:'night' },
-      { x:97, y:47, lbl:'🚨 Nút Khẩn Cấp SOS (WC 02)', dev:'sos_wc' },
-      { x:25, y:52, lbl:'💡 Công tắc LUMI Luto Đầu Giường', dev:'switch_luto' },
-      { x:86, y:16, lbl:'❄️ Máy Lạnh 27°C', dev:'ir_hub' }
+      { x:68,   y:62, lbl:'👵 Bà Nội Đi WC (Radar Tự Bật)', demo:'night' },
+      { x:96,   y:46, lbl:'🚨 Nút Khẩn Cấp SOS (WC 02)', dev:'sos_wc' },
+      { x:18,   y:52, lbl:'💡 Công tắc Luto Đầu Giường', dev:'switch_luto' },
+      { x:90,   y:16, lbl:'❄️ Máy Lạnh 27°C', dev:'ir_hub' }
     ]
   },
   {
-    id:'kitchen', label:'🍳 Bếp & Quầy Đảo', title:'✨ Concept 6717 × LUMI · Bếp Đầy Đủ Nồi Chảo, Chén Bát, Bàn Ăn & Hồ Koi', wide:false,
+    id:'kitchen', label:'🍳 Bếp & Quầy Đảo', title:'📸 Phối Cảnh Thực Tế · Bếp Đầy Đủ Nồi Chảo, Chén Bát, Bàn Ăn & Hồ Koi', wide:false,
     pins:[
-      { x:16, y:4,  lbl:'📡 Cảm Biến Radar Trần Bếp', dev:'radar' },
-      { x:13, y:49, lbl:'💡 Công Tắc Luto Bếp', dev:'switch_luto' },
-      { x:61, y:74, lbl:'🍳 Bếp Từ, Nồi Inox & Chảo', demo:'lock' },
-      { x:39, y:62, lbl:'🌿 Hiên Trước & Hồ Cá Koi', demo:'garden' }
+      { x:14,   y:12, lbl:'📡 Cảm Biến Radar Trần Bếp', dev:'radar' },
+      { x:10,   y:49, lbl:'💡 Công Tắc Luto Bếp', dev:'switch_luto' },
+      { x:62,   y:74, lbl:'🍳 Bếp Từ, Nồi Inox & Chảo', demo:'lock' },
+      { x:40,   y:62, lbl:'🌿 Hiên Trước & Hồ Cá Koi', demo:'garden' }
     ]
   },
   {
-    id:'exterior', label:'🏡 Ngoại Thất Cổng 5m', title:'✨ Concept 6717 × LUMI · Mái Ngói Đất Nung, Cổng Trượt 5m, DEA & BasIP', wide:false,
+    id:'exterior', label:'🏡 Ngoại Thất Cổng 5m', title:'📸 Phối Cảnh Thực Tế · Mái Ngói Đất Nung, Cổng Trượt 5m, DEA & BasIP', wide:false,
     pins:[
-      { x:59.2, y:77.5, lbl:'🔔 Chuông Hình BasIP', dev:'basip' },
-      { x:57.2, y:86.2, lbl:'⚙️ Motor Cổng Trượt DEA', dev:'motor_dea' },
-      { x:71.8, y:69.5, lbl:'📷 Camera EZVIZ H8c 360°', dev:'cam_h8c' },
-      { x:40,   y:79,   lbl:'🚪 Bấm Trượt Mở Cổng 3D', demo:'gate' }
+      { x:60,   y:74, lbl:'🔔 Chuông Hình BasIP', dev:'basip' },
+      { x:58,   y:88, lbl:'⚙️ Motor Cổng Trượt DEA', dev:'motor_dea' },
+      { x:78,   y:65, lbl:'📷 Camera EZVIZ H8c 360°', dev:'cam_h8c' },
+      { x:34,   y:78, lbl:'🚪 Bấm Trượt Mở Cổng 3D', demo:'gate' }
     ]
   },
   {
-    id:'master', label:'🛏️ Master Lầu 1', title:'✨ Concept 6717 × LUMI · Phòng Master Gác Xép Gỗ Cong, Quầy Trà & WiFi Mesh', wide:false,
+    id:'master', label:'🛏️ Master Lầu 1', title:'📸 Phối Cảnh Thực Tế · Phòng Master Gác Xép Gỗ Cong, Quầy Trà & WiFi Mesh', wide:false,
     pins:[
-      { x:91, y:16, lbl:'❄️ Máy Lạnh Master 25°C', dev:'ir_hub' },
-      { x:77, y:67, lbl:'💡 Công tắc LUMI Luto', dev:'switch_luto' },
-      { x:6,  y:16, lbl:'📶 WiFi Mesh Ruijie Ốp Trần', dev:'wifi_ap' },
-      { x:10, y:65, lbl:'☕ Quầy Trà Gỗ Cong Lầu 1', demo:'wifi' }
+      { x:94,   y:16, lbl:'❄️ Máy Lạnh Master 25°C', dev:'ir_hub' },
+      { x:80,   y:67, lbl:'💡 Công tắc LUMI Luto', dev:'switch_luto' },
+      { x:6,    y:16, lbl:'📶 WiFi Mesh Ruijie Ốp Trần', dev:'wifi_ap' },
+      { x:8,    y:65, lbl:'☕ Quầy Trà Gỗ Cong Lầu 1', demo:'wifi' }
     ]
   }
 ];
@@ -2070,11 +2088,12 @@ function openConceptTheater(id){
   cv.classList.toggle('pano-wide', !!sc.wide);
   conceptPanX = 0; cv.style.transform = 'translateX(0px)';
   document.getElementById('conceptImg').src = CONCEPT_IMG[sc.id];
-  document.getElementById('conceptPins').innerHTML = sc.pins.map(p => `
-    <button class="concept-pin" style="left:${p.x}%;top:${p.y}%;" onclick="${p.demo ? `closeConceptTheater();startDemo('${p.demo}')` : `closeConceptTheater();openDeviceDetail('${p.dev}')`}">
+  document.getElementById('conceptPins').innerHTML = sc.pins.map(p => {
+    const edgeCls = p.x <= 24 ? ' pin-left' : (p.x >= 76 ? ' pin-right' : '');
+    return `<button class="concept-pin${edgeCls}" style="left:${p.x}%;top:${p.y}%;" onclick="${p.demo ? `closeConceptTheater();startDemo('${p.demo}')` : `closeConceptTheater();openDeviceDetail('${p.dev}')`}">
       <span class="pdot"></span>${p.lbl}
-    </button>
-  `).join('');
+    </button>`;
+  }).join('');
   document.getElementById('conceptBar').innerHTML = CONCEPT_SCENES.map(s => `
     <button class="concept-tab ${s.id===sc.id?'active':''}" onclick="openConceptTheater('${s.id}')">
       <img src="${CONCEPT_IMG[s.id]}" alt="${s.label}" /><span>${s.label}</span>
@@ -2537,7 +2556,6 @@ function renderLeftPanel(){
 
       <button class="mk-cta red" style="width:100%;" onclick="startDemo('night')">🌙 Demo Bà Nội Đi WC 02:15 Đêm (Tối Thật!)</button>
       <button class="mk-cta dark" style="width:100%;" onclick="startDemo('sos')">🚨 Demo Nút SOS Ông Bà (0,2s + SIM 4G)</button>
-      <button class="mk-cta green" style="width:100%;" onclick="openConceptTheater('living')">✨ Xem 5 Góc Concept 6717 × LUMI Siêu Thực</button>
     `;
   } else if(panelTab === 'demos'){
     el.innerHTML = `
