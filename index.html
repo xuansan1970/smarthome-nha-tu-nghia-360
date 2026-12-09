@@ -395,6 +395,8 @@ body.elderly-mode .panel-tabs { display: none; }
 .concept-pin.pin-right:hover { transform: translate(-100%, -50%) scale(1.06); }
 .concept-pin .pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--terra); flex-shrink: 0; }
 .concept-pin:hover .pdot { background: #fff; }
+.concept-pin .pnum { display: none; }
+.concept-mob-list { display: none; }
 .concept-bar {
   background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
   padding: 8px 12px calc(8px + var(--safe-b)); display: flex; align-items: center; gap: 8px;
@@ -550,11 +552,33 @@ body.elderly-mode .panel-tabs { display: none; }
   .concept-badge { font-size: 11.5px; }
   .concept-sub { display: none; }
   .concept-close { font-size: 11px; padding: 6px 11px; }
-  .concept-stage { padding: 8px; }
-  .concept-canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; }
+  .concept-stage { padding: 10px 10px 6px; flex-direction: column; justify-content: flex-start; gap: 10px; overflow-y: auto; }
+  .concept-canvas { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; }
   .concept-canvas.pano-wide { width: 100%; height: auto; aspect-ratio: 2 / 1; }
-  .concept-pin { font-size: 8.8px; padding: 2.5px 6px; border-width: 1.5px; gap: 3px; }
-  .concept-pin .pdot { width: 5px; height: 5px; }
+  .concept-pin, .concept-pin.pin-left, .concept-pin.pin-right {
+    transform: translate(-50%, -50%) !important; padding: 0; width: 22px; height: 22px;
+    justify-content: center; border-width: 2px; border-color: #fff; background: var(--terra); color: #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.42);
+  }
+  .concept-pin .pdot, .concept-pin .ptxt { display: none; }
+  .concept-pin .pnum { display: inline; font-size: 10.5px; font-weight: 800; line-height: 1; }
+  .concept-mob-list {
+    display: flex; flex-direction: column; gap: 6px; width: 100%;
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 10px;
+  }
+  .concept-mob-hint { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); padding: 0 2px 2px; }
+  .concept-mob-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .concept-mob-chip {
+    display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+    background: #FAF8F4; border: 1px solid var(--line-strong); border-radius: 10px;
+    padding: 8px 10px; font-family: inherit; font-size: 12px; font-weight: 700; color: #1C1917; cursor: pointer;
+  }
+  .concept-mob-chip:active { background: var(--terra-soft); border-color: var(--terra); }
+  .concept-mob-num {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--terra); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 800; flex-shrink: 0;
+  }
+  .concept-mob-go { margin-left: auto; font-size: 10.5px; font-weight: 800; color: var(--terra); flex-shrink: 0; }
 }
 </style>
 </head>
@@ -653,6 +677,7 @@ body.elderly-mode .panel-tabs { display: none; }
           <img id="conceptImg" src="" alt="Phối Cảnh Thực Tế 6717 x LUMI" />
           <div id="conceptPins"></div>
         </div>
+        <div class="concept-mob-list" id="conceptMobList"></div>
       </div>
       <div class="concept-bar" id="conceptBar"></div>
     </section>
@@ -2088,12 +2113,21 @@ function openConceptTheater(id){
   cv.classList.toggle('pano-wide', !!sc.wide);
   conceptPanX = 0; cv.style.transform = 'translateX(0px)';
   document.getElementById('conceptImg').src = CONCEPT_IMG[sc.id];
-  document.getElementById('conceptPins').innerHTML = sc.pins.map(p => {
+  document.getElementById('conceptPins').innerHTML = sc.pins.map((p, idx) => {
     const edgeCls = p.x <= 24 ? ' pin-left' : (p.x >= 76 ? ' pin-right' : '');
-    return `<button class="concept-pin${edgeCls}" style="left:${p.x}%;top:${p.y}%;" onclick="${p.demo ? `closeConceptTheater();startDemo('${p.demo}')` : `closeConceptTheater();openDeviceDetail('${p.dev}')`}">
-      <span class="pdot"></span>${p.lbl}
+    const act = p.demo ? `closeConceptTheater();startDemo('${p.demo}')` : `closeConceptTheater();openDeviceDetail('${p.dev}')`;
+    return `<button class="concept-pin${edgeCls}" style="left:${p.x}%;top:${p.y}%;" onclick="${act}">
+      <span class="pdot"></span><span class="pnum">${idx+1}</span><span class="ptxt">${p.lbl}</span>
     </button>`;
   }).join('');
+  const mobList = document.getElementById('conceptMobList');
+  if(mobList){
+    mobList.innerHTML = `<div class="concept-mob-hint">Chạm thiết bị trong ảnh hoặc danh sách bên dưới để điều khiển 3D:</div><div class="concept-mob-grid">` +
+      sc.pins.map((p, idx) => {
+        const act = p.demo ? `closeConceptTheater();startDemo('${p.demo}')` : `closeConceptTheater();openDeviceDetail('${p.dev}')`;
+        return `<button class="concept-mob-chip" onclick="${act}"><span class="concept-mob-num">${idx+1}</span><span>${p.lbl}</span><span class="concept-mob-go">Xem 3D →</span></button>`;
+      }).join('') + `</div>`;
+  }
   document.getElementById('conceptBar').innerHTML = CONCEPT_SCENES.map(s => `
     <button class="concept-tab ${s.id===sc.id?'active':''}" onclick="openConceptTheater('${s.id}')">
       <img src="${CONCEPT_IMG[s.id]}" alt="${s.label}" /><span>${s.label}</span>
