@@ -2446,7 +2446,7 @@ function buildZoneVisuals() {
     lbl.className = 'zone-lbl' + (zn.highlight ? ' hl' : '');
     lbl.textContent = zn.name;
     lbl.style.display = 'none';
-    lbl.addEventListener('mouseenter', () => setHoveredZone(zn.id));
+    lbl.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setHoveredZone(zn.id); });
     lbl.addEventListener('mouseleave', () => { if (hoveredZoneId === zn.id) setHoveredZone(null); });
     lbl.addEventListener('click', (e) => { e.stopPropagation(); enterZone(zn.id, true); });
     overlay.appendChild(lbl);
@@ -2672,7 +2672,7 @@ function buildAllDeviceOutlinesAndTags() {
       tag.className = 'dev-tag';
       tag.style.display = 'none';
       tag.innerHTML = `<span class="dev-pill"><span class="dev-ico-pin">${getDeviceSvgIcon(d)}</span><span>${getPlainDevMeta(d).plainName}</span></span>`;
-      tag.addEventListener('mouseenter', () => setHoveredDevice(d.id));
+      tag.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setHoveredDevice(d.id); });
       tag.addEventListener('mouseleave', () => { if (hoveredDevId === d.id) setHoveredDevice(null); });
       tag.addEventListener('click', (e) => { e.stopPropagation(); focusDevice(d.id, true); });
       overlay.appendChild(tag);
