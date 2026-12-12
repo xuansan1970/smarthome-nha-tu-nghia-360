@@ -712,6 +712,16 @@ body.clean-capture #btnHelp, body.clean-capture #stairActionBar, body.clean-capt
 
 
 /* ===== V13: OFFICIAL 6717 CONCEPT VIEWER & SPLIT-SCREEN COMPARE (#12) ===== */
+#lumiPlanModal { position: fixed; inset: 0; z-index: 93; background: rgba(15,23,42,0.96); display: none; flex-direction: column; color: #F8FAFC; }
+#lumiPlanModal.show { display: flex; }
+#lumiPlanModal a.c67-btn { text-decoration: none; }
+.lp-tabs { display: flex; gap: 8px; padding: 8px 16px; background: rgba(15,23,42,0.92); border-bottom: 1px solid rgba(255,255,255,0.12); flex-wrap: wrap; flex-shrink: 0; }
+.lp-tabs .c67-btn { flex: 1 1 0; justify-content: center; }
+.lp-body { flex: 1; overflow: auto; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; background: #FFFFFF; overscroll-behavior: contain; }
+.lp-img { display: block; width: 100%; height: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
+.lp-zoom { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; z-index: 94; }
+.lp-zoom .c67-btn { width: 48px; justify-content: center; padding: 0; background: rgba(15,23,42,0.82); font-size: 20px; }
+.lp-hint { position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: calc(100vw - 92px); background: rgba(15,23,42,0.82); color: #F8FAFC; font-size: 13px; padding: 6px 12px; border-radius: 999px; pointer-events: none; z-index: 94; white-space: normal; }
 #concept6717Modal {
   position: fixed; inset: 0; z-index: 92;
   background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(10px);
@@ -884,6 +894,7 @@ body.concept-split-on .c67-split-badge { display: block; }
   <button class="menu-item" id="miMusic"><span>🎵 Nhạc nền thư giãn</span><span class="menu-badge" id="mbMusic">Tắt</span></button>
   <button class="menu-item" id="miElder"><span>👴 Chế độ Ông Bà (chữ to)</span><span class="menu-badge" id="mbElder">Tắt</span></button>
   <button class="menu-item" id="miPano360"><span>🔄 Xoay 360° (mô phỏng)</span><span class="menu-badge">Mở</span></button>
+  <button class="menu-item" id="miLumiPlan"><span>📐 Sơ đồ lắp đặt Lumi</span><span class="menu-badge">Xem</span></button>
   <button class="menu-item" id="miReport" style="display:none;"><span>📋 Báo giá PHC 180,7 tr &amp; Zalo</span><span class="menu-badge">Xem</span></button>
   <button class="menu-item" id="miShare"><span>🔗 Chia sẻ link gia đình</span><span class="menu-badge">Copy</span></button>
   <div style="padding:4px 4px 2px;">
@@ -981,6 +992,31 @@ body.concept-split-on .c67-split-badge { display: block; }
   <div class="c67-foot" id="c67Foot"></div>
 </section>
 <div class="c67-split-badge" id="c67SplitBadge">Mô hình 3D trực tiếp (kéo để xoay)</div>
+
+<!-- R11: SO DO LAP DAT LUMI (SmartPHC) -->
+<section id="lumiPlanModal" role="dialog" aria-modal="true" aria-label="Sơ đồ lắp đặt thiết bị Lumi">
+  <div class="c67-head">
+    <div style="min-width:0;">
+      <div class="c67-title">📐 Sơ đồ lắp đặt thiết bị Lumi · điện nhẹ</div>
+      <div class="c67-sub" id="lpSub">Bản vẽ bố trí của SmartPHC</div>
+    </div>
+    <div class="c67-actions">
+      <a class="c67-btn" id="lpPdf" href="assets/lumi_plan/lumi_tang1.pdf" target="_blank" rel="noopener">⬇ PDF gốc</a>
+      <button class="c67-btn primary" id="btnLpClose">← Quay lại 3D</button>
+    </div>
+  </div>
+  <div class="lp-tabs" role="tablist">
+    <button class="c67-btn active" role="tab" data-lp="1">Tầng trệt</button>
+    <button class="c67-btn" role="tab" data-lp="2">Lầu 1</button>
+  </div>
+  <div class="lp-body" id="lpBody"><img class="lp-img" id="lpImg" alt="Sơ đồ bố trí thiết bị Lumi" draggable="false" /></div>
+  <div class="lp-zoom">
+    <button class="c67-btn" id="lpZin" aria-label="Phóng to">＋</button>
+    <button class="c67-btn" id="lpZout" aria-label="Thu nhỏ">－</button>
+    <button class="c67-btn" id="lpZfit" aria-label="Vừa màn hình">⤢</button>
+  </div>
+  <div class="lp-hint" id="lpHint">Chụm 2 ngón hoặc bấm ＋ để phóng to</div>
+</section>
 
 <!-- 360° SIMULATED VIEWER HUD -->
 <section id="panoHud">
@@ -4847,6 +4883,59 @@ function bindInputs() {
   document.getElementById('btnCloseDemo').onclick  = closeDemoDock;
   document.getElementById('btnPano360').onclick    = () => openConcept6717();
   document.getElementById('miPano360').onclick     = () => { closeAllSheets(); openPhoto360(); };
+  // R11: So do lap dat Lumi - xem ban ve SmartPHC theo tang, phong to/thu nho
+  (() => {
+    const mod = document.getElementById('lumiPlanModal'), img = document.getElementById('lpImg'), body = document.getElementById('lpBody');
+    const SUB = { 1: 'Tầng trệt · bản vẽ "Bố trí thiết bị Lumi - điện nhẹ Tầng 1" (SmartPHC)', 2: 'Lầu 1 · bản vẽ "Bố trí thiết bị Lumi - điện nhẹ Tầng 2" (SmartPHC)' };
+    let z = 1;
+    const setZ = (nz, cx, cy) => {
+      const r = body.getBoundingClientRect();
+      if (cx === undefined) { cx = r.width / 2; cy = r.height / 2; }
+      const ox = (body.scrollLeft + cx) / z, oy = (body.scrollTop + cy) / z;
+      z = Math.max(1, Math.min(6, nz));
+      img.style.width = (z * 100) + '%';
+      body.scrollLeft = ox * z - cx; body.scrollTop = oy * z - cy;
+    };
+    const show = (n) => {
+      img.src = 'assets/lumi_plan/lumi_tang' + n + '.webp';
+      document.getElementById('lpPdf').href = 'assets/lumi_plan/lumi_tang' + n + '.pdf';
+      document.getElementById('lpSub').textContent = SUB[n];
+      mod.querySelectorAll('[data-lp]').forEach(b => { const on = b.dataset.lp == n; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+      z = 1; img.style.width = '100%'; body.scrollLeft = 0; body.scrollTop = 0;
+    };
+    const autoFloor = () => isOverview ? ((cutawayFloor === 'level1' || cutawayFloor === 'mezzanine') ? 2 : 1) : (player.footY > 3.0 ? 2 : 1);
+    window.openLumiPlan = (n) => {
+      closeAllSheets(); show(n || autoFloor()); mod.classList.add('show');
+      const h = document.getElementById('lpHint'); h.style.display = ''; setTimeout(() => { h.style.display = 'none'; }, 3500);
+    };
+    const closeLp = () => mod.classList.remove('show');
+    document.getElementById('miLumiPlan').onclick = () => openLumiPlan();
+    document.getElementById('btnLpClose').onclick = closeLp;
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mod.classList.contains('show')) closeLp(); });
+    mod.querySelectorAll('[data-lp]').forEach(b => { b.onclick = () => show(+b.dataset.lp); });
+    document.getElementById('lpZin').onclick = () => setZ(z * 1.5);
+    document.getElementById('lpZout').onclick = () => setZ(z / 1.5);
+    document.getElementById('lpZfit').onclick = () => setZ(1);
+    body.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault(); const r = body.getBoundingClientRect();
+      setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    const pts = new Map(); let pd = 0;
+    body.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, e); });
+    body.addEventListener('pointermove', (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, e);
+      if (pts.size !== 2) return;
+      const [a, b] = [...pts.values()];
+      const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pd) { const r = body.getBoundingClientRect(); setZ(z * d / pd, (a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top); }
+      pd = d;
+    });
+    const lift = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pd = 0; };
+    body.addEventListener('pointerup', lift); body.addEventListener('pointercancel', lift);
+    img.addEventListener('dblclick', (e) => { const r = body.getBoundingClientRect(); setZ(z > 1.01 ? 1 : 2.5, e.clientX - r.left, e.clientY - r.top); });
+  })();
   document.getElementById('btnClosePano').onclick  = closePhoto360;
   document.getElementById('btnC67Close').onclick   = closeConcept6717;
   document.getElementById('btnC67Split').onclick   = () => setConceptSplit(!c67Split);
